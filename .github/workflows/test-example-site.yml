@@ -50,7 +50,6 @@ jobs:
         run: |
           for prefix in '' ru/; do
             html="exampleSite/public/${prefix}shortcodes-demo/index.html"
-            grep -Eq '<nav class="?article-outline"? ' "$html"
             grep -Eq '<body [^>]*data-heading-scroll="?true' "$html"
             grep -Eq '<article [^>]*article-title-headings' "$html"
             grep -q 'reading-shelf-scroll' "$html"

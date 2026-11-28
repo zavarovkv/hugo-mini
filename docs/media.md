@@ -152,6 +152,6 @@ label defaults to the localized `wavy_arrow_to` string (“to” / “по”);
 | Without JavaScript | CSS expansion fallback | Readable source | Column-width scrolling |
 
 `--article-wide-width` defaults to `60rem` (960 px); `--article-edge-gap` reserves
-24 px at the viewport edge. All three leave room for section markers.
+24 px at the viewport edge.
 Measurements refresh after resize, font/image loading and article layout changes.
 Mini owns this geometry; Beauty.css owns native typography and caption rhythm.

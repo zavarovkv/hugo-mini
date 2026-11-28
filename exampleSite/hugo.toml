@@ -30,7 +30,6 @@ ignoreErrors    = ["error-disable-taxonomy"]
     kind = "page"
     path = "/blog/**"
   [cascade.params]
-    articleOutline = true
     headingScroll = true
     articleH2UseTitleFont = true
     articleLinksNewTab = true

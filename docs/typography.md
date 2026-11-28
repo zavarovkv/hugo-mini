@@ -176,10 +176,6 @@ Small italic superscripts keep native links and visible keyboard focus without
 enlarging line boxes. Endnotes use muted body text. Wrapped lines align with the number at the start of the note. See [footnote/list tokens](typography-reference.md#footnotes-and-lists)
 for sizes, spacing and the Beauty compatibility adapter.
 
-## Article outline
-
-Set `articleOutline = true` for the site or a single post. Posts with at least two visible Markdown H2s show the outline on screens 64rem or wider, once the article title scrolls out of view. Its first dot leads to the title. Roman numerals link to sections. Hover or focus a marker for its heading. The line fills as you read. Links scroll smoothly unless reduced motion is enabled. The outline requires JavaScript.
-
 ## Heading scroll controls
 
 Set `headingScroll = true` in site or page params (default: `false`).

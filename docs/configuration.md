@@ -108,7 +108,6 @@ See [logos, menus and colors](customization.md).
 | `hangingQuotes` | Hang eligible opening quotation marks | `false` |
 | `proseNumerals` | Old-style figures in eligible prose | `false` |
 | `sideNotes` | Desktop margin notes with endnote fallbacks | `false` |
-| `articleOutline` | Show desktop reading progress and section links in posts with at least two visible H2s | `false` |
 | `articleLinksNewTab` | Open post-body destinations in new tabs | `false` |
 | `articleH2UseTitleFont` | Use the H1 face for article H2 | `false` |
 | `headingScroll` | Click-to-align H1/H2 and Option/Alt + Up/Down | `false` |

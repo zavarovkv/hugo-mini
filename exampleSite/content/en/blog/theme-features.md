@@ -105,8 +105,6 @@ Pinning changes order without adding a badge.
 
 ## Heading Anchor Links
 
-On a wide screen, scroll past this article’s title to see the outline on the left. Select a section to jump to it. The demo enables `articleOutline` for posts with at least two H2 headings. The outline appears from `64rem` (usually 1024 px).
-
 Click the title or an H2 to align it near the top, or use Option/Alt + ↑/↓ to move between headings (`headingScroll`). H3 headings keep their copy-link icon. Option/Alt + ← opens the older article and Option/Alt + → opens the newer one in the same language.
 
 ## Privacy-friendly Analytics

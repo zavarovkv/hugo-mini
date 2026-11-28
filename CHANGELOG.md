@@ -11,7 +11,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 ### Added
 
 - The mobile menu includes the footer’s social links, language switcher and color-scheme toggle.
-- In posts with at least two visible H2s, the optional `articleOutline` appears in the desktop margin after the title scrolls away. A progress line connects links to the title and each section.
 
 ### Changed
 
@@ -34,7 +33,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 - Drop caps sit on the second baseline. The third line starts at the paragraph margin.
 - The “New” badge uses 12 px bold text on a 16 px line and sits one word space from the title in article lists and on the reading shelf. Its brighter green darkens when readers request more contrast.
 - The bilingual demo keeps article links and the sample illustration under a subdirectory deployment. Markdown links preserve adjacent punctuation and spacing.
-- Demo articles use the title face for H2 and demonstrate the desktop outline, heading shortcuts, margin notes and wide media in both languages.
+- Demo articles use the title face for H2 and demonstrate heading shortcuts, margin notes and wide media in both languages.
 - The demo uses the optional `fontDisplay` setting and caches fingerprinted web fonts to avoid late type changes on slow connections.
 - Same-article Markdown anchors stay in the current tab, including relative and absolute links without JavaScript. Localized links preserve the entire fragment.
 - Print uses the configured text, heading and link colors in both light and dark themes.

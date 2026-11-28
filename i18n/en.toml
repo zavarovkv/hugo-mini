@@ -119,9 +119,6 @@ other = "Contacts"
 [sections]
 other = "Sections"
 
-[article_sections]
-other = "Article sections"
-
 [website]
 other = "Website"
 
