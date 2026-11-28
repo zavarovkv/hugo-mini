@@ -31,7 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Fixed
 
-- The third line of a paragraph with a raised drop cap now starts at the paragraph margin in Chrome.
+- Drop caps sit on the second baseline. The third line starts at the paragraph margin.
 - The “New” badge uses 12 px bold text on a 16 px line and sits one word space from the title in article lists and on the reading shelf. Its brighter green darkens when readers request more contrast.
 - The bilingual demo keeps article links and the sample illustration under a subdirectory deployment. Markdown links preserve adjacent punctuation and spacing.
 - Demo articles use the title face for H2 and demonstrate the desktop outline, heading shortcuts, margin notes and wide media in both languages.
@@ -76,7 +76,7 @@ Hugo Modules users must update the import path to `github.com/zavarovkv/hugo-min
 - **Documentation:** reorganize setup, publishing and authoring guides around common tasks. Clarify Pagefind rebuilds and empty results, document TeX delimiters, and update the bilingual demo with a working matrix example. Existing content-guide anchors remain available.
 - **Reading scale:** use a 720 px column, 18/28 px desktop and 19/29 px mobile text, 44/32 px H1 and consistent 48/32 px desktop versus 40/28 px mobile title gaps. Apply the same scale to 404 pages while retaining separate ASCII/print sizing.
 - **Headings and prose:** retain balanced page titles and natural section-title wrapping; add LTR optical alignment and dictionary hyphenation up to 360 px. Format visible titles/article links without changing metadata or URLs. Darken light body text to `#333`.
-- **Editorial rhythm:** share quotation measure, spacing, opening-mark scale and attribution treatment; enlarge the footer gap after a final quotation. Give author statements 32/48 px screen spacing and drop caps two-line wrapping with a quarter-line rise and descender clearance.
+- **Editorial rhythm:** share quotation measure, spacing, opening-mark scale and attribution treatment; enlarge the footer gap after a final quotation. Give author statements 32/48 px screen spacing and drop caps two-line wrapping with descender clearance.
 - **Notes, lists and tables:** use Beauty's shared typography and compatibility adapter. Footnotes have independent 15/24 px desktop and 16/25.6 px mobile scale; ordinary lists use 14 px gaps and responsive indentation. Keep table-header rhythm, semantic ISO dates and local keyboard-accessible scrolling.
 - **Homepage modules:** give the introduction a 36/32 px desktop/mobile title, 64 px before desktop columns, and shared 8/12/24 px detail/item/group gaps. Optional `columns ratio="3:2"` or `"2:3"` prioritizes one column; the default remains equal and mobile stacks in source order.
 - **Reading shelves:** tie record spacing to paragraph rhythm, retain a 20em locally scrolling mobile table and apply prose typography without changing metadata.

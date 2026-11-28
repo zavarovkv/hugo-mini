@@ -111,7 +111,7 @@ H1 family and weight to it, with no cloned letter or extra font request.
 | `--beauty-dropcap-weight` | `--font-weight-title` |
 | `--beauty-dropcap-lines` | `2` |
 | `--beauty-dropcap-lines-small` | Beauty default: `2` |
-| `--beauty-dropcap-rise` | `0.25`; use `0` for an ordinary dropped initial |
+| `--beauty-dropcap-rise` | Beauty default: `0`, aligned to the second baseline |
 | `--beauty-dropcap-gap` | Shared Beauty spacing |
 | `--beauty-dropcap-margin-block-end` | `-0.3em`; use `0` if a descender needs more room |
 
@@ -119,9 +119,7 @@ The negative end margin keeps short descenders such as Cyrillic Ц from indentin
 a third line; it changes the exclusion area, not the letter. Short paragraphs
 still reserve two lines. Check descender clearance and title gaps after font changes.
 
-Standard CSS uses top alignment and a line-relative rise; prefixed WebKit uses native
-baseline alignment. This avoids a whole-line Chromium shift. Keep geometry fixes in
-Beauty, and licensed fonts in the site. Print and unsupported browsers retain plain text.
+Print and unsupported browsers retain plain text.
 
 ## Footnotes and lists
 

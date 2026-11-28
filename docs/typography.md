@@ -132,8 +132,8 @@ and is not inherited from site params.
 - Prefer a plain first word: opening quotes enlarge too, and decorated words can underline the initial.
 - Notes, captions, fine print and `data-typography="off"` paragraphs are excluded.
 
-The initial uses the H1 family and weight and rises a quarter line. The first two
-lines wrap around it. The third starts at the paragraph margin. A hint of the link color tints the initial in both palettes. Print and browsers without
+The initial uses the H1 family and weight and sits on the baseline of the second
+line. The third line starts at the paragraph margin. A hint of the link color tints the initial in both palettes. Print and browsers without
 `initial-letter` support use ordinary text; no script or extra font is loaded.
 
 For single-letter opening words such as “I” or “A”, a nonbreaking space preserves
