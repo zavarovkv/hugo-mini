@@ -1583,8 +1583,7 @@
     background-color: var(--color-badge-new);
     border-radius: 2px;
     padding: 1px 4px;
-    vertical-align: baseline;
-    margin-inline-start: 4px;
+    vertical-align: middle;
     letter-spacing: normal;
     white-space: nowrap;
   }

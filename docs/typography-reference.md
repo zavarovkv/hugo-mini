@@ -39,7 +39,7 @@ Notes and image captions scale proportionally with article text. Navigation stay
 
 - Lead paragraphs use body weight; table headers use heading weight. Interview questions should be Markdown headings, not empty `<br>` spacing.
 - Project names use actual configured bold (Inter 600); SVG arrows keep their own stroke.
-- New badges use white bold text, no tracking and `--color-badge-new` on the text baseline, labeled “New” / “Нов.”.
+- The “New” / “Нов.” badge is centered on the lowercase letters of the adjacent title, one word space away. It uses bold white text on `--color-badge-new`.
 - Wavy emphasis uses `--beauty-emphasis-offset: 0.2em`; Beauty renders its decoration.
 
 Visible titles are escaped before language formatting. `typography = false` also
