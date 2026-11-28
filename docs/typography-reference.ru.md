@@ -110,7 +110,7 @@ ISO-даты в ячейках получают `<time>` и остаются н�
 | `--beauty-dropcap-weight` | `--font-weight-title` |
 | `--beauty-dropcap-lines` | `2` |
 | `--beauty-dropcap-lines-small` | Значение Beauty: `2` |
-| `--beauty-dropcap-rise` | Значение Beauty: `0`, выравнивание по базовой линии второй строки |
+| `--beauty-dropcap-rise` | `0.125` строки над обычной двухстрочной буквицей |
 | `--beauty-dropcap-gap` | Общий интервал Beauty |
 | `--beauty-dropcap-margin-block-end` | `-0.3em`; `0`, если нижнему выносному элементу нужно больше места |
 

@@ -111,7 +111,7 @@ H1 family and weight to it, with no cloned letter or extra font request.
 | `--beauty-dropcap-weight` | `--font-weight-title` |
 | `--beauty-dropcap-lines` | `2` |
 | `--beauty-dropcap-lines-small` | Beauty default: `2` |
-| `--beauty-dropcap-rise` | Beauty default: `0`, aligned to the second baseline |
+| `--beauty-dropcap-rise` | `0.125` of a line above the ordinary two-line initial |
 | `--beauty-dropcap-gap` | Shared Beauty spacing |
 | `--beauty-dropcap-margin-block-end` | `-0.3em`; use `0` if a descender needs more room |
 

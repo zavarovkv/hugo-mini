@@ -21,7 +21,7 @@ test('opt-in drop caps use the title face without changing copy, adjacent prose 
         range.selectNodeContents(p);
         getSelection().removeAllRanges(); getSelection().addRange(range);
         return {
-          size:parseFloat(cap.getPropertyValue('initial-letter') || cap.getPropertyValue('-webkit-initial-letter')),
+          sink:Math.floor(parseFloat(cap.getPropertyValue('initial-letter') || cap.getPropertyValue('-webkit-initial-letter'))),
           topMargin:cap.marginBlockStart,
           titleFace:cap.fontFamily === title.fontFamily && cap.fontWeight === title.fontWeight,
           color:Array.from(pixel.getImageData(0, 0, 1, 1).data),
@@ -30,7 +30,7 @@ test('opt-in drop caps use the title face without changing copy, adjacent prose 
         };
       });
       const color = colorScheme === 'light' ? [19,62,91,255] : [180,198,213,255];
-      expect(result).toEqual({size:2, topMargin:'0px', titleFace:true, color, copy:original, overflow:false});
+      expect(result).toEqual({sink:2, topMargin:'0px', titleFace:true, color, copy:original, overflow:false});
       const wrapping = await first.evaluate(p => {
         const text = p.firstChild;
         const range = document.createRange();
@@ -51,6 +51,16 @@ test('opt-in drop caps use the title face without changing copy, adjacent prose 
       expect(wrapping.lines[0].left).toBeGreaterThan(wrapping.left + 10);
       expect(wrapping.lines[1].left).toBeGreaterThan(wrapping.left + 10);
       expect(wrapping.lines[2].left).toBeCloseTo(wrapping.left, 0);
+      const plainLeft = await first.evaluate(p => {
+        p.style.setProperty('--beauty-dropcap-rise', '0');
+        const character = new Range();
+        character.setStart(p.firstChild, 1);
+        character.setEnd(p.firstChild, 2);
+        const left = character.getBoundingClientRect().left;
+        p.style.removeProperty('--beauty-dropcap-rise');
+        return left;
+      });
+      expect(wrapping.lines[0].left).toBeGreaterThan(plainLeft + 1);
       const next = article.locator(':scope > p').nth(1);
       const ordinaryWeight = await next.evaluate(p => getComputedStyle(p).fontWeight);
       expect(await next.evaluate(p => getComputedStyle(p, '::first-letter').fontWeight)).toBe(ordinaryWeight);

@@ -30,7 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Fixed
 
-- Drop caps sit on the second baseline. The third line starts at the paragraph margin.
+- Drop caps rise an eighth of a line and sit on the second baseline. The third line starts at the paragraph margin.
 - The “New” badge uses 12 px bold text on a 16 px line and sits one word space from the title in article lists and on the reading shelf. Its brighter green darkens when readers request more contrast.
 - The bilingual demo keeps article links and the sample illustration under a subdirectory deployment. Markdown links preserve adjacent punctuation and spacing.
 - Demo articles use the title face for H2 and demonstrate heading shortcuts, margin notes and wide media in both languages.
