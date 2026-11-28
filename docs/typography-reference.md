@@ -29,7 +29,7 @@ The compact layout starts at `48rem` and below (768 px with a 16 px browser defa
 | Post metadata | Theme metadata scale | 14 px |
 | Footnotes / leading | 14/20 px | 15/22 px |
 | Language label | 12 px | 12 px |
-| New badge | 11 px | 11 px |
+| New badge, text / line height | 12/16 px | 12/16 px |
 | Content to site footer (`--footer-gap`) | 112 px | 88 px |
 
 Short and multiline titles share the same rhythm. The 404 page uses the same

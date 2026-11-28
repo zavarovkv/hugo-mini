@@ -99,7 +99,7 @@
     --text-color: #333;
     --color-muted: #6b737b;
     --color-secondary: #556677;
-    --color-badge-new: #29ad04;
+    --color-badge-new: hsl(107 94% 35%);
     --color-success: #2b8a3e;
     --color-button-start: #c24b16;
     --color-button-end: #bf3030;
@@ -1563,13 +1563,13 @@
 
   .badge-new {
     display: inline-block;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: var(--font-weight-bold);
-    line-height: 1.25;
+    line-height: 1rem;
     color: #fff;
     background-color: var(--color-badge-new);
     border-radius: 2px;
-    padding: 1px 4px;
+    padding: 0 3px;
     vertical-align: middle;
     letter-spacing: normal;
     white-space: nowrap;
