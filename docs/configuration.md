@@ -86,6 +86,7 @@ Detailed behavior is linked from each group.
 | `authorName`, `authorURL` | Author name and profile URL | Title / no explicit profile |
 | `logo`, `logoDark` | Header logo and dark variant | Unset |
 | `avatar`, `avatarHover` | Avatar and alternate frame when `logo` is absent | Unset |
+| `avatarHoverSprite` | Optional overlay, e.g. `{ src = "images/gesture.svg", frames = 14 }`. Supply a horizontal strip of equally sized square frames with transparent first and last frames. It plays once per pointer entry in either color scheme and respects reduced motion. | Unset |
 | `favicon` | SVG or 32×32 PNG in `static/`; `false` disables icons | Bundled asterisk |
 | `favicon192`, `appleTouchIcon` | Android 192×192 / iOS 180×180 PNGs | Bundled icons unless `favicon` is set |
 | `copyrightYear` | First year in the footer range | Current year |

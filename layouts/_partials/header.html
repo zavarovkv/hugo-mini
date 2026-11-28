@@ -14,6 +14,11 @@
       {{- with $.Site.Params.avatarHover }}
       <img src="{{ partial "static-asset-url.html" . }}" alt="" class="title-avatar title-avatar-hover" loading="lazy" decoding="async" width="45" height="45">
       {{- end }}
+      {{- with $.Site.Params.avatarHoverSprite }}
+      {{- if and .src (gt (int .frames) 1) }}
+      <span aria-hidden="true" class="title-avatar-motion" style="--avatar-strip: url('{{ partial "static-asset-url.html" .src }}'); --avatar-steps: {{ sub (int .frames) 1 }}"></span>
+      {{- end }}
+      {{- end }}
     </div>
     {{- end }}
     {{- end }}

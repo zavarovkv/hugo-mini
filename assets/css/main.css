@@ -959,6 +959,23 @@
     }
   }
 
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .title-avatar-motion {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: var(--avatar-strip) 0 0 / auto 100% no-repeat;
+    }
+
+    .title-avatar-container:hover .title-avatar-motion {
+      animation: avatar-strip 540ms steps(var(--avatar-steps), end) both;
+    }
+
+    @keyframes avatar-strip {
+      to { background-position-x: 100%; }
+    }
+  }
+
   .title-avatar-default {
     opacity: 1;
   }
