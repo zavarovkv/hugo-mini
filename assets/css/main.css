@@ -240,24 +240,8 @@
     }
 
     .post-title {
-      --post-title-rule-size: 1.25rem;
-      --post-title-top: 3.5rem;
-      position: relative;
-      text-align: center;
-      --beauty-h1-transform: none;
-      --beauty-h1-margin: var(--post-title-top) calc(3 * var(--post-title-rule-size));
-    }
-
-    .post-title::after {
-      content: "";
-      position: absolute;
-      inset-block-start: calc(100% + var(--post-title-rule-size));
-      inset-inline: 0;
-      margin-inline: auto;
-      inline-size: 1px;
-      block-size: var(--post-title-rule-size);
-      background-color: color-mix(in srgb, var(--color-muted) 45%, var(--background-color));
-      pointer-events: none;
+      text-align: start;
+      margin-block-start: 3.5rem;
     }
 
     .post-title + article > h2 {
@@ -268,8 +252,7 @@
 
   @media screen and (width > 48rem) and (height > 32rem) {
     .post-title {
-      --post-title-rule-size: 2rem;
-      --post-title-top: 6rem;
+      margin-block-start: 6rem;
     }
   }
 

@@ -21,7 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 - Enlarged author statements share the drop-cap color on screen.
 - Image and Mermaid figures share centered italic captions and 32–56 px of vertical space. Wide figures extend equally into both margins.
 
-- Article titles are centered above a short vertical rule on screen. Footnotes use tighter leading and begin with a number linking to the first citation, including in the desktop margin.
+- Article titles share the leading edge of the reading column and the standard heading-to-paragraph spacing. Footnotes use tighter leading and begin with a number linking to the first citation, including in the desktop margin.
 - Mobile menu links and search use 24 px labels in borderless rows at least 76 px tall.
 - Archive categories use level-two headings. The compact layout, navigation and reading type now switch together at `48rem`, including when readers increase their browser’s default font size.
 - Paragraph-wrapped lists respect the configured item gap, and editorial quotes use the article’s prose numeral style.

@@ -21,8 +21,7 @@ The compact layout starts at `48rem` and below (768 px with a 16 px browser defa
 | Homepage H1 to opening paragraph | 24 px | 24 px |
 | Between introductory paragraphs | 12 px | 12 px |
 | Header to H1 on standalone pages | 48 px | 40 px |
-| Standalone H1 to content | 32 px | 28 px |
-| Article H1 to rule / rule to text | 32 px each | 20 px each |
+| Article or standalone H1 to opening paragraph | 32 px | 28 px |
 | Article H2 | 26 px | 26 px |
 | Before / after an article H2 | 56–64 / 32 px | 56 / 32 px |
 | Quote attributions (`0.875em`) | 15.75 px | 16.625 px |
@@ -64,7 +63,7 @@ headings keep their roles. Page overrides and `useDefaultFonts` remain supported
 | `--beauty-h1-hyphens` | `auto` up to 360 px; otherwise manual | `manual` |
 | `--beauty-h1-hyphen-limit` | `10 4 4` word/fragment limit | Browser-dependent |
 
-Optical shifts align the glyphs of left-aligned headings. Centered article titles, RTL and print use no shift.
+Article titles align with the reading column. In left-to-right screen layouts, optical shifts align the visible edges of heading letters.
 Narrow-title hyphenation uses the document's language
 and browser dictionary. Wider titles retain balanced lines; other text keeps its wrapping.
 No soft hyphens or scripts modify sources or copied text.
