@@ -99,7 +99,7 @@
     --text-color: #333;
     --color-muted: #6b737b;
     --color-secondary: #556677;
-    --color-badge-new: #228218;
+    --color-badge-new: #29ad04;
     --color-success: #2b8a3e;
     --color-button-start: #c24b16;
     --color-button-end: #bf3030;
@@ -1556,6 +1556,10 @@
     vertical-align: -0.125em;
   }
   .github-repo-link:hover .github-stars { color: var(--color-accent); }
+
+  @media (prefers-contrast: more) {
+    :root { --color-badge-new: #228218; }
+  }
 
   .badge-new {
     display: inline-block;
