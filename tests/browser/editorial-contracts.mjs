@@ -1,7 +1,6 @@
 export function editorialContracts({test, expect}) {
 test('opt-in drop caps use the title face without changing copy, adjacent prose or print', async ({page}) => {
   await page.goto('/dropcap-checks/');
-  const standard = await page.evaluate(() => CSS.supports('initial-letter:3'));
   for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({colorScheme});
     for (const width of [320, 390, 1440]) {
@@ -22,7 +21,7 @@ test('opt-in drop caps use the title face without changing copy, adjacent prose 
         range.selectNodeContents(p);
         getSelection().removeAllRanges(); getSelection().addRange(range);
         return {
-          lines:cap.getPropertyValue('initial-letter') || cap.getPropertyValue('-webkit-initial-letter'),
+          size:parseFloat(cap.getPropertyValue('initial-letter') || cap.getPropertyValue('-webkit-initial-letter')),
           titleFace:cap.fontFamily === title.fontFamily && cap.fontWeight === title.fontWeight,
           color:Array.from(pixel.getImageData(0, 0, 1, 1).data),
           copy:getSelection().toString(),
@@ -30,7 +29,7 @@ test('opt-in drop caps use the title face without changing copy, adjacent prose 
         };
       });
       const color = colorScheme === 'light' ? [19,62,91,255] : [180,198,213,255];
-      expect(result).toEqual({lines:standard ? '2.25 3' : '2.25 2', titleFace:true, color, copy:original, overflow:false});
+      expect(result).toEqual({size:2.25, titleFace:true, color, copy:original, overflow:false});
       const wrapping = await first.evaluate(p => {
         const text = p.firstChild;
         const range = document.createRange();
@@ -52,7 +51,6 @@ test('opt-in drop caps use the title face without changing copy, adjacent prose 
       expect(wrapping.lines[1].left).toBeGreaterThan(wrapping.left + 10);
       expect(wrapping.lines[2].left).toBeCloseTo(wrapping.left, 0);
       // A fractional rise must never push the prose down by a full line.
-      // Standard top alignment leaves prose in place; WebKit reserves the rise.
       const plainTop = await first.evaluate(p => {
         p.style.setProperty('--beauty-dropcap-rise', '0');
         const range = document.createRange();

@@ -21,7 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 - Enlarged author statements share the drop-cap color on screen.
 - Image and Mermaid figures share centered italic captions and 32–56 px of vertical space. Wide figures extend equally into both margins.
 
-- Article titles align with the reading column, at 46 px on desktop and 34 px on mobile. Section headings use 28 px type and sit closer to their opening paragraph.
+- Article titles align with the reading column, at 46 px on desktop and 34 px on mobile, with 32 px below the title. Section headings use 28 px type and sit closer to their opening paragraph.
 - Footnotes use tighter leading and begin with a number linking to the first citation, including in the desktop margin.
 - Mobile menu links and search use 24 px labels in borderless rows at least 76 px tall.
 - Archive categories use level-two headings. The compact layout, navigation and reading type now switch together at `48rem`, including when readers increase their browser’s default font size.
@@ -31,6 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Fixed
 
+- The third line of a paragraph with a raised drop cap now starts at the paragraph margin in Chrome.
 - The “New” badge uses 12 px bold text on a 16 px line and sits one word space from the title in article lists and on the reading shelf. Its brighter green darkens when readers request more contrast.
 - The bilingual demo keeps article links and the sample illustration under a subdirectory deployment. Markdown links preserve adjacent punctuation and spacing.
 - Demo articles use the title face for H2 and demonstrate the desktop outline, heading shortcuts, margin notes and wide media in both languages.

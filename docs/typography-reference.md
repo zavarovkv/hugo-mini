@@ -23,7 +23,7 @@ The compact layout starts at `48rem` and below (768 px with a 16 px browser defa
 | Between introductory paragraphs | 12 px | 12 px |
 | Header to H1 on standalone pages | 48 px | 40 px |
 | Standalone H1 to opening paragraph | 32 px | 28 px |
-| Article H1 to opening paragraph | 24 px | 24 px |
+| Article H1 to opening paragraph | 32 px | 32 px |
 | Article H2 | 28 px | 28 px |
 | Before / after an article H2 | 40–48 / 20 px | 40 / 20 px |
 | Quote attributions (`0.875em`) | 15.75 px | 16.625 px |
