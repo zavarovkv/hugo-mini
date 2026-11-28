@@ -2213,15 +2213,12 @@ body.search-open { position: fixed; inset-inline: 0; }
 }
 .search-form input::placeholder { color: var(--search-placeholder); opacity: 1; }
 .search-form input::-webkit-search-cancel-button { -webkit-appearance: none; }
-.search-dialog button {
-  flex: none; min-height: 44px; margin: 0; padding: 0 8px;
+.search-dialog .search-close {
+  flex: none; width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 10px;
   border: 0; border-radius: 4px; background: transparent;
-  color: var(--color-muted); font: var(--font-weight-body) 14px/1.5 var(--font-main); cursor: pointer;
+  color: var(--text-color); font: var(--font-weight-body) 14px/1.5 var(--font-main); cursor: pointer;
 }
-.search-dialog button:hover { color: var(--color-accent); background: transparent; }
-.search-dialog button:disabled { cursor: progress; opacity: 0.5; }
-.search-dialog .search-close { width: 44px; height: 44px; padding: 10px; color: var(--text-color); }
-.search-dialog .search-close:hover { color: var(--text-color); }
+.search-dialog .search-close:disabled { cursor: progress; opacity: 0.5; }
 .search-close svg { display: block; width: 24px; height: 24px; }
 @media (width > 48rem) {
   /* Reserve the on-demand trigger before the deferred bundle reveals it.
