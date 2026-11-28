@@ -240,19 +240,20 @@
     }
 
     .post-title {
+      --beauty-h1-size: 2.875rem;
+      --beauty-h1-margin: 2.5rem 1.5rem;
       text-align: start;
-      margin-block-start: 3.5rem;
     }
 
     .post-title + article > h2 {
-      --beauty-h2-size: 1.625rem;
-      --beauty-h2-margin: clamp(var(--section-gap-large), 6vw, 4rem) 2rem;
+      --beauty-h2-size: 1.75rem;
+      --beauty-h2-margin: clamp(2.5rem, 4vw, 3rem) 1.25rem;
     }
   }
 
   @media screen and (width > 48rem) and (height > 32rem) {
     .post-title {
-      margin-block-start: 6rem;
+      margin-block-start: 4rem;
     }
   }
 
@@ -284,6 +285,10 @@
     }
   }
   @media screen and (max-width: 48rem) {
+    .post-title {
+      --beauty-h1-size: 2.125rem;
+    }
+
     body.reading-layout {
       --beauty-h1-margin: 0 1.75rem;
       --beauty-reading-line-height: calc(29 / 19);

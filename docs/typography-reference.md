@@ -16,14 +16,16 @@ The compact layout starts at `48rem` and below (768 px with a 16 px browser defa
 | --- | --- | --- |
 | Reading column | Up to 720 px | Available width |
 | Body text / leading | 18/28 px | 19/29 px |
-| H1 | 44 px | 32 px |
+| Standalone and archive H1 | 44 px | 32 px |
+| Article H1 | 46 px | 34 px |
 | Homepage H1 | 36 px | 32 px |
 | Homepage H1 to opening paragraph | 24 px | 24 px |
 | Between introductory paragraphs | 12 px | 12 px |
 | Header to H1 on standalone pages | 48 px | 40 px |
-| Article or standalone H1 to opening paragraph | 32 px | 28 px |
-| Article H2 | 26 px | 26 px |
-| Before / after an article H2 | 56–64 / 32 px | 56 / 32 px |
+| Standalone H1 to opening paragraph | 32 px | 28 px |
+| Article H1 to opening paragraph | 24 px | 24 px |
+| Article H2 | 28 px | 28 px |
+| Before / after an article H2 | 40–48 / 20 px | 40 / 20 px |
 | Quote attributions (`0.875em`) | 15.75 px | 16.625 px |
 | Fine print (`.beauty-fine-print`) | 14 px | 15 px |
 | Post metadata | Theme metadata scale | 14 px |
