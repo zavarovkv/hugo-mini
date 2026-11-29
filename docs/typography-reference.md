@@ -173,7 +173,7 @@ numbers. Explicit inline palettes remain the site's responsibility.
 
 Tables keep native markup inside a labeled, focusable `beauty-scroll` region.
 Column headings use a 1.2 line height and align their last line just above the rule.
-Overflow stays local. IDs, classes, alignment and semantic dates are preserved.
+Wide tables scroll horizontally by touch, trackpad or arrow keys with the scrollbar hidden. IDs, classes, alignment and semantic dates are preserved.
 Print uses fixed columns and wrapped cell contents without shrinking article text.
 
 Print body/title/section sizes are 11/22/16 pt at every viewport width; code is
