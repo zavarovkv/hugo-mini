@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 ### Changed
 
 - Table headings align at the bottom, with compact spacing between wrapped lines.
+- Header and row dividers share the same thickness, including on high-density screens.
 - Wide tables scroll horizontally with the scrollbar hidden.
 - The bilingual demo homepage pairs featured articles with the projects used to build the site.
 - Wide code blocks now extend equally into both margins, aligned with wide images and diagrams.
