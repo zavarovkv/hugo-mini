@@ -64,6 +64,24 @@ test('a total outage or an unparseable 200 response leaves the snapshot byte-for
   }
 });
 
+test('a long Retry-After or an expired batch stops further requests and keeps earlier results', async (t) => {
+  for (const reason of ['backoff', 'deadline']) {
+    const f = await fixture(t);
+    const batch = new AbortController();
+    let calls = 0;
+    const result = await fetchTelegramReactions({ ...f, signal: batch.signal, sleep: () => assert.fail('unexpected retry'), fetchImpl: async () => {
+      if (++calls === 1) return new Response('<span class="tgme_widget_message_views">123</span>');
+      if (reason === 'deadline') {
+        batch.abort();
+        throw batch.signal.reason;
+      }
+      return new Response('', { status: 429, headers: { 'Retry-After': '86400' } });
+    } });
+    assert.equal(calls, 2);
+    assert.deepEqual(result, { 1: { views: '123', reactions: [] }, 2: f.previous[2] });
+  }
+});
+
 test('atomic JSON writes preserve snapshots on serialization and replacement failures', async (t) => {
   const f = await fixture(t);
   const previous = await readFile(f.output, 'utf8');

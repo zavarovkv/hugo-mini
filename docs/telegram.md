@@ -37,7 +37,10 @@ node themes/hugo-mini/scripts/fetch-telegram-reactions.mjs
 
 Then run your usual [site build](deployment.md#build-for-production). The helper scans Markdown recursively, including `post/index.md` bundles, and writes
 `data/telegram_reactions.json`. Requests read public embeds, retry rate limits and
-preserve previous values when an individual request fails.
+preserve previous values when an individual request fails. The refresh has a two-minute budget.
+A requested pause longer than eight seconds ends the batch early. Successful updates are saved
+together with the last available counts for remaining posts. Keep the snapshot in source control
+or restore it before fetching on a clean CI runner.
 
 ## Configuration discovery and overrides
 

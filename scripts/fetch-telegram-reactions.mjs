@@ -57,6 +57,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { parseArgs } from "node:util";
+import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { writeJSON } from "./lib/files.mjs";
 
@@ -65,6 +66,16 @@ const DEFAULT_OUTPUT = "data/telegram_reactions.json";
 const DEFAULT_POSTS_SUBDIR = "blog";
 const FETCH_TIMEOUT_MS = 15000;
 const MAX_RETRIES = 3;
+const MAX_RETRY_DELAY_MS = 8000;
+const BATCH_TIMEOUT_MS = 120_000;
+
+class TelegramBackoff extends Error {}
+
+function retryDelay(header) {
+  if (!header) return 0;
+  const ms = /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - Date.now();
+  return ms > 0 ? ms : 0;
+}
 
 function parseCliArgs() {
   const { values } = parseArgs({
@@ -209,37 +220,22 @@ function parseViews(html) {
   return m ? m[1].trim() : null;
 }
 
-async function fetchOne(channel, id, fetchImpl, sleep) {
+async function fetchOne(channel, id, fetchImpl, sleep, signal) {
   const url = `https://t.me/${channel}/${id}?embed=1&mode=tme`;
-
-  let lastErr;
-  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  for (let attempt = 1; ; attempt++) {
+    signal.throwIfAborted();
+    let wait = 1000 * 2 ** (attempt - 1);
     try {
       const res = await fetchImpl(url, {
         headers: { "User-Agent": USER_AGENT },
-        signal: controller.signal,
+        signal: AbortSignal.any([signal, AbortSignal.timeout(FETCH_TIMEOUT_MS)]),
       });
-
-      // Telegram returns 429 with a Retry-After header on rate limit.
-      // 5xx are transient — also worth retrying.
-      if (res.status === 429 || res.status >= 500) {
-        const retryAfter = parseInt(res.headers.get("retry-after") || "", 10);
-        const delay = Number.isFinite(retryAfter) && retryAfter > 0
-          ? retryAfter * 1000
-          : Math.min(1000 * 2 ** (attempt - 1), 8000);
-        lastErr = new Error(`HTTP ${res.status}`);
-        if (attempt < MAX_RETRIES) {
-          await sleep(delay);
-          continue;
-        }
-        throw lastErr;
-      }
-
       if (!res.ok) {
-        // Other 4xx (403, 404, …) are permanent — no point retrying.
-        throw Object.assign(new Error(`HTTP ${res.status}`), { permanent: true });
+        const error = new Error(`HTTP ${res.status}`);
+        if (res.status !== 429 && res.status < 500) throw Object.assign(error, { permanent: true });
+        wait = retryDelay(res.headers.get("retry-after")) || wait;
+        if (wait > MAX_RETRY_DELAY_MS) throw new TelegramBackoff("Telegram requested a longer pause; deferring the remaining posts");
+        throw error;
       }
       const html = await res.text();
       const views = parseViews(html);
@@ -265,21 +261,11 @@ async function fetchOne(channel, id, fetchImpl, sleep) {
         );
       }
       return { views, reactions };
-    } catch (err) {
-      lastErr = err;
-      if (err && err.permanent) throw err;
-      // Network errors, aborts, etc. — retry with backoff.
-      if (attempt < MAX_RETRIES) {
-        const delay = Math.min(1000 * 2 ** (attempt - 1), 8000);
-        await sleep(delay);
-        continue;
-      }
-      throw lastErr;
-    } finally {
-      clearTimeout(timer);
+    } catch (error) {
+      if (signal.aborted || error.permanent || error instanceof TelegramBackoff || attempt >= MAX_RETRIES) throw error;
     }
+    await sleep(wait, signal);
   }
-  throw lastErr ?? new Error(`fetchOne(${channel}/${id}) exited without result`);
 }
 
 /**
@@ -304,7 +290,8 @@ async function readPrevious(output) {
 
 export async function fetchTelegramReactions({
   channel, contentDir, output = DEFAULT_OUTPUT, fetchImpl = fetch,
-  sleep = (delay) => new Promise((done) => setTimeout(done, delay)),
+  sleep = (ms, signal) => delay(ms, undefined, { signal }),
+  signal = AbortSignal.timeout(BATCH_TIMEOUT_MS),
 } = {}) {
   if (!channel) {
     throw new Error("Set params.telegramChannel in Hugo config, TELEGRAM_CHANNEL, or --channel.");
@@ -345,7 +332,7 @@ export async function fetchTelegramReactions({
   let stale = 0;
   for (const p of posts) {
     try {
-      const data = await fetchOne(channel, p.id, fetchImpl, sleep);
+      const data = await fetchOne(channel, p.id, fetchImpl, sleep, signal);
       results[p.id] = data;
       const summary =
         data.reactions.length > 0
@@ -364,6 +351,10 @@ export async function fetchTelegramReactions({
         `  ✗ ${p.file} (msg ${p.id}): ${e.message}${kept ? " — keeping previous counts" : ""}`
       );
       failed++;
+      if (signal.aborted || e instanceof TelegramBackoff) {
+        console.warn("  ! Ending this refresh; keeping saved counts for remaining posts.");
+        break;
+      }
     }
   }
 
