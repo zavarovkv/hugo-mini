@@ -15,6 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Changed
 
+- Table headings align at the bottom, with compact spacing between wrapped lines.
 - The bilingual demo homepage pairs featured articles with the projects used to build the site.
 - Wide code blocks now extend equally into both margins, aligned with wide images and diagrams.
 - Article drop caps use an inky link tint on light backgrounds and a paler tint on dark backgrounds.
