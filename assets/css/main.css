@@ -1762,27 +1762,21 @@
     transform: scale(0.95);
   }
 
-  /* Keep the language glyph aligned to the same slot as the theme icon.
-     The optional translation marker extends toward the outside of the pair. */
+  /* Reserve the theme icon's width for the letters, with the translation marker outside it. */
   .lang-toggle {
+    --lang-label-width: 24px;
+    grid-auto-flow: column;
+    justify-content: end;
+    gap: 3px;
     min-width: var(--control-size);
-    padding: 0;
-  }
-  .lang-toggle:has(.lang-label > svg:not(.lang-sparkle)) {
-    justify-items: end;
-    padding-inline: 2px calc((var(--control-size) - 24px) / 2);
+    padding-block: 0;
+    padding-inline: 2px calc((var(--control-size) - var(--lang-label-width)) / 2);
   }
 
   .lang-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font-family: var(--font-main);
-    font-size: 0.875rem;
-    font-weight: var(--font-weight-medium);
-    letter-spacing: 0.5px;
-    color: inherit;
-    pointer-events: none;
+    min-inline-size: var(--lang-label-width);
+    text-align: center;
+    font: var(--font-weight-body) 0.9375rem/1 var(--font-main);
   }
 
   .lang-sparkle {

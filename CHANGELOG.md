@@ -17,8 +17,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Changed
 
-- Center the shorter, 12-unit EN and RU letterforms in the same 24-unit icon grid as the theme toggle.
-- Search, menu, theme and language controls use larger outline icons. English and Russian have drawn letterforms.
+- Language codes use the regular body face at 15 px, centered beside the theme toggle.
+- Search, menu and theme controls use larger outline icons.
 - Narrow titles keep words together when they fit the reading column.
 - Table headings align at the bottom, with compact spacing between wrapped lines.
 - First-column text aligns with the surrounding reading column.

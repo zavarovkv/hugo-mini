@@ -52,14 +52,15 @@
       {{- range $languages -}}
         {{- if not .current -}}
     <a href="{{ .url }}" class="lang-toggle" data-lang="{{ .lang }}" aria-label="{{ i18n "switch_language" | default "Switch language" }}: {{ .label }}">
-      <span class="lang-label">{{ if eq $aiLang .lang }}{{ $sparkle | safeHTML }}{{ end }}{{ partial "language-mark.html" .lang }}</span>
+      {{ if eq $aiLang .lang }}{{ $sparkle | safeHTML }}{{ end }}
+      <span class="lang-label">{{ .short }}</span>
     </a>
         {{- end -}}
       {{- end -}}
     {{- else if gt (len $languages) 2 -}}
     <details class="lang-menu">
       <summary class="lang-toggle" aria-label="{{ i18n "switch_language" | default "Switch language" }}">
-        <span class="lang-label">{{ partial "language-mark.html" $page.Language.Lang }}</span>
+        <span class="lang-label">{{ upper $page.Language.Lang }}</span>
       </summary>
       <div class="lang-menu-options">
         {{- range $languages }}
