@@ -70,6 +70,8 @@
     --font-weight-medium: {{ $fonts.medium }};
     --font-weight-bold: {{ $fonts.bold }};
     --font-weight-title: {{ $fonts.title }};
+    --home-h1-size: 2.25rem;
+    --home-h1-size-small: 2rem;
     --header-text-size: 0.9rem;
     --header-title-size-small: 1.2em;
     --header-nav-size-small: 1.5rem;
@@ -1366,8 +1368,8 @@
   }
   @media screen {
     .home-content {
-      --beauty-h1-size: 2.25rem;
-      --beauty-h1-size-small: 2rem;
+      --beauty-h1-size: var(--home-h1-size);
+      --beauty-h1-size-small: var(--home-h1-size-small);
       --beauty-h1-margin: 0 var(--content-group-gap);
     }
   }

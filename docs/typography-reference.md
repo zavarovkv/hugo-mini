@@ -18,7 +18,7 @@ The compact layout starts at `48rem` and below (768 px with a 16 px browser defa
 | Body text / leading | 18/28 px | 19/29 px |
 | Standalone and archive H1 | 44 px | 32 px |
 | Article H1 | 46 px | 34 px |
-| Homepage H1 | 36 px | 32 px |
+| Homepage H1 | 36 px (`--home-h1-size`) | 32 px (`--home-h1-size-small`) |
 | Homepage H1 to opening paragraph | 24 px | 24 px |
 | Between introductory paragraphs | 12 px | 12 px |
 | Header to H1 on standalone pages | 48 px | 40 px |
