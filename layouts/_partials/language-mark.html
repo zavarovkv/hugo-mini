@@ -1,0 +1,5 @@
+{{- with resources.Get (printf "icons/language-%s.svg" .) -}}
+  {{- .Content | safeHTML -}}
+{{- else -}}
+  {{- upper . -}}
+{{- end -}}

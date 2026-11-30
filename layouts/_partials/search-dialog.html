@@ -4,7 +4,7 @@
     <form class="search-form" role="search">
       <label class="search-sr-only" for="search-query">{{ i18n "search" }}</label>
       <input id="search-query" type="search" placeholder="{{ i18n "search" }}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-status" maxlength="200">
-      <button type="button" class="search-close" aria-label="{{ i18n "search_close" }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l6 6M18 18l-6-6M18 6l-6 6M6 18l6-6"/></svg></button>
+      <button type="button" class="search-close" aria-label="{{ i18n "search_close" }}">{{ (resources.Get "icons/close.svg").Content | safeHTML }}</button>
     </form>
     <div class="search-content">
       <p id="search-status" class="search-status search-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>

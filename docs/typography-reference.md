@@ -62,13 +62,11 @@ headings keep their roles. Page overrides and `useDefaultFonts` remain supported
 | --- | --- | --- |
 | `--beauty-h1-transform` | LTR screen shift of `-0.025em` | `none` |
 | `--beauty-h2-transform` | LTR screen shift of `-0.02em` | `none` |
-| `--beauty-h1-hyphens` | `auto` up to 360 px; otherwise manual | `manual` |
+| `--beauty-h1-hyphens` | `manual` | `none` |
 | `--beauty-h1-hyphen-limit` | `10 4 4` word/fragment limit | Browser-dependent |
 
 Article titles align with the reading column. In left-to-right screen layouts, optical shifts align the visible edges of heading letters.
-Narrow-title hyphenation uses the document's language
-and browser dictionary. Wider titles retain balanced lines; other text keeps its wrapping.
-No soft hyphens or scripts modify sources or copied text.
+Titles wrap at spaces and respect authored soft hyphens. On narrow screens a word can split if it exceeds the full column width.
 
 These visual controls are independent of build-time punctuation. See
 [heading navigation](typography.md#heading-scroll-controls) and

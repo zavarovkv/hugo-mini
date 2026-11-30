@@ -240,12 +240,15 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || !nav.classList.contains('active')) return;
-      if (languages && languages.open) {
+      if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing) return;
+      if (languages && languages.open && (nav.classList.contains('active') || languages.contains(e.target))) {
+        e.preventDefault();
         languages.open = false;
         languages.querySelector('summary').focus();
         return;
       }
+      if (!nav.classList.contains('active')) return;
+      e.preventDefault();
       closeMenu();
       toggle.focus();
     });
@@ -707,9 +710,9 @@
   (function () {
     if (!navigator.clipboard) return;
     var svgCopy =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
     var svgCheck =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     var FEEDBACK_MS = 1500;
 
     document.querySelectorAll('.highlight').forEach(function (block) {
@@ -729,20 +732,17 @@
       btn.title = t('copy', 'Copy');
       btn.setAttribute('aria-label', t('copy', 'Copy'));
       btn.setAttribute('aria-live', 'polite');
-      btn.querySelector('svg').setAttribute('aria-hidden', 'true');
       var timer = null;
       btn.addEventListener('click', function () {
         navigator.clipboard
           .writeText(source)
           .then(function () {
             btn.innerHTML = svgCheck;
-            btn.querySelector('svg').setAttribute('aria-hidden', 'true');
             btn.setAttribute('aria-label', t('copied', 'Copied'));
             btn.classList.add('copied');
             if (timer) clearTimeout(timer);
             timer = setTimeout(function () {
               btn.innerHTML = svgCopy;
-              btn.querySelector('svg').setAttribute('aria-hidden', 'true');
               btn.setAttribute('aria-label', t('copy', 'Copy'));
               btn.classList.remove('copied');
               timer = null;

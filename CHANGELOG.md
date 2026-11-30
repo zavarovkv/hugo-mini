@@ -15,6 +15,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Changed
 
+- Search, menu, theme and language controls use larger outline icons. English and Russian have drawn letterforms.
+- Narrow titles keep words together when they fit the reading column.
 - Table headings align at the bottom, with compact spacing between wrapped lines.
 - First-column text aligns with the surrounding reading column.
 - Header and row dividers share the same thickness, including on high-density screens.

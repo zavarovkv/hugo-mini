@@ -88,6 +88,8 @@
     --footer-quotation-gap: 11rem;
     --footer-icon-size: 17px;
     --footer-icon-size-small: 22px;
+    --control-size: 28px;
+    --control-gap: 10px;
     --article-wide-width: 60rem;
     --article-edge-gap: 24px;
     --wavy-arrow-width: 2.25em;
@@ -96,6 +98,7 @@
     /* Surfaces & text */
     --background-color: #fff;
     --heading-color: #222;
+    --control-icon-color: #111;
     --text-color: #333;
     --color-muted: #6b737b;
     --color-secondary: #556677;
@@ -277,14 +280,11 @@
 {{ end }}
   }
 
-  /* Dictionary breaks help unusually long title words at the narrowest measure.
-     Wider screens, prose and print retain their existing wrapping. */
-  @media screen and (max-width: 360px) {
-    body.reading-layout {
-      --beauty-h1-hyphens: auto;
-    }
-  }
   @media screen and (max-width: 48rem) {
+    body.reading-layout h1 {
+      overflow-wrap: anywhere;
+    }
+
     .post-title {
       --beauty-h1-size: 2.125rem;
     }
@@ -377,10 +377,10 @@
     position: absolute;
     right: 100%;
     top: 0.1em;
-    width: 0.6em;
-    height: 0.6em;
+    width: 0.7em;
+    height: 0.7em;
     padding: 0.15em 0.35em 0.15em 0.15em;
-    color: var(--color-muted);
+    color: var(--control-icon-color);
     opacity: 0;
     text-decoration: none;
     border-bottom: none;
@@ -509,8 +509,8 @@
   }
 
   .copy-btn svg {
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
     transition: transform 0.2s ease;
   }
 
@@ -699,6 +699,7 @@
     --color-accent-border: rgba(255, 122, 64, 0.35);
     --background-color: #1a1a1a;
     --heading-color: #e8e8e8;
+    --control-icon-color: var(--heading-color);
     --text-color: #c7ccd1;
     --beauty-dropcap-color: color-mix(in srgb, var(--text-color) 80%, var(--color-primary));
     --color-secondary: var(--color-muted);
@@ -1152,8 +1153,8 @@
     display: none;
     justify-content: center;
     align-items: center;
-    width: 44px;
-    height: 44px;
+    width: var(--control-size);
+    height: var(--control-size);
     background: transparent;
     border: none;
     cursor: pointer;
@@ -1169,7 +1170,7 @@
     font: revert;
   }
 
-  .mobile-menu-toggle { color: var(--text-color); }
+  .mobile-menu-toggle { color: var(--control-icon-color); }
 
   .mobile-menu-icon {
     display: block;
@@ -1202,6 +1203,11 @@
 
   /* Mobile styles */
   @media (max-width: 48rem) {
+    :root {
+      --control-size: 44px;
+      --control-gap: 2px;
+    }
+
     html, body {
       overflow-x: hidden;
       box-sizing: border-box;
@@ -1723,8 +1729,9 @@
   /* Footer controls: lang + theme toggle grouped on the right */
   .footer-controls {
     display: flex;
+    flex: none;
     align-items: center;
-    gap: 10px;
+    gap: var(--control-gap);
   }
 
   /* Quiet icon controls keep their hit areas without drawing a container. */
@@ -1735,11 +1742,11 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    height: 28px;
+    height: var(--control-size);
     background: transparent;
     border: 0;
     border-radius: 9999px;
-    color: var(--color-muted);
+    color: var(--control-icon-color);
     text-decoration: none;
     cursor: pointer;
     overflow: hidden;
@@ -1755,19 +1762,24 @@
     transform: scale(0.95);
   }
 
-  /* Language control — compact pill for two languages, native menu for more. */
+  /* Keep the language glyph aligned to the same slot as the theme icon.
+     The optional translation marker extends toward the outside of the pair. */
   .lang-toggle {
-    min-width: 42px;
-    padding: 0 9px;
+    min-width: var(--control-size);
+    padding: 0;
+  }
+  .lang-toggle:has(.lang-label > svg:not(.lang-sparkle)) {
+    justify-items: end;
+    padding-inline: 2px calc((var(--control-size) - 24px) / 2);
   }
 
   .lang-label {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: 3px;
     font-family: var(--font-main);
-    font-size: 0.75rem;
-    font-weight: var(--font-weight-bold);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
     letter-spacing: 0.5px;
     color: inherit;
     pointer-events: none;
@@ -1821,7 +1833,7 @@
   /* Icon-only geometry; language keeps its wider pill. */
   .theme-toggle,
   .search-toggle-desktop {
-    width: 28px;
+    width: var(--control-size);
     padding: 0;
   }
 
@@ -1831,8 +1843,6 @@
 
   .search-toggle-desktop svg {
     display: block;
-    width: 16px;
-    height: 16px;
   }
 
   .theme-toggle:is(:hover, :focus-visible) {
@@ -1914,10 +1924,6 @@
       --footer-icon-size: var(--footer-icon-size-small);
       gap: 16px;
     }
-    .footer-controls { gap: 10px; }
-    .lang-toggle { min-width: 48px; height: 34px; }
-    .theme-toggle { width: 34px; height: 34px; }
-    .theme-toggle svg { width: 20px; height: 20px; }
 
     /* The same bar sits below the links and scrolls with short menus. */
     .main-nav > .footer-bar {
@@ -1934,8 +1940,7 @@
       min-height: 44px;
       padding-inline: 8px;
     }
-    .main-nav .footer-controls { margin-inline-start: auto; gap: 4px; }
-    .main-nav :is(.lang-toggle, .theme-toggle) { min-width: 44px; min-height: 44px; }
+    .main-nav .footer-controls { margin-inline-start: auto; }
     .main-nav .lang-menu-options { max-height: 50dvh; overflow-y: auto; }
   }
 
@@ -2216,7 +2221,7 @@ body.search-open { position: fixed; inset-inline: 0; }
 .search-dialog .search-close {
   flex: none; width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 10px;
   border: 0; border-radius: 4px; background: transparent;
-  color: var(--text-color); font: var(--font-weight-body) 14px/1.5 var(--font-main); cursor: pointer;
+  color: var(--control-icon-color); font: var(--font-weight-body) 14px/1.5 var(--font-main); cursor: pointer;
 }
 .search-dialog .search-close:disabled { cursor: progress; opacity: 0.5; }
 .search-close svg { display: block; width: 24px; height: 24px; }
@@ -2225,7 +2230,7 @@ body.search-open { position: fixed; inset-inline: 0; }
      Otherwise logo-only headers grow when JavaScript initializes search. */
   html.hugo-mini-js .header-container:has(.search-toggle-desktop[hidden])::after { content: ""; flex: none; width: 28px; height: 28px; }
   .search-form { grid-template-columns: 28px minmax(0, 1fr) 28px; }
-  .search-dialog .search-close { width: 28px; height: 28px; min-height: 28px; min-block-size: 0; padding: 2px; color: var(--color-muted); transition: color 0.2s ease, transform 0.15s ease; }
+  .search-dialog .search-close { width: 28px; height: 28px; min-height: 28px; min-block-size: 0; padding: 2px; transition: color 0.2s ease, transform 0.15s ease; }
   .search-dialog .search-close:is(:hover, :focus-visible) { color: var(--color-accent); }
   .search-dialog .search-close:active { transform: scale(0.95); }
 }

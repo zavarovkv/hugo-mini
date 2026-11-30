@@ -151,7 +151,7 @@ weight = 1
       const mobile = links.find((link) => link[2] === "mobile");
       const desktop = links.find((link) => link[2] === "desktop");
       assert.ok(mobile[3].includes(label) && !mobile[3].includes("<svg"), "mobile search is text-only");
-      assert.ok(desktop[3].includes("<svg"), "desktop search keeps the Octicon");
+      assert.ok(desktop[3].includes("<svg"), "desktop search has an icon");
       const languageToggle = home.match(/<a\b[^>]*\bclass=(?:"lang-toggle"|lang-toggle)[^>]*>([\s\S]*?)<\/a>/);
       assert.ok(languageToggle, "the other language is available in the footer");
       assert.equal(attribute(languageToggle[0], "data-lang"), langPath ? "en" : "ru");
