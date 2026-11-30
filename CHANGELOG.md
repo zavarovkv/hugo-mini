@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Changed
 
+- Lower the letter height of the EN and RU language icons while keeping their strokes and click targets consistent with the theme toggle.
 - Search, menu, theme and language controls use larger outline icons. English and Russian have drawn letterforms.
 - Narrow titles keep words together when they fit the reading column.
 - Table headings align at the bottom, with compact spacing between wrapped lines.
