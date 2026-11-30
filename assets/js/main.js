@@ -288,7 +288,7 @@
     function query() { return input.value.trim().replace(/\s+/g, ' '); }
     function message(key, fallback) {
       status.classList.remove('search-sr-only');
-      status.classList.toggle('search-empty', key === 'searchEmpty');
+      status.classList.toggle('search-empty', key === 'searchEmpty' || key === 'searchUnavailable');
       status.textContent = t(key, fallback);
     }
     function links() { return Array.from(results.querySelectorAll('a')); }
@@ -398,7 +398,7 @@
       // Failure has the same quiet presentation as an empty result, but is not
       // cached as a completed query: Enter, editing or reopening can try again.
       reset();
-      message('searchEmpty', 'Nothing found');
+      message('searchUnavailable', 'Search is unavailable. Press Enter to retry.');
       engine = null; attempts++;
       if (focused) input.focus({ preventScroll: true });
       dialog.scrollTop = 0;

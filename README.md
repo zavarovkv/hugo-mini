@@ -23,7 +23,7 @@ Mini includes **Inter**. The live demo uses Story for body text, Sourdine for ar
 - **Portraits.** Add a short [hover animation](docs/configuration.md) to your avatar.
 - **Navigation.** Switch language or color scheme from the footer or mobile menu. Both include your social links. Keyboard shortcuts and English and Russian interface text are built in.
 - **Search.** [Pagefind](docs/search.md) searches full text in the reader’s language. The starter enables search and rebuilds the index with the site.
-- **Publishing.** Sitemap, RSS and social preview cards. Optional JSON Feed, Telegram comments, sharing controls and analytics.
+- **Publishing.** Sitemap, RSS and social preview cards. Optional JSON Feed, Telegram comments, sharing controls and analytics. Analytics run only in production builds.
 
 ## Quick start
 

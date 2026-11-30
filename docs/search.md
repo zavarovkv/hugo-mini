@@ -73,7 +73,7 @@ Homepages, archives, taxonomy lists, 404 pages, drafts, future and expired pages
 
 ## If a published page never appears
 
-An unavailable index and a query with no matches show the same empty state. Editing the query, pressing Enter after a failure, or reopening search retries the request.
+If the index cannot load, search announces the failure and offers a retry. Editing the query, pressing Enter after a failure, or reopening search retries the request.
 
 1. Check the page is published, uses the current language and meets the inclusion rules above.
 2. Open `pagefind/pagefind-entry.json` under the site's base URL. It should return JSON. Locally, start `npm run dev` and wait for indexing. On a host, check that the build succeeded and uploaded `pagefind/` with the HTML.

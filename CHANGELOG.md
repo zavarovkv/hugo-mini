@@ -8,6 +8,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ## [Unreleased]
 
+- Keep analytics off in development, announce search failures, and preserve icon sizes in narrow footers. Scrollable tables wrap long cells in print.
+
 ### Added
 
 - Header avatars can play a short, opt-in sprite animation on pointer hover in either color scheme.

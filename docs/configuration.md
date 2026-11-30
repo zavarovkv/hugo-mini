@@ -133,7 +133,7 @@ overrides. `dropCap` and `wideCode` are per-page options, described in
 | `mermaidSrc` | [Mermaid](media.md#choose-how-to-load-mermaid) classic script | Pinned CDN URL |
 | `mermaidModuleSrc` | Mermaid ESM entry; overrides `mermaidSrc` | Unset |
 
-Analytics loads only when configured. Choose any combination:
+Configured analytics load in production builds. Development previews and Hugo servers omit the trackers. Choose any combination:
 
 | Provider | Parameters |
 | --- | --- |

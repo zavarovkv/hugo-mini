@@ -84,12 +84,12 @@ export function searchContracts({test, expect, site = false}) {
     await expect(page.locator('.search-toggle-desktop')).toBeFocused();
   });
 
-  test('a failed module download shows an empty state and Enter recovers', async ({page}) => {
+  test('a failed module download explains the failure and Enter recovers', async ({page}) => {
     let unavailable=true;
     await page.route('**/pagefind/pagefind.js*', route=>unavailable ? route.abort() : route.continue());
     await page.goto('/browser-checks/');
     await open(page, 'orchidquartz');
-    await expect(page.locator('.search-status')).toHaveText(site ? 'Ничего не нашлось' : 'Nothing found');
+    await expect(page.locator('.search-status')).toHaveText(site ? 'Поиск недоступен. Нажмите Enter, чтобы повторить.' : 'Search is unavailable. Press Enter to retry.');
     await expect(page.locator('.search-status')).toHaveClass(/search-empty/);
     await expect(page.locator('.search-result, .search-retry')).toHaveCount(0);
     await expect(page.locator('.search-results')).toHaveAttribute('aria-busy','false');
@@ -115,7 +115,7 @@ export function searchContracts({test, expect, site = false}) {
     await page.route(`**/pagefind/**/${asset}`, route => unavailable ? route.abort() : route.continue());
     await page.goto('/browser-checks/');
     await open(page, 'orchidquartz');
-    await expect(page.locator('.search-status')).toHaveText(site ? 'Ничего не нашлось' : 'Nothing found');
+    await expect(page.locator('.search-status')).toHaveText(site ? 'Поиск недоступен. Нажмите Enter, чтобы повторить.' : 'Search is unavailable. Press Enter to retry.');
     await expect(page.locator('.search-result, .search-retry')).toHaveCount(0);
     await expect(page.locator('#site-search')).not.toHaveClass(/search-loading/);
     unavailable = false;
@@ -151,7 +151,7 @@ export function searchContracts({test, expect, site = false}) {
     await expect(page.locator('.search-result')).toBeFocused();
     await page.evaluate(()=>window.failSearch());
     await expect(page.locator('.search-result')).toHaveCount(0);
-    await expect(page.locator('.search-status')).toHaveText(site ? 'Ничего не нашлось' : 'Nothing found');
+    await expect(page.locator('.search-status')).toHaveText(site ? 'Поиск недоступен. Нажмите Enter, чтобы повторить.' : 'Search is unavailable. Press Enter to retry.');
     await expect(page.locator('.search-results')).toHaveAttribute('aria-busy','false');
     await expect(input).toBeFocused();
     // Returning to the last successful text must search again, not reuse the

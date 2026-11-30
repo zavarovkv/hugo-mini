@@ -176,6 +176,9 @@ other = "Результаты поиска"
 [search_loading]
 other = "Ищем…"
 
+[search_unavailable]
+other = "Поиск недоступен. Нажмите Enter, чтобы повторить."
+
 [search_empty]
 other = "Ничего не нашлось"
 

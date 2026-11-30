@@ -228,3 +228,19 @@ test('section links and stable widths work without JavaScript', async ({ browser
     await context.close();
   }
 });
+
+test('a full footer keeps the social icons legible at phone width', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/browser-checks/');
+  const footer = page.locator('footer .footer-bar').last();
+  const sizes = await footer.evaluate(bar => {
+    const group = bar.querySelector('.social-icons');
+    while (group.children.length < 9) group.append(group.firstElementChild.cloneNode(true));
+    return Array.from(group.querySelectorAll('svg'), svg => ({
+      width: svg.getBoundingClientRect().width,
+      expected: parseFloat(getComputedStyle(svg).height),
+    }));
+  });
+  for (const icon of sizes) expect(icon.width).toBeCloseTo(icon.expected, 0);
+  expect(await footer.evaluate(bar => bar.scrollWidth <= bar.clientWidth + 1)).toBe(true);
+});

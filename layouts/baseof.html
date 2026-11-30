@@ -34,6 +34,8 @@
   <script>{{ .Content | safeJS }}</script>
   {{- end }}
 
+  {{- $analytics := and hugo.IsProduction (not hugo.IsServer) }}
+  {{- if $analytics }}
   {{- with .Site.Params.yandexMetrikaId }}
   <!-- Yandex.Metrika counter (deferred to avoid blocking first paint) -->
   <script>
@@ -71,6 +73,8 @@
   {{- with .Site.Params.umamiWebsiteId }}
   <!-- Umami Analytics (privacy-friendly, cookieless) -->
   <script defer data-website-id="{{ . }}" src="{{ default "https://cloud.umami.is/script.js" $.Site.Params.umamiSrc }}"></script>
+  {{- end }}
+
   {{- end }}
 
   {{ if .Params.math }}
@@ -163,9 +167,9 @@
   {{- end -}}
 {{- end -}}
 <body class="{{ block "bodyClass" . }}{{ end }}" data-i18n="{{ $i18n | jsonify }}"{{ if .Param "headingScroll" }} data-heading-scroll="true"{{ end }}{{ if .Params.math }} data-math="true"{{ end }}{{ with $mermaid }} data-mermaid="{{ . | jsonify }}"{{ end }}>
-  {{- with .Site.Params.yandexMetrikaId }}
+  {{- if $analytics }}{{ with .Site.Params.yandexMetrikaId }}
   <noscript><div><img src="https://mc.yandex.ru/watch/{{ . }}" class="analytics-noscript" alt="" /></div></noscript>
-  {{- end }}
+  {{- end }}{{ end }}
   
   {{- /* header / main / footer are blocks so a template can replace just one
          region without copying this whole file. Defaults keep the theme's
