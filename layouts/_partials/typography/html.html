@@ -1,6 +1,7 @@
 {{- /* Tokenize a content fragment. Quoted attributes and comments are atomic;
      only text outside protected elements and TeX delimiters reaches text.html. */ -}}
 {{- $parts := slice -}}
+{{- $linkStart := -1 -}}
 {{- $pending := "" -}}
 {{- $protected := "" -}}
 {{- $rawChild := "" -}}
@@ -50,6 +51,13 @@
       {{- $quoteStack = $prose.quoteStack -}}
       {{- $pending = "" -}}
     {{- end -}}
+    {{- if and $closing (eq $tag "a") (ge $linkStart 0) -}}
+      {{- if lt $linkStart (len $parts) -}}
+        {{- $label := delimit (after $linkStart $parts) "" -}}
+        {{- $parts = (first $linkStart $parts) | append (partial "typography/quoted-link.html" $label) -}}
+      {{- end -}}
+      {{- $linkStart = -1 -}}
+    {{- end -}}
     {{- $parts = $parts | append $token -}}
     {{- $skip := in $verbatim $tag -}}
     {{- if and $tag (not $closing) (in (lower $token) "data-typography") -}}
@@ -65,6 +73,7 @@
       {{- $depth = 1 -}}
       {{- $hangingStart = false -}}
     {{- else if $tag -}}
+      {{- if and (eq $tag "a") (not $closing) -}}{{- $linkStart = len $parts -}}{{- end -}}
       {{- /* Lists (including footnotes), tables and figures have their own
            markers or edges; their paragraphs must not hang into that space. */ -}}
       {{- if in (slice "ul" "ol" "table" "figure" "aside") $tag -}}

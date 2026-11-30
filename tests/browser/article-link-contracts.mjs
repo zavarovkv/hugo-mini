@@ -38,6 +38,13 @@ export function articleLinkContracts({test, expect}) {
     await page.goto(baseURL + '/article-link-checks/');
     await expect(page.getByRole('link',{name:'Internal page',exact:true})).toHaveAttribute('target','_blank');
     await expect(page.getByRole('link',{name:'Same page anchor',exact:true})).not.toHaveAttribute('target','_blank');
+    for (const name of ['«A quoted title»', '“An English title”']) {
+      const link = page.getByRole('link', {name, exact:true});
+      await expect(link).toHaveCSS('text-decoration-line','none');
+      await expect(link.locator('.beauty-link-label')).toHaveText(name.slice(1, -1));
+      await expect(link.locator('.beauty-link-label')).toHaveCSS('text-decoration-line','underline');
+    }
+    await expect(page.getByRole('link',{name:'Read «this title»'})).toHaveCSS('text-decoration-line','underline');
     await context.close();
   });
 }

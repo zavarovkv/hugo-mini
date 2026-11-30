@@ -20,3 +20,7 @@ articleLinksNewTab = true
 Native footnotes stay in this page[^one].
 
 [^one]: The return link also stays in this page.
+
+[«A *quoted* title»](/blog/) and [“An English title”](/blog/).
+
+[Read «this title»](/blog/)

@@ -51,6 +51,8 @@ ISO-date table cells receive `<time>` and stay on one line. Bookshelves retain
 Thematic breaks use `--beauty-rule-margin: 2rem 1rem`: 32 px before the rule
 and 16 px after it. Menu and search-row dividers retain symmetric spacing.
 
+Quoted links use the ordinary link underline on the words inside the quotation marks.
+
 ## Headings
 
 [Font profiles](fonts.md) change families and real weights without changing geometry.

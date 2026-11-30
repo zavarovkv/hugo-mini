@@ -22,6 +22,8 @@ and Beauty.css controls layout. Sources stay unchanged; no browser script rewrit
 
 The first four rules are provided by Goldmark. Mini formats existing number groups and spacing at build time. U+00A0 is a nonbreaking space; U+202F is a narrow nonbreaking space. Russian-only transformations are documented in the [Russian guide](typography.ru.md).
 
+When quotation marks are part of the link text, for example `[«Title»](url)`, both marks are clickable. The underline covers the title between them.
+
 ## Scope and exclusions
 
 - Mini processes text between HTML tags. Number formatting runs on fragments with digits, and Russian quotation nesting carries across inline tags.

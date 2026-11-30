@@ -1,0 +1,11 @@
+{{- /* The link keeps both quotes. Beauty underlines only the inline label between them. */ -}}
+{{- $label := string . -}}
+{{- $pairs := dict "«" "»" "“" "”" "„" "“" "‘" "’" -}}
+{{- $mark := `[«»“”„‘’]|&(?:[lr]aquo|[lrb]dquo|[lr]squo|#[0-9]+|#[xX][0-9a-fA-F]+);` -}}
+{{- with findRESubmatch (printf `(?s)^(<span class="beauty-hanging-open">)?(%s)(</span>)?(.+)(%s)$` $mark $mark) $label 1 -}}
+  {{- $m := index . 0 -}}
+  {{- if eq (index $pairs (htmlUnescape (index $m 2))) (htmlUnescape (index $m 5)) -}}
+    {{- $label = printf `%s%s%s<span class="beauty-link-label">%s</span>%s` (index $m 1) (index $m 2) (index $m 3) (index $m 4) (index $m 5) -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($label | safeHTML) -}}

@@ -151,11 +151,11 @@ weight=3
         assert.equal(paragraph(html, "particles"), "Он\u00a0же сделал\u00a0бы: сказал\u00a0ли, верно\u00a0ль, остался\u00a0б. Желание быстрое.");
         assert.equal(paragraph(html, "already-bound"), "из\u2011за, т.\u00a0е., сказал\u00a0бы, и\u00a0на\u00a0улице.", "already formatted text stays unchanged");
         assert.ok(html.includes('<a href="/files/из-за" title="т. е. сказал бы">сказал\u00a0бы, из\u2011за</a>'), "only link text is formatted");
-        assert.equal(paragraph(html, "quoted-link"), '<a href="/book?name=из-за" title="«Фильм «Звездные войны»»">&laquo;Фильм &bdquo;Звездные войны&ldquo;&raquo;</a>.', "quoted link text is normalized without modifying attributes");
+        assert.equal(paragraph(html, "quoted-link"), '<a href="/book?name=из-за" title="«Фильм «Звездные войны»»">&laquo;<span class="beauty-link-label">Фильм &bdquo;Звездные войны&ldquo;</span>&raquo;</a>.', "quoted link text is normalized without modifying attributes");
         assert.equal(paragraph(html, "quote-url"), "https://example.org/«Звездные-войны»", "visible URL quotation marks stay intact");
         assert.equal(paragraph(html, "disabled-fragment"), "«Фильм «Звездные войны»» - текст в 16px.");
       } else {
-        assert.equal(paragraph(html, "quoted-link"), paragraph(original, "quoted-link"), "English link quotes are not normalized");
+        assert.equal(paragraph(html, "quoted-link"), '<a href="/book?name=из-за" title="«Фильм «Звездные войны»»">«<span class="beauty-link-label">Фильм «Звездные войны»</span>»</a>.', "English preserves the authored quote characters");
         for (const id of ["short-chain", "compounds", "abbreviations", "particles", "already-bound"]) assert.equal(paragraph(html, id), paragraph(original, id), "English prose does not receive Russian rules");
         assert.match(html, /&ldquo;A quote&rdquo; &ndash; three dots&hellip;/, "native Goldmark typography is retained");
         assert.equal(paragraph(html, "nested-quotes"), "«Фильм «Звездные войны»» - полный восторг!", "English punctuation is not rewritten");

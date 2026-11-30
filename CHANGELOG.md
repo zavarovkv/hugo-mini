@@ -17,6 +17,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Changed
 
+- Fully quoted links in Russian and English prose keep their quotation marks clickable and underline the title inside.
+
 - Language codes use the regular body face at 15 px, centered beside the theme toggle.
 - Search, menu and theme controls use larger outline icons.
 - Narrow titles keep words together when they fit the reading column.
