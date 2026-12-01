@@ -1,0 +1,11 @@
+{{- /* Prefer the public slug, keeping existing Markdown section IDs intact. */ -}}
+{{- $base := path.Base (strings.TrimSuffix "/" (urls.Parse .RelPermalink).Path) | anchorize -}}
+{{- $id := $base -}}
+{{- $sections := .Fragments.Identifiers -}}
+{{- if in $sections $base -}}
+  {{- range seq 2 (add 2 (len $sections)) -}}
+    {{- $id = printf "%s-%d" $base . -}}
+    {{- if not (in $sections $id) }}{{ break }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $id -}}

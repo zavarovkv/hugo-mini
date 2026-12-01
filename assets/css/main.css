@@ -831,6 +831,13 @@
     }
   }
 
+  /* Use the quotation face for significant numbers throughout the site. */
+  .beauty-stat-value {
+    --beauty-heading-font: var(--font-quote);
+    --beauty-heading-weight: var(--font-weight-quote);
+    --beauty-stat-color: var(--heading-color);
+  }
+
   /* Project identity links keep heading color without editorial underlines. */
   .brand-link {
     --beauty-link: var(--beauty-heading);

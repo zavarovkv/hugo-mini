@@ -74,6 +74,8 @@ These visual controls are independent of build-time punctuation. See
 [heading navigation](typography.md#heading-scroll-controls) and
 [focus states](customization.md#focus-and-controls) for interaction behavior.
 
+Article and list H1 anchors use the public page slug. Custom headings can supply their own ID.
+
 ## Quotations
 
 See [authoring examples](typography.md#quotations-and-attributions).
@@ -98,6 +100,8 @@ Attributions wrap within the quote width; native `blockquote footer` and caption
 after direct blockquotes align to the inline end too. Image captions have separate
 roles. Hanging marks do not change line height; print restores inline punctuation
 at normal scale. Leads use ordinary paragraph spacing in print.
+
+Prices and counters use Beauty’s `.beauty-stat-value` with the quotation face, `.beauty-stat-unit` for the unit, and `.beauty-stat-label` for the caption.
 
 ## Drop caps
 

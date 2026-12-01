@@ -189,7 +189,7 @@ Set `headingScroll = true` in site or page params (default: `false`).
 | Option/Alt + Down / Up | Next / previous H1/H2 relative to the reading position; no wrapping. |
 | Click H3 | Keep the normal copy-link behavior. |
 
-H1 links to `#page-title`. H2 retains its section ID. Between sections, Up returns to the current heading. Browser back/forward navigation works with these links. Editing, selections, modified clicks and open menus or dialogs keep their usual behavior.
+Article and list titles link to their public slug (for example, `/notes/#notes`). H2 retains its section ID. Custom headings keep authored IDs or receive an ID derived from their text. Old `#page-title` links still resolve. Between sections, Up returns to the current heading. Browser back/forward navigation works with these links. Editing, selections, modified clicks and open menus or dialogs keep their usual behavior.
 
 Custom templates can add `data-heading-scroll` to H3–H6 or `data-heading-reset` to clear the URL fragment. The `.no-anchor` class excludes a heading. Reduced motion uses instant scrolling. Without JavaScript, original H2/H3 links remain available. [Article-to-article shortcuts](content.md#article-keyboard-navigation)
 

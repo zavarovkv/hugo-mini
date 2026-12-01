@@ -8,6 +8,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ## [Unreleased]
 
+- Article and list titles use their public slug for heading links. Existing title bookmarks resolve to the new anchors.
+- Prices and numeric highlights share the quotation font and Beauty's value, unit and caption typography.
 - Keep analytics off in development, announce search failures, and preserve icon sizes in narrow footers. Scrollable tables wrap long cells in print.
 
 ### Added

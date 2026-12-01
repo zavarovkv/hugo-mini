@@ -785,7 +785,7 @@
       var anchor = heading.querySelector(':scope > .heading-anchor');
       if (anchor) anchor.remove();
       if (!heading.id) {
-        var base = heading.tagName === 'H1' ? 'page-title' : 'section-' + (index + 1);
+        var base = heading.textContent.trim().normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section-' + (index + 1);
         var id = base;
         var suffix = 2;
         while (document.getElementById(id)) id = base + '-' + suffix++;
@@ -827,6 +827,18 @@
         align(heading);
       });
     });
+
+    // Previously shared title fragments still lead to the corresponding section.
+    var legacy = /^#page-title(?:-(\d+))?$/.exec(window.location.hash);
+    if (legacy && !document.getElementById(legacy[0].slice(1))) {
+      var previous = headings.filter(function (h) { return h.tagName === 'H1'; })[Number(legacy[1] || 1) - 1];
+      if (previous) {
+        var url = new URL(window.location.href);
+        url.hash = previous.id;
+        window.history.replaceState(window.history.state, '', url.href);
+        previous.scrollIntoView();
+      }
+    }
 
     function cancelDestination() { destination = null; settledScrollY = null; }
     ['wheel', 'touchstart', 'pointerdown'].forEach(function (type) {
