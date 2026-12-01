@@ -101,7 +101,7 @@ after direct blockquotes align to the inline end too. Image captions have separa
 roles. Hanging marks do not change line height; print restores inline punctuation
 at normal scale. Leads use ordinary paragraph spacing in print.
 
-Prices and counters use Beauty’s `.beauty-stat-value` with the quotation face, `.beauty-stat-unit` for the unit, and `.beauty-stat-label` for the caption.
+Prices and counters use Beauty’s `.beauty-stat-value` with the quotation face, `.beauty-stat-unit` for the unit, and `.beauty-stat-label` for the caption. Use `.beauty-stat-delta` for a smaller change under the number. Set `data-direction="up"` or `"down"` for a signed change.
 
 ## Drop caps
 
