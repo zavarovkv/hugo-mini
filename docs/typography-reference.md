@@ -155,7 +155,7 @@ Caption roles and wide-layout limits are defined in the [media guide](media.md).
 
 Project/archive arrows share `link-arrow.html`: one path, a 1-unit stroke on a
 16-unit canvas, rotated -45° for external links. `beauty-link-icon` uses `1em`
-size and `currentColor`. Its center sits half a cap height above the text baseline.
+size and `currentColor`. Its center sits half the font’s x-height above the text baseline.
 The underlined label supplies the accessible name.
 
 | Motion | Default |
