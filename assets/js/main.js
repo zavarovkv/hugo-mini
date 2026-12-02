@@ -96,6 +96,24 @@
     }
   }
 
+  ready(function initRandomArticles() {
+    document.querySelectorAll('a[data-random-articles]').forEach(function (link) {
+      var urls = JSON.parse(link.dataset.randomArticles);
+      if (urls.length < 2) return;
+      var previous;
+      function choose() {
+        var choices = urls.filter(function (url) { return url !== previous; });
+        previous = choices[Math.floor(Math.random() * choices.length)];
+        link.setAttribute('href', previous);
+      }
+      choose();
+      // Let the browser open the advertised href before choosing the next one.
+      function afterOpen() { setTimeout(choose, 0); }
+      link.addEventListener('click', afterOpen);
+      link.addEventListener('auxclick', afterOpen);
+    });
+  });
+
   // Markdown receives this policy at build time; cover authored HTML and
   // shortcode links here as well, strictly inside opted-in article bodies.
   ready(function initArticleLinkTargets() {

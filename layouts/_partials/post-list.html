@@ -1,6 +1,4 @@
 {{- $page := .Page -}}
-{{- $archive := .Archive -}}
-{{- $archiveLabel := .ArchiveLabel | default (i18n "articles") -}}
 {{- with .Pages -}}
 <section class="{{ $.Class }}">
   <h2 class="posts-group-title">{{ $.Title }}</h2>
@@ -9,9 +7,26 @@
     <li><a href="{{ .RelPermalink }}">{{ partial "typography/title.html" . }}</a></li>
     {{- end }}
   </ul>
-  {{- with $archive }}
-  {{- $url := partial "localized-link.html" (dict "Destination" . "Page" $page) }}
-  <p><a class="archive-link" href="{{ $url }}"><span class="archive-label beauty-link-label">{{ $archiveLabel }}</span><span class="archive-arrow beauty-link-icon" aria-hidden="true">{{ partial "link-arrow.html" "forward" }}</span></a></p>
+  {{- $actions := slice -}}
+  {{- with $.Archive -}}
+    {{- $url := partial "localized-link.html" (dict "Destination" . "Page" $page) -}}
+    {{- $actions = $actions | append (dict "url" $url "label" ($.ArchiveLabel | default (i18n "articles"))) -}}
+  {{- end -}}
+  {{- with $.RandomLabel -}}
+    {{- $urls := slice -}}
+    {{- range where (partialCached "main-pages.html" $page $page.Language.Lang) "Draft" false -}}
+      {{- $urls = $urls | append .RelPermalink -}}
+    {{- end -}}
+    {{- with $urls -}}
+      {{- $actions = $actions | append (dict "url" (index . 0) "label" $.RandomLabel "choices" .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $actions }}
+  <p{{ if gt (len .) 1 }} class="post-list-actions"{{ end }}>
+    {{- range . }}
+    <a class="archive-link" href="{{ .url }}"{{ with .choices }} data-random-articles="{{ . | jsonify }}"{{ end }}><span class="archive-label beauty-link-label">{{ .label }}</span><span class="archive-arrow beauty-link-icon" aria-hidden="true">{{ partial "link-arrow.html" "forward" }}</span></a>
+    {{- end }}
+  </p>
   {{- end }}
 </section>
 {{- end -}}

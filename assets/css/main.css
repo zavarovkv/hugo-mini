@@ -1404,6 +1404,13 @@
     margin-block: var(--section-gap);
   }
   :is(.latest-posts, .featured-posts) > :last-child { margin-block-end: 0; }
+  .post-list-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--content-item-gap);
+    align-items: baseline;
+    justify-items: start;
+  }
 
   .posts-group-title {
     font-size: 1em;

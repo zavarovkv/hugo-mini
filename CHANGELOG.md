@@ -18,6 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Added
 
+- Homepage post lists can show a random article link alongside the archive link.
 - Custom layouts can reuse the homepage H1 sizes through `--home-h1-size` and `--home-h1-size-small`.
 - Header avatars can play a short, opt-in sprite animation on pointer hover in either color scheme.
 - The mobile menu includes the footer’s social links, language switcher and color-scheme toggle.

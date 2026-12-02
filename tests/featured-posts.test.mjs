@@ -44,7 +44,7 @@ test("featured articles preserve editorial order, visibility, and the current la
     }
     const archiveLabel = lang === "en" ? "Read all essays" : "Все статьи";
     await writeFile(join(root, `content/${lang}/_index.md`), `+++\n+++\n
-{{< featured-posts archive="/writing/" archiveLabel="${archiveLabel}" >}}
+{{< featured-posts archive="/writing/" archiveLabel="${archiveLabel}" randomLabel="Random" >}}
 
 {{< latest-posts count="3" >}}
 `);
@@ -121,9 +121,9 @@ weight = 2
           `${lang}: the heading uses the current language`);
         const expected = ["third", "old", "next"].map(name => `/sub/${prefix}essays/${lang}-${name}/`);
         if (lang === "en") expected.push("/sub/essays/en-only/");
-        expected.push(`/sub/${prefix}writing/`);
+        expected.push(`/sub/${prefix}writing/`, `/sub/${prefix}essays/${lang}-latest/`);
         assert.deepEqual(links(featured), expected,
-          `${lang}: content references resolve to ordered, deduplicated, eligible current-language URLs and the archive`);
+          `${lang}: selection, archive and no-script random destination use eligible current-language URLs`);
         assert.ok(featured.includes(lang === "en" ? "Read all essays" : "Все статьи"),
           `${lang}: the archive retains its custom label`);
         for (const name of ["third", "old", "next"]) {
