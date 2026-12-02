@@ -46,7 +46,7 @@
 
   <div class="footer-controls">
     {{- $languages := partial "language-options.html" $page -}}
-    {{- $sparkle := `<svg class="lang-sparkle" viewBox="0 0 16 16" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M8 0l1.5 4.5L14 6l-4.5 1.5L8 12l-1.5-4.5L2 6l4.5-1.5z"/><path d="M12.5 9l.75 2.25L15.5 12l-2.25.75L12.5 15l-.75-2.25L9.5 12l2.25-.75z" opacity=".6"/></svg>` -}}
+    {{- $sparkle := `<svg class="lang-sparkle" viewBox="0 -0.5 16 16" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M8 0l1.5 4.5L14 6l-4.5 1.5L8 12l-1.5-4.5L2 6l4.5-1.5z"/><path d="M12.5 9l.75 2.25L15.5 12l-2.25.75L12.5 15l-.75-2.25L9.5 12l2.25-.75z" opacity=".6"/></svg>` -}}
     {{- $aiLang := site.Params.aiTranslatedLang -}}
     {{- if eq (len $languages) 2 -}}
       {{- range $languages -}}

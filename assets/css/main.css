@@ -1786,6 +1786,7 @@
     min-inline-size: var(--lang-label-width);
     text-align: center;
     font: var(--font-weight-body) 0.9375rem/1 var(--font-main);
+    text-box: trim-both cap alphabetic;
   }
 
   .lang-sparkle {

@@ -8,6 +8,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ## [Unreleased]
 
+- Align link arrows with capital letters and center the language label and translation marker in the footer icon row.
+
 - Numeric highlights use a clearer label and an optional smaller daily change from Beauty.css.
 
 - Article and list titles use their public slug for heading links. Existing title bookmarks resolve to the new anchors.
