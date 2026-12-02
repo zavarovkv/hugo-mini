@@ -35,7 +35,7 @@ the archive link. The article archive uses the same 16 px heading gap and
 - Posts appear newest first. Hidden posts are excluded; normal Hugo builds also exclude drafts and future posts.
 - Pinning applies only to category listings. With no eligible posts, the block is omitted.
 - `archive` adds a link below the list; its optional `archiveLabel` defaults to the localized “Articles” label. Internal page URLs resolve in the current language when available.
-- `randomLabel="Random"` adds a link alongside the archive. It picks from all listed posts in the current language on the reader's device. With JavaScript disabled it opens the newest listed post. Both post-list shortcodes accept this option.
+- `randomLabel="Random"` adds a link beside the archive on desktop and below it on mobile. It picks from all listed posts in the current language on the reader's device. With JavaScript disabled it opens the newest listed post. Both post-list shortcodes accept this option.
 
 Titles wrap normally within the column. The archive link uses medium weight and
 a small arrow; ordinary article links stay light. Arrow motion respects reduced-motion
