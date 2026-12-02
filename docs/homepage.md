@@ -22,7 +22,8 @@ following text. Paragraphs use a compact 12 px interval.
 Columns begin 64 px after the introduction above `48rem`; mobile and print use
 the shared 56 px section gap. Within homepage columns, allow 16 px after section
 headings and between projects, 8 px between article titles, and 12 px before
-the archive link. The article archive uses the same 16 px heading gap and
+the archive link alone. A pair of archive and random links starts 20 px below
+the list. The article archive uses the same 16 px heading gap and
 8 px item gap within each category.
 
 ## Latest articles
@@ -37,8 +38,8 @@ the archive link. The article archive uses the same 16 px heading gap and
 - `archive` adds a link below the list; its optional `archiveLabel` defaults to the localized “Articles” label. Internal page URLs resolve in the current language when available.
 - `randomLabel="Random"` adds a link beside the archive on desktop and below it on mobile. It picks from all listed posts in the current language on the reader's device. With JavaScript disabled it opens the newest listed post. Both post-list shortcodes accept this option.
 
-Titles wrap normally within the column. The archive link uses medium weight and
-a small arrow; ordinary article links stay light. Arrow motion respects reduced-motion
+Titles wrap normally within the column. The archive and random labels share the
+bold weight of project names and have a small arrow. Arrow motion respects reduced-motion
 preferences and never shifts text.
 
 ## Featured articles

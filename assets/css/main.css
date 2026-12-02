@@ -1406,6 +1406,7 @@
   :is(.latest-posts, .featured-posts) > :last-child { margin-block-end: 0; }
   .post-list-actions {
     display: grid;
+    margin-block-start: calc(var(--content-item-gap) + var(--content-detail-gap));
     gap: var(--content-detail-gap) var(--content-item-gap);
     align-items: baseline;
     justify-items: start;
@@ -1493,8 +1494,8 @@
     display: inline;
     border-bottom: none;
   }
-  /* Emphasize only project names; keep the adjacent SVG arrow unchanged. */
-  .project-title .project-name {
+  .project-title .project-name,
+  .archive-link .archive-label {
     font-weight: var(--font-weight-bold);
   }
   @media (prefers-reduced-motion: no-preference) {
