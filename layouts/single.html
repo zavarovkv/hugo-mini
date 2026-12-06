@@ -8,7 +8,7 @@
          the section name is configurable via site.Params.mainSections, so a
          path-based split would only work for sites that happen to call it
          "blog". */ -}}
-  {{- $isPost := in (site.Params.mainSections | default (slice "blog")) .Type -}}
+  {{- $isPost := partial "is-post.html" . -}}
   {{- $neighbors := dict -}}
   {{- if $isPost -}}{{- $neighbors = partial "article-neighbors.html" . -}}{{- end -}}
   {{- $title := partial "typography/title.html" . -}}

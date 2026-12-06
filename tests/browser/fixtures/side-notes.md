@@ -1,6 +1,6 @@
 +++
 title = 'Side notes'
-type = 'blog'
+url = "/side-note-checks/"
 hidden = true
 sideNotes = true
 +++

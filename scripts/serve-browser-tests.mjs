@@ -21,17 +21,18 @@ async function buildFixtures() {
     for (const dir of ['assets', 'layouts', 'data', 'i18n', 'static']) await symlink(join(source, dir), join(root, dir));
   }
   const contentDir = join(root, source ? 'content/ru' : 'content');
-  await mkdir(contentDir, { recursive: true });
+  const blogDir = join(contentDir, 'blog');
+  await mkdir(blogDir, { recursive: true });
   await cp(join(theme, 'tests/browser/fixtures/contract.md'), join(contentDir, 'browser-checks.md'));
   await cp(join(theme, 'tests/browser/fixtures/editorial.md'), join(contentDir, 'editorial-checks.md'));
   await cp(join(theme, 'tests/browser/fixtures/dropcap.md'), join(contentDir, 'dropcap-checks.md'));
-  await cp(join(theme, 'tests/browser/fixtures/side-notes.md'), join(contentDir, 'side-note-checks.md'));
-  await cp(join(theme, 'tests/browser/fixtures/article-links.md'), join(contentDir, 'article-link-checks.md'));
+  await cp(join(theme, 'tests/browser/fixtures/side-notes.md'), join(blogDir, 'side-note-checks.md'));
+  await cp(join(theme, 'tests/browser/fixtures/article-links.md'), join(blogDir, 'article-link-checks.md'));
   await cp(join(theme, 'tests/browser/fixtures/page-links.md'), join(contentDir, 'page-link-checks.md'));
   await cp(join(theme, 'tests/browser/fixtures/dropcap-word.md'), join(contentDir, 'dropcap-word-checks.md'));
-  await cp(join(theme, 'tests/browser/fixtures/wide-images.md'), join(contentDir, 'wide-image-checks.md'));
-  await cp(join(theme, 'tests/browser/fixtures/wide-code.md'), join(contentDir, 'wide-code-checks.md'));
-  await cp(join(theme, 'tests/browser/fixtures/wide-diagrams.md'), join(contentDir, 'wide-diagram-checks.md'));
+  await cp(join(theme, 'tests/browser/fixtures/wide-images.md'), join(blogDir, 'wide-image-checks.md'));
+  await cp(join(theme, 'tests/browser/fixtures/wide-code.md'), join(blogDir, 'wide-code-checks.md'));
+  await cp(join(theme, 'tests/browser/fixtures/wide-diagrams.md'), join(blogDir, 'wide-diagram-checks.md'));
   if (source) {
     // Consumers own their custom-page fixtures; never import them into the theme.
     const fixtures = join(source, 'tests/browser/fixtures');
@@ -57,7 +58,6 @@ async function buildFixtures() {
   }
   if (!source) {
     await writeFile(join(contentDir, 'about.md'), '+++\ntitle="About & contact"\n+++\nNavigation destination.\n');
-    await mkdir(join(contentDir, 'blog'));
     for (const [name, date, extra] of [
       ['first', '2001-01-01', 'pinned=true'], ['middle', '2002-01-01', ''],
       ['hidden', '2002-06-01', 'hidden=true'], ['last', '2003-01-01', ''],

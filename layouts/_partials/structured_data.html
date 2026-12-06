@@ -31,7 +31,7 @@
   {{- /* Reuse the generated resource and its URL, including any base path. */ -}}
   {{- $ogImage := partialCached "og-image-resource.html" . .Permalink -}}
 
-  {{- $isPost := in (site.Params.mainSections | default (slice "blog")) .Type -}}
+  {{- $isPost := partial "is-post.html" . -}}
   {{- if $isPost -}}
     {{- $post := dict
       "@context" "https://schema.org"

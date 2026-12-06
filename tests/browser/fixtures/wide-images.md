@@ -1,6 +1,6 @@
 +++
 title = "Wide image contracts"
-type = "blog"
+url = "/wide-image-checks/"
 hidden = true
 +++
 

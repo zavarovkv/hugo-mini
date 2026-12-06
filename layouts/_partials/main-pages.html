@@ -16,6 +16,5 @@
   Reuse the sorted collection for every caller in the same language:
   {{ $posts := partialCached "main-pages.html" . .Site.Language.Lang }}
 */ -}}
-{{- $sections := site.Params.mainSections | default (slice "blog") -}}
-{{- $pages := where site.RegularPages "Type" "in" $sections -}}
+{{- $pages := where .Site.RegularPages "Section" "in" .Site.MainSections -}}
 {{- return (where $pages ".Params.hidden" "ne" true).ByDate.Reverse -}}

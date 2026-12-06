@@ -1,7 +1,7 @@
 {{- $url := partial "localized-link.html" . -}}
 {{- $parsed := urls.Parse $url -}}
 {{- $webURL := in (slice "" "http" "https") (lower $parsed.Scheme) -}}
-{{- $isPost := and .Page.IsPage (in (.Page.Site.Params.mainSections | default (slice "blog")) .Page.Type) -}}
+{{- $isPost := partial "is-post.html" .Page -}}
 {{- $newTab := and $webURL $url (or $parsed.Host (and $isPost (.Page.Param "articleLinksNewTab"))) -}}
 {{- if and $newTab (strings.Contains $url "#") -}}
   {{- $base := urls.Parse .Page.Permalink -}}

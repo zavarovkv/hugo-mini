@@ -1,6 +1,6 @@
 +++
 title = "Wide code contracts"
-type = "blog"
+url = "/wide-code-checks/"
 hidden = true
 wideCode = true
 +++

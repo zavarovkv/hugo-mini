@@ -8,6 +8,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ## [Unreleased]
 
+- Identify posts by their Hugo section across feeds, metadata and article layouts, including pages with a custom content type.
+
 - Align the view-count eye with the height of the digits beside it.
 - Align link arrows with the x-height of their labels and center the language label and translation marker in the footer icon row.
 

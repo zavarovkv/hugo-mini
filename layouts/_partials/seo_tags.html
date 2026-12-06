@@ -14,7 +14,7 @@
 */ -}}
 {{- $title := .Title | default site.Title -}}
 {{- $seo := partial "page-seo.html" . -}}
-{{- $isPost := and .IsPage (in (site.Params.mainSections | default (slice "blog")) .Type) -}}
+{{- $isPost := partial "is-post.html" . -}}
 {{- $description := partial "page-description.html" . -}}
 
 {{- /* OG locale comes from each language's own configuration (see

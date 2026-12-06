@@ -291,8 +291,8 @@ disableKinds=["taxonomy","term"]
 [params]
 mainSections=["writing"]
 `, {
-    'writing/post.md': '+++\ntitle="A post"\ndate=2026-01-01\n+++\nText.',
-    'notes/page.md': '+++\ntitle="Another page"\ndate=2026-01-01\n+++\nText.',
+    'writing/post.md': '+++\ntitle="A post"\ntype="review"\ndate=2026-01-01\n+++\nText.',
+    'notes/page.md': '+++\ntitle="Another page"\ntype="writing"\ndate=2026-01-01\n+++\nText.',
   });
 
   const home = await example.read('index.html');
@@ -307,6 +307,9 @@ mainSections=["writing"]
   assert.ok(note, 'other regular pages are in the sitemap');
   assert.match(post, /<priority>0\.7<\/priority>/, 'main section posts keep the expected priority');
   assert.match(note, /<priority>0\.5<\/priority>/, 'standalone pages retain their lower priority');
+  const feed = await example.read('index.xml');
+  assert.match(feed, /A post/);
+  assert.doesNotMatch(feed, /Another page/);
 });
 
 test('OG headings fit their card, including Cyrillic and long unbroken titles', async (t) => {

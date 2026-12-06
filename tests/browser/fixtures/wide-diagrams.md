@@ -1,6 +1,6 @@
 +++
 title = "Wide diagram contracts"
-type = "blog"
+url = "/wide-diagram-checks/"
 hidden = true
 mermaid = true
 +++

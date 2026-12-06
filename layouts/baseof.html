@@ -132,7 +132,7 @@
   {{- /* Likely social sharing — assets only loaded on blog posts. The
          small block of CSS that styles .likely is part of the bundled
          main.css above (always loaded, ~200 bytes minified). */ -}}
-  {{- if and .IsPage (in (site.Params.mainSections | default (slice "blog")) .Type) (site.Params.socialSharing | default true) }}
+  {{- if and (partial "is-post.html" .) (site.Params.socialSharing | default true) }}
   {{- with resources.Get "likely/likely.css" | resources.Minify | resources.Fingerprint "sha256" }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}

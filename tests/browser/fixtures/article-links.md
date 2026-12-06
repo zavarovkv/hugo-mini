@@ -1,6 +1,6 @@
 +++
 title = 'Article links'
-type = 'blog'
+url = "/article-link-checks/"
 hidden = true
 articleLinksNewTab = true
 +++

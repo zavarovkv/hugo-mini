@@ -4,7 +4,7 @@
   {{- $pages = where $pages "Draft" "ne" true -}}
   {{- range where $pages "Params.noindex" "ne" true }}
   {{- $dates := partial "page-dates.html" . -}}
-  {{- $isPost := and .IsPage (in (site.Params.mainSections | default (slice "blog")) .Type) -}}
+  {{- $isPost := partial "is-post.html" . -}}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if not $dates.modified.IsZero }}
