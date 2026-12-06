@@ -13,6 +13,26 @@
   // Match the compact layout in Mini and Beauty, including browser font preferences.
   var MOBILE_QUERY = '(max-width: 48rem)';
 
+  // Native focus on opening also sizes dialogs inserted after page load.
+  (function () {
+    var viewport = window.visualViewport;
+    function resize() {
+      var dialog = document.querySelector('dialog.search-dialog[open]');
+      if (!dialog) return;
+      dialog.style.setProperty('--search-viewport-width', window.innerWidth + 'px');
+      if (viewport) {
+        dialog.style.setProperty('--search-viewport-height', viewport.height + 'px');
+        dialog.style.setProperty('--search-viewport-top', viewport.offsetTop + 'px');
+      }
+    }
+    document.addEventListener('focusin', resize);
+    window.addEventListener('resize', resize);
+    if (viewport) {
+      viewport.addEventListener('resize', resize);
+      viewport.addEventListener('scroll', resize);
+    }
+  })();
+
   // Static hosts may serve the default-language 404 for any missing URL.
   // Select its translated view before initializing controls and UI strings.
   (function () {
@@ -301,7 +321,6 @@
     var engine, attempts = 0, generation = 0, timer, loadingTimer;
     var renderedQuery = '', opener, scrollY = 0;
     var keyboardOpen = false, locked = false, composing = false;
-    var mobile = window.matchMedia(MOBILE_QUERY);
 
     function query() { return input.value.trim().replace(/\s+/g, ' '); }
     function message(key, fallback) {
@@ -450,20 +469,6 @@
         dialog.scrollTop = 0;
       } catch (error) { failed(ticket); }
     }
-    function viewport() {
-      if (!dialog.open) return;
-      // CSS viewport units can exclude a reserved root gutter. The top-layer
-      // dialog must cover the full viewport and reserve its own gutter once.
-      dialog.style.setProperty('--search-viewport-width', window.innerWidth + 'px');
-      var vv = window.visualViewport;
-      if (mobile.matches && vv) {
-        dialog.style.setProperty('--search-viewport-height', vv.height + 'px');
-        dialog.style.setProperty('--search-viewport-top', vv.offsetTop + 'px');
-      } else {
-        dialog.style.removeProperty('--search-viewport-height');
-        dialog.style.removeProperty('--search-viewport-top');
-      }
-    }
     function open(trigger, keyboard) {
       if (dialog.open) { input.focus(); return; }
       document.dispatchEvent(new Event('hugo-mini:close-menu'));
@@ -475,7 +480,7 @@
       document.body.style.top = -scrollY + 'px';
       document.documentElement.classList.add('search-open');
       document.body.classList.add('search-open');
-      dialog.showModal(); viewport();
+      dialog.showModal();
       input.focus({ preventScroll: true });
       if (input.value) input.select();
       loadEngine().catch(function () { /* A submitted query handles unavailable assets. */ });
@@ -566,11 +571,6 @@
       if (!dialog.open && document.querySelector('dialog[open]')) return;
       e.preventDefault(); open(null, true);
     });
-    window.addEventListener('resize', viewport);
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', viewport);
-      window.visualViewport.addEventListener('scroll', viewport);
-    }
     window.addEventListener('pagehide', function () { if (dialog.open) close(); });
   });
 
