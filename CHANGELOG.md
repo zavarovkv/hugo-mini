@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ## [Unreleased]
 
+- Align the view-count eye with the height of the digits beside it.
 - Align link arrows with the x-height of their labels and center the language label and translation marker in the footer icon row.
 
 - Numeric highlights use a clearer label and an optional smaller daily change from Beauty.css.

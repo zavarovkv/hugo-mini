@@ -1068,17 +1068,18 @@
      Inherits font-size from .post-meta-inline and uses the same
      color as .post-date for visual symmetry with the date. */
   .tg-views {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+    --views-icon-size: 14px;
+    white-space: nowrap;
     color: var(--text-color);
   }
 
   .tg-views-icon {
-    flex-shrink: 0;
-    width: 14px;
-    height: 14px;
-    color: currentColor;
+    width: var(--views-icon-size);
+    height: var(--views-icon-size);
+    margin-inline-end: 4px;
+    vertical-align: middle;
+    /* Center the eye's artwork on the lining digits above their baseline. */
+    vertical-align: calc(0.5cap - var(--views-icon-size) / 2);
   }
 
   /* Reactions list — inline on desktop, right-aligned via parent flex. */
