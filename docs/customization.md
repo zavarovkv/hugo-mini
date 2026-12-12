@@ -55,8 +55,9 @@ Keyboard focus uses a thin, rounded outline offset by `--beauty-focus-offset` (4
 
 ## Logo and favicon
 
-The bundled asterisk is the default favicon, with Android and iOS icons. It does
-not replace a header avatar. To use the same mark in the header:
+The bundled quotation marks on a yellow circle are the default favicon, with
+matching Android and iOS icons. The mark keeps the same colors in both color
+schemes and does not replace a header avatar. To use it in the header:
 
 ```toml
 [params]

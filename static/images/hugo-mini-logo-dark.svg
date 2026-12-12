@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Hugo Mini">
   <title>Hugo Mini</title>
-  <path
-    d="M32 9v46M12 20.5l40 23M12 43.5l40-23"
-    fill="none"
-    stroke="#FFDF3D"
-    stroke-width="5.5"
-    stroke-linecap="round"
-  />
+  <circle cx="32" cy="32" r="32" fill="#FFDF3D"/>
+  <g fill="#171717">
+    <path d="M20 17c-4.971 0-9 4.029-9 9s4.029 9 9 9h1c-1.2 4.4-4 7.6-9 10v5c11.9-4 17-13.1 17-24 0-4.971-4.029-9-9-9Z"/>
+    <path d="M44 17c-4.971 0-9 4.029-9 9s4.029 9 9 9h1c-1.2 4.4-4 7.6-9 10v5c11.9-4 17-13.1 17-24 0-4.971-4.029-9-9-9Z"/>
+  </g>
 </svg>

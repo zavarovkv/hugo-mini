@@ -28,6 +28,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Changed
 
+- Use black quotation marks on a yellow circle for the bundled favicon, device icons, and header and project marks in both color schemes.
+
 - Fully quoted links in Russian and English prose keep their quotation marks clickable and underline the title inside.
 
 - Language codes use the regular body face at 15 px, centered beside the theme toggle.

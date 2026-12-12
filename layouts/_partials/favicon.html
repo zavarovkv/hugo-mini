@@ -1,4 +1,4 @@
-{{- /* The built-in asterisk favicon is the default; explicit favicon (including false) overrides it. */ -}}
+{{- /* Quotation marks on a yellow circle are the default favicon; explicit favicon (including false) overrides it. */ -}}
 {{- $custom := isset site.Params "favicon" -}}
 {{- $favicon := "images/hugo-mini-favicon.svg" -}}
 {{- if $custom -}}{{- $favicon = site.Params.favicon -}}{{- end -}}
