@@ -8,6 +8,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ## [Unreleased]
 
+- Preserve trailing dots in inline code at the end of Russian quotations.
+- Use Beauty.css print colors for status text and form borders in dark mode.
+
 - Identify posts by their Hugo section across feeds, metadata and article layouts, including pages with a custom content type.
 
 - Align the view-count eye with the height of the digits beside it.

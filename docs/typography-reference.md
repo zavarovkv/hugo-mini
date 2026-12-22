@@ -78,6 +78,8 @@ Article and list H1 anchors use the public page slug. Custom headings can supply
 
 ## Quotations
 
+Inline code keeps its punctuation inside the code span, even at the end of a quotation.
+
 See [authoring examples](typography.md#quotations-and-attributions).
 All quotation variants share geometry and the configured quote face:
 

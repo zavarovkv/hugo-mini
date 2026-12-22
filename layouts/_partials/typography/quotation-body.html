@@ -26,7 +26,7 @@
     {{- if $ru -}}
       {{- /* A sentence's full stop follows the closing Russian quote. Other
            terminal punctuation stays inside; no extra punctuation is invented. */ -}}
-      {{- $inlineEnd := `((?:</(?:em|strong|a|span|code)>\s*)*)` -}}
+      {{- $inlineEnd := `((?:</(?:em|strong|a|span)>\s*)*)` -}}
       {{- if findRE (printf `(?:[!?…]|\.{3}|&hellip;|&#8230;)%s%s` $inlineEnd $ending) $html -}}
         {{- $html = replaceRE $ending (printf "%s$1" $close) $html -}}
       {{- else if findRE (printf `\.%s%s` $inlineEnd $ending) $html -}}

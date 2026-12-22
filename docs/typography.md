@@ -59,7 +59,7 @@ and the callout's shaded treatment.
 | --- | --- |
 | Prose without outer marks | Add selectable `«…»` in Russian or `“…”` otherwise. |
 | Existing marks, including inside emphasis or links | Hang the opening mark without adding a second pair. |
-| Final punctuation | Preserve it; a Russian full stop follows the closing mark. |
+| Final punctuation | A Russian full stop follows the closing mark. A dot inside inline code stays in the code. |
 | Code, tables, nested quotations | Do not invent quotation marks. |
 | Explicit HTML figures or authored hanging spans | Preserve their markup. |
 

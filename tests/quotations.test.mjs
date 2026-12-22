@@ -38,6 +38,8 @@ contentDir="content/ru"
     hangingMarked: '> <span class="beauty-hanging-open">«</span>Цитата».',
     formattedParagraphs: '> **«First paragraph.**\n>\n> *Second paragraph».*',
     inlineCode: '> `«Code»` is unchanged.',
+    finalCode: '> Run **`git add .`**',
+    afterCode: '> Run `git add .`.',
     question: '> Question?',
     ellipsis: '> Wait...',
     emphasis: '> A **strong ending.**',
@@ -84,6 +86,8 @@ contentDir="content/ru"
     assert.match(await read('linkMarked'), /href="https:\/\/other.example\/\?a=1&amp;b=2"/);
     assert.match(await read('inlineMarked'), /<span title="a > b"><em><span class="beauty-hanging-open">/);
     assert.match(await read('inlineCode'), /<code>«Code»<\/code>/);
+    assert.match(await read('finalCode'), /<code>git add \.<\/code><\/strong>[»”]<\/p>/);
+    assert.match(await read('afterCode'), lang === 'ru' ? /<code>git add \.<\/code>»\./ : /<code>git add \.<\/code>\.”/);
     assert.match(await read('question'), lang === 'ru' ? /Question\?»/ : /Question\?”/);
     assert.doesNotMatch(await read('ellipsis'), /\.\.»\./);
     assert.match(await read('emphasis'), /<strong>strong ending/);
