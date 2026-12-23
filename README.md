@@ -12,7 +12,7 @@
 
 **[Live demo](https://hugo-mini-demo.vercel.app/)** · **[Quick start](#quick-start)** · **[Hugo Themes](https://themes.gohugo.io/themes/hugo-mini/)** · **[Documentation](#documentation)**
 
-[![Hugo Mini homepage and About page in a dark desktop browser and on a light iPhone screen, followed by the mobile menu](https://raw.githubusercontent.com/zavarovkv/hugo-mini/main/images/readme-preview-v9.gif)](https://hugo-mini-demo.vercel.app/)
+[![Hugo Mini with quotation marks on a yellow circle. The homepage, About page and mobile menu in dark desktop and light iPhone views](https://raw.githubusercontent.com/zavarovkv/hugo-mini/main/images/readme-preview-v10.gif)](https://hugo-mini-demo.vercel.app/)
 
 Mini includes **Inter**. The live demo uses Story for body text, Sourdine for article headings and Mirta for quotations, under separate licenses. [Demo fonts](docs/demo.md#deployment-owned-demo-fonts)
 

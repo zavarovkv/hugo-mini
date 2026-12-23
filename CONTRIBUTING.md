@@ -113,7 +113,7 @@ changes, reuse a printed directory with `--work-dir <directory> --reuse-captures
 
 Review the text, mobile menu, loop boundary and transparency on light and dark backgrounds.
 When replacing the preview, use a new versioned filename with
-`--output images/readme-preview-v10.gif` and update both
+`--output images/readme-preview-v11.gif` and update both
 READMEs' absolute image URLs and alt text.
 The default public demo uses the separately licensed fonts described below the image.
 

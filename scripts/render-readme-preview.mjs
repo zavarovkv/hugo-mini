@@ -14,7 +14,7 @@ import { spawn } from 'node:child_process';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({ options: {
   url: { type: 'string', default: 'https://hugo-mini-demo.vercel.app/' },
-  output: { type: 'string', default: 'images/readme-preview-v9.gif' },
+  output: { type: 'string', default: 'images/readme-preview-v10.gif' },
   'work-dir': { type: 'string' },
   'reuse-captures': { type: 'boolean', default: false },
   'stills-only': { type: 'boolean', default: false },
