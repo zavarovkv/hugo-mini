@@ -56,12 +56,12 @@ Use `params.featuredPosts` to choose articles and their order.
 2. Insert the list in your homepage:
 
    ```text
-   {{< featured-posts archive="/blog/" archiveLabel="All articles" >}}
+   {{< featured-posts archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}
    ```
 
 Use the **content path**. For `content/en/blog/first-steps.md`, enter `/blog/first-steps` even if the published URL is `/en/getting-started/`. Set `featuredPosts` under `[languages.<lang>.params]` for a different selection per language.
 
-Mini keeps the configured order and skips duplicates, missing translations, hidden posts and pages outside `mainSections`. Hugo's draft and publication-date rules apply. An empty selection hides the block. The optional archive link works like [latest articles](#latest-articles). Override `featured_posts` in `i18n/` to change the heading.
+Mini keeps the configured order and skips duplicates, missing translations, hidden posts and pages outside `mainSections`. Hugo's draft and publication-date rules apply. An empty selection hides the block. The optional archive and random links work as in [latest articles](#latest-articles). Random picks from all listed posts in the current language, including those outside the featured selection. Override `featured_posts` in `i18n/` to change the heading.
 
 ## Columns
 
