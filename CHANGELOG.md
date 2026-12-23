@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ## [Unreleased]
 
+- Increase the demo header circle to 45 px while keeping the quotation marks at their original size.
 - Use the homepage arrow for the 404 return link and underline only its label.
 - Refresh the README animation with the current demo and its yellow quotation mark logo.
 - Preserve trailing dots in inline code at the end of Russian quotations.

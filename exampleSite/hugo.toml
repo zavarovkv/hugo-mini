@@ -45,10 +45,8 @@ ignoreErrors    = ["error-disable-taxonomy"]
 
   # Appearance
   fontDisplay = "optional"  # keep the first visible typeface on a slow connection
-  logo      = "images/hugo-mini-logo-light.svg"
-  logoDark  = "images/hugo-mini-logo-dark.svg"
-  # avatar      = "images/avatar.svg"        # alternative: personal avatar
-  # avatarHover = "images/avatar-hover.svg"   # optional hover/dark variant
+  avatar = "images/hugo-mini-avatar.svg"  # use "images/avatar.svg" for the sample portrait
+  # avatarHover = "images/avatar-hover.svg"  # optional hover/dark variant
 
   # Footer
   copyrightYear = 2024   # start year: renders as "© 2024–CURRENT"
