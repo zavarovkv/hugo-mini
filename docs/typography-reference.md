@@ -155,14 +155,14 @@ these values, especially with dense notes or wide figures.
 Caption roles and wide-layout limits are defined in the [media guide](media.md).
 `--beauty-caption-*` tokens control shared caption size and rhythm.
 
-Project/archive arrows share `link-arrow.html`: one path, a 1-unit stroke on a
-16-unit canvas, rotated -45° for external links. `beauty-link-icon` uses `1em`
+Project links, article list actions and the 404 home link share `link-arrow.html`.
+The arrow uses a 1-unit stroke on a 16-unit canvas and rotates -45° for external links. `beauty-link-icon` uses `1em`
 size and `currentColor`. Its center sits half the font’s x-height above the text baseline.
 The underlined label supplies the accessible name.
 
 | Motion | Default |
 | --- | --- |
-| Archive | `0.25em` right over 300 ms |
+| Archive, random article and 404 home link | `0.25em` right over 300 ms |
 | Project | `0.175em` right and up over 300 ms |
 | Reduced motion | Disabled |
 | Touch | No retained hover animation |

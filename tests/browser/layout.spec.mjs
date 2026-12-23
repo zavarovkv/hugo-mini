@@ -2,6 +2,20 @@ import { test, expect } from '@playwright/test';
 import { layoutContracts } from './contracts.mjs';
 layoutContracts(test, expect);
 
+test('404 links underline only the localized label and use a decorative forward arrow', async ({ page }) => {
+  for (const [home, label] of [['/', 'Go to the homepage'], ['/ru/', 'На главную']]) {
+    await page.goto(home + '404.html');
+    const link = page.locator('.not-found-content').getByRole('link', { name: label, exact: true });
+    await expect(link).toHaveAttribute('href', home);
+    await expect(link).toHaveCSS('text-decoration-line', 'none');
+    await expect(link.locator('.beauty-link-label')).toHaveCSS('text-decoration-line', 'underline');
+    const arrow = link.locator('.beauty-link-icon svg');
+    await expect(arrow).toBeVisible();
+    await expect(arrow).toHaveAttribute('aria-hidden', 'true');
+    await expect(arrow.locator('path')).not.toHaveAttribute('transform');
+  }
+});
+
 test('archive navigation, headings and reading type follow the browser font preference', async ({ page, browserName }) => {
   // Chromium also lets us change the browser preference used by rem media queries.
   const client = browserName === 'chromium' ? await page.context().newCDPSession(page) : null;

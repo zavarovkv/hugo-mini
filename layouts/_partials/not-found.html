@@ -11,7 +11,9 @@
       <h1>404</h1>
       <p class="not-found-message">{{ if $art }}{{ i18n "not_found_yoda" | default "The page you seek, here it is not" }}{{ else }}{{ i18n "not_found" | default "Page not found. It may have been moved or deleted." }}{{ end }}</p>
     </hgroup>
-    <p><a href="{{ .Site.Home.RelPermalink }}">{{ i18n "back_home" | default "Go to the homepage" }} →</a></p>
+    <p><a class="forward-link" href="{{ .Site.Home.RelPermalink }}">
+      <span class="beauty-link-label">{{ i18n "back_home" | default "Go to the homepage" }}</span><span class="beauty-link-icon" aria-hidden="true">{{ partial "link-arrow.html" "forward" }}</span>
+    </a></p>
   </div>
   {{- with $art }}
   <pre class="not-found-art" data-ascii-animation aria-hidden="true">{{ strings.TrimRight "\n" . }}</pre>

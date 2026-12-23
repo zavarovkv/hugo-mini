@@ -1500,11 +1500,11 @@
     font-weight: var(--font-weight-bold);
   }
   @media (prefers-reduced-motion: no-preference) {
-    :is(.latest-posts, .featured-posts) .archive-arrow,
+    .forward-link .beauty-link-icon,
     .project-title .project-arrow {
       transition: transform 0.3s ease-in-out;
     }
-    :is(.latest-posts, .featured-posts) .archive-link:focus-visible .archive-arrow {
+    .forward-link:focus-visible .beauty-link-icon {
       transform: translateX(0.25em);
     }
     .project-title .project-link:focus-visible .project-arrow {
@@ -1512,7 +1512,7 @@
     }
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    :is(.latest-posts, .featured-posts) .archive-link:hover .archive-arrow {
+    .forward-link:hover .beauty-link-icon {
       transform: translateX(0.25em);
     }
     .project-title .project-link:hover .project-arrow {
