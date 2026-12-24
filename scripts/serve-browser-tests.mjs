@@ -60,7 +60,7 @@ async function buildFixtures() {
     await writeFile(join(contentDir, 'about.md'), '+++\ntitle="About & contact"\n+++\nNavigation destination.\n');
     for (const [name, date, extra] of [
       ['first', '2001-01-01', 'pinned=true'], ['middle', '2002-01-01', ''],
-      ['hidden', '2002-06-01', 'hidden=true'], ['last', '2003-01-01', ''],
+      ['hidden', '2002-06-01', 'hidden=true'], ['last', new Date().toISOString().slice(0, 10), ''],
     ]) await writeFile(join(contentDir, 'blog', name + '.md'), `+++\ntitle="${name}"\ndate=${date}\n${extra}\n+++\nArticle text.\n`);
   }
   // Overlay only test content and a self-hosted diagram library. The consuming

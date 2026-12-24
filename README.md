@@ -18,7 +18,7 @@ Mini includes **Inter**. The live demo uses Story for body text, Sourdine for ar
 
 ## Features
 
-- **Reading.** [Beauty.css](https://github.com/zavarovkv/beauty-css) typography, quotations, margin notes, and print layouts. [Authoring examples](docs/typography.md)
+- **Reading.** [Beauty.css](https://github.com/zavarovkv/beauty-css) typography, language-aware title wrapping, quotations, margin notes, and print layouts. [Authoring examples](docs/typography.md)
 - **Articles and homepages.** Center wide code examples, diagrams and captioned images on the reading column. Articles support syntax highlighting, copying and KaTeX formulas. Build a homepage from featured posts, projects and reading lists, with an optional link to a random article.
 - **Portraits.** Add a short [hover animation](docs/configuration.md) to your avatar.
 - **Navigation.** Switch language or color scheme from the footer or mobile menu. Both include your social links. Keyboard shortcuts and English and Russian interface text are built in.

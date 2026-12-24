@@ -111,7 +111,7 @@ Body`,
     title: 'Reading & writing', description: 'A "quoted" phrase & a question',
     social: 'A story', summary: 'A short introduction',
   });
-  assert.match(story, /<h1[^>]*>A story<\/h1>/);
+  assert.match(story, /<h1[^>]*>A(?:\u00a0|&nbsp;)story<\/h1>/);
   assert.match(story, /"headline":"A story"/);
   assert.deepEqual(metadata(await example.read('blog/other/index.html')), {
     title: 'Other | Journal', description: 'Plain', social: 'Other', summary: 'Plain',

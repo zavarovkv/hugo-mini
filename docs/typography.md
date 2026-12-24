@@ -19,6 +19,7 @@ and Beauty.css controls layout. Sources stay unchanged; no browser script rewrit
 | Adds a nonbreaking space before currency | `3000€` | `3000 €` |
 | Adds a nonbreaking space before units | `16px` | `16 px` |
 | Removes spaces before percent and per mille signs | `10 %, 10 ‰` | `10%, 10‰` |
+| Keeps a, an and the with the next word in visible page titles | `a Multilingual Blog` | `a Multilingual Blog` |
 
 The first four rules are provided by Goldmark. Mini formats existing number groups and spacing at build time. U+00A0 is a nonbreaking space; U+202F is a narrow nonbreaking space. Russian-only transformations are documented in the [Russian guide](typography.ru.md).
 

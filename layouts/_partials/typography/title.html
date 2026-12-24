@@ -2,6 +2,9 @@
      Metadata, feeds, paths and the stored page title remain untouched. */ -}}
 {{- $title := htmlEscape .Title -}}
 {{- if not (eq (.Param "typography") false) -}}
+  {{- if eq (lower (index (split .Language.Lang "-") 0)) "en" -}}
+    {{- $title = replaceRE `(?i)(^|[ \t])(an?|the)[ \t]+([a-z])` "$1$2\u00a0$3" $title -}}
+  {{- end -}}
   {{- $title = partialCached "typography/html.html" (dict "html" $title "lang" .Language.Lang "math" (.Params.math | default false)) .Language.Lang (.Params.math | default false) (crypto.SHA256 $title) -}}
 {{- end -}}
 {{- return ($title | safeHTML) -}}

@@ -45,3 +45,21 @@ test('archive navigation, headings and reading type follow the browser font pref
     await expect(page.locator('main h1')).toHaveCSS('font-size', `${2.75 * fontSize}px`);
   }
 });
+
+test('New wraps with the final word when only the title fits', async ({ page }) => {
+  await page.goto('/blog/');
+  await page.evaluate(() => document.fonts.ready);
+  const badge = page.locator('.blog-posts .badge-new').first();
+  await expect(badge).toBeVisible();
+  const result = await badge.evaluate(mark => {
+    const item = mark.closest('li');
+    const link = item.querySelector('a');
+    link.textContent = 'A multilingual Hugo blog';
+    item.style.width = 'max-content';
+    item.style.width = Math.ceil(link.getBoundingClientRect().width) + 2 + 'px';
+    const lines = [...link.getClientRects()];
+    const label = mark.getBoundingClientRect();
+    return { wrapped: lines.length > 1, together: label.top < lines.at(-1).bottom && label.bottom > lines.at(-1).top };
+  });
+  expect(result).toEqual({ wrapped: true, together: true });
+});

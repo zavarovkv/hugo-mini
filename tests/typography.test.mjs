@@ -90,7 +90,7 @@ weight=3
   for (const lang of ["en", "ru", "de"]) {
     await writeFile(join(root, `content/${lang}/_index.md`), `+++\ntitle="Home"\nmath=true\n+++\n${body}`);
     for (const [slug, option] of [["normal", ""], ["disabled", "typography=false"], ["enabled", "typography=true"]]) {
-      await writeFile(join(root, `content/${lang}/blog/${slug}.md`), `+++\ntitle="Fixture"\nmath=true\n${option}\n+++\n${body}`);
+      await writeFile(join(root, `content/${lang}/blog/${slug}.md`), `+++\ntitle="An Example of a Multilingual Blog on the Web"\nmath=true\n${option}\n+++\n${body}`);
     }
     for (const fixture of dropcapCases) {
       await writeFile(join(root, `content/${lang}/blog/${fixture.slug}.md`), `+++\ntitle="Initial"\n${fixture.options}\n+++\n${fixture.body}`);
@@ -106,6 +106,13 @@ weight=3
       const html = await read(`${prefix}blog/${fixture.slug}/index.html`);
       assert.ok(html.includes(lang !== "de" && fixture.after ? fixture.after : fixture.before), `${lang}: ${fixture.slug}`);
       if (fixture.slug === "initial-i") assert.ok(html.includes("<p>I keep ordinary spacing here.</p>"), "only the opening word changes");
+    }
+    for (const slug of ["normal", "disabled"]) {
+      const page = await readFile(join(root, "public", prefix, "blog", slug, "index.html"), "utf8");
+      const title = "An Example of a Multilingual Blog on the Web";
+      const visible = lang === "en" && slug === "normal" ? "An\u00a0Example of a\u00a0Multilingual Blog on the\u00a0Web" : title;
+      assert.ok(page.includes(visible + "</h1>"), lang + ": visible article title " + slug);
+      assert.ok(page.includes("<title>" + title + " | "), "metadata keeps ordinary spaces");
     }
     const original = await read(`${prefix}blog/disabled/index.html`);
     assert.equal(paragraph(original, "numbers"), "1 000 000 ₽, 16px, 2 ГБ, 10 %, 2026, ISO 9001, B2B, 1 - 2.");
