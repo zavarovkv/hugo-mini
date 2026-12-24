@@ -47,6 +47,10 @@ if [[ -n "${DEMO_FONT_PROFILE:-}" ]]; then
   demo_config="hugo.toml,demo-fonts.json"
 fi
 
+# Update the snapshot in the site Hugo will read, including the temporary font profile.
+stars_script="${PWD}/scripts/fetch-github-stars.mjs"
+(cd "$demo_source" && node "$stars_script" zavarovkv/hugo-mini zavarovkv/beauty-css)
+
 "${temp_dir}/hugo" version
 "${temp_dir}/hugo" -s "$demo_source" --themesDir "${temp_dir}/themes" \
   --config "$demo_config" --destination "${PWD}/exampleSite/public" --cleanDestinationDir \

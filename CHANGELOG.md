@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ## [Unreleased]
 
+- Refresh GitHub stars for both demo projects on each Vercel build.
 - Add a random article link to both demo homepages.
 - Increase the demo header circle to 45 px while keeping the quotation marks at their original size.
 - Use the homepage arrow for the 404 return link and underline only its label.
