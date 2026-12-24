@@ -2,11 +2,17 @@
 
 All notable changes to the Mini Hugo theme are documented here.
 
-[Unreleased](#unreleased) · [Latest recorded release](#410--2026-12-24) · [GitHub releases](https://github.com/zavarovkv/hugo-mini/releases)
+[Unreleased](#unreleased) · [Latest recorded release](#411--2026-12-24) · [GitHub releases](https://github.com/zavarovkv/hugo-mini/releases)
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [4.1.1] — 2026-12-24
+
+### Changed
+
+- Refresh the Hugo Themes thumbnail, screenshot and description to match the current demo. Existing sites render exactly as in 4.1.0.
 
 ## [4.1.0] — 2026-12-24
 
@@ -515,7 +521,8 @@ Nothing else changes: config params, front matter, shortcodes and i18n keys are 
 - Yandex.Metrika analytics (optional, `params.yandexMetrikaId`)
 - Console art feature (`params.consoleArt`)
 
-[Unreleased]: https://github.com/zavarovkv/hugo-mini/compare/v4.1.0...HEAD
+[Unreleased]: https://github.com/zavarovkv/hugo-mini/compare/v4.1.1...HEAD
+[4.1.1]: https://github.com/zavarovkv/hugo-mini/compare/v4.1.0...v4.1.1
 [4.1.0]: https://github.com/zavarovkv/hugo-mini/compare/v4.0.0...v4.1.0
 [4.0.0]: https://github.com/zavarovkv/hugo-mini/compare/v3.5.0...v4.0.0
 [3.5.0]: https://github.com/zavarovkv/hugo-mini/compare/v3.4.0...v3.5.0

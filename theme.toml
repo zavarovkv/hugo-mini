@@ -1,7 +1,7 @@
 name = "Mini"
 license = "MIT"
 licenselink = "https://github.com/zavarovkv/hugo-mini/blob/main/LICENSE"
-description = "Writer-first Hugo blog theme with clean typography, dark mode, multilingual navigation, self-hosted assets, SEO, feeds, math, diagrams, and optional Telegram integration."
+description = "A Hugo theme for long-form blogs. Beautiful typography, responsive margin notes, wide diagrams and multilingual search."
 homepage = "https://github.com/zavarovkv/hugo-mini"
 demosite = "https://hugo-mini-demo.vercel.app/"
 # tags describe style and design direction; features list concrete capabilities.
