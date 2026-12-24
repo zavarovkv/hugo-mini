@@ -3,7 +3,7 @@ title = "How to Add Pagefind Search to Hugo"
 slug = "pagefind-search"
 date = "2026-12-24T01:00:00+00:00"
 description = "Build a static search index for Hugo Mini, test it in two languages and keep menus and drafts out of results."
-categories = ["getting-started"]
+categories = ["integrations"]
 +++
 
 Press **Cmd + K** on a Mac or **Ctrl + K** elsewhere and search for `KaTeX`. Open the matching article on formulas. Switch to Russian in the footer and repeat the search. The two lists come from the same static build.

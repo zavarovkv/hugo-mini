@@ -8,11 +8,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep the New badge with the final word in post and book lists. English articles stay with the following word in visible page titles.
+
 ### Added
 
 - Optional `seoTitle` and `seoDescription` overrides for search metadata, independent of headings and preview cards.
 - A shared URL set template for sites that opt into a single multilingual sitemap at the root.
-- Bilingual guides to margin notes, Pagefind and multilingual blogs, plus checks against the finished demo HTML.
+- Four bilingual demo sections, including guides to margin notes, Pagefind and multilingual blogs, plus checks against the finished HTML.
 
 ### Changed
 

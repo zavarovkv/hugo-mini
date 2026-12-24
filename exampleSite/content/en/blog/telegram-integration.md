@@ -4,7 +4,7 @@ seoTitle = "How to Add Telegram Comments to Hugo | Hugo Mini"
 slug = "telegram-integration"
 date = "2026-04-05T12:00:00+00:00"
 description = "How to show a Telegram discussion, views and reactions on a blog post"
-categories = ["getting-started"]
+categories = ["integrations"]
 +++
 
 A post can show the discussion from its Telegram message, with views and reactions beside the publication date. This demo has no channel connected.

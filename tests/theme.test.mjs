@@ -39,6 +39,10 @@ test("the bilingual demo keeps its article links and illustrations under its dep
   const checkSEO = () => execFileSync(process.execPath, [checker, output, base.href], { stdio: "pipe" });
   checkSEO();
   for (const lang of ["", "ru/"]) {
+    const archive = await readFile(join(output, lang, "blog/index.html"), "utf8");
+    const headings = [...archive.matchAll(/<h2\b[^>]*>([^<]+)<\/h2>/g)].map(m => decode(m[1]));
+    assert.equal(new Set(headings).size, 4);
+    assert.ok(headings.includes(lang ? "Поиск и интеграции" : "Search & Integrations"));
     for (const page of ["", "hello-world/", "shortcodes-demo/", "theme-features/", "sidenotes/", "multilingual/", "pagefind-search/"]) {
       const route = lang + page;
       const html = await readFile(join(output, route, "index.html"), "utf8");

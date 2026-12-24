@@ -4,7 +4,7 @@ seoTitle = "Как добавить диаграммы Mermaid в Hugo | Hugo Mi
 slug = "mermaid-demo"
 date = "2026-02-01T12:00:00+00:00"
 description = "Блок-схемы, диаграммы последовательности и другие диаграммы на Mermaid"
-categories = ["getting-started"]
+categories = ["math-diagrams"]
 mermaid = true
 +++
 

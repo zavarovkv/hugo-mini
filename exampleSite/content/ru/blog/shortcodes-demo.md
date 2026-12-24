@@ -3,7 +3,7 @@ title = "Шорткоды и HTML-элементы"
 slug = "shortcodes-demo"
 date = "2026-01-15T12:00:00+00:00"
 description = "Встроенные шорткоды и стилизованные HTML-элементы в теме Mini"
-categories = ["getting-started"]
+categories = ["writing"]
 wideCode = true
 reading_list = "books"
 +++

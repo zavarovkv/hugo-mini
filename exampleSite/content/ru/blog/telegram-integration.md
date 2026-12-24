@@ -4,7 +4,7 @@ seoTitle = "Как добавить комментарии Telegram в Hugo | Hu
 slug = "telegram-integration"
 date = "2026-04-05T12:00:00+00:00"
 description = "Как подключить комментарии Telegram и показывать просмотры и реакции под статьей"
-categories = ["getting-started"]
+categories = ["integrations"]
 +++
 
 Под статьей можно показать обсуждение публикации из Telegram, а рядом с датой — число просмотров и реакции. В этом демо канал не подключен.

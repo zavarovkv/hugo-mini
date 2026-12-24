@@ -4,7 +4,7 @@ seoTitle = "Как выводить формулы в Hugo с помощью KaT
 slug = "math-demo"
 date = "2026-03-15T12:00:00+00:00"
 description = "Рендеринг математических формул с KaTeX — инлайновые и блочные"
-categories = ["getting-started"]
+categories = ["math-diagrams"]
 math = true
 +++
 

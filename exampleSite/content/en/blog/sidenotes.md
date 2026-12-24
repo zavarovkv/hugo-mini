@@ -3,7 +3,7 @@ title = "How to Add Sidenotes to Hugo"
 slug = "sidenotes"
 date = "2026-12-24T02:00:00+00:00"
 description = "Use ordinary Markdown footnotes in Hugo Mini. Try a live example that moves notes into the margin on wide screens."
-categories = ["getting-started"]
+categories = ["writing"]
 +++
 
 An editor circles a word in the margin of a manuscript.[^margin] On a wide screen you can read that note without losing your place. Narrow this window and follow the same number to the end of the article.[^print]

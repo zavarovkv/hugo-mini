@@ -5,7 +5,7 @@ seoDescription = "Пример статьи на Hugo Mini с заголовка
 slug = "hello-world"
 date = "2026-04-01T12:00:00+00:00"
 description = "Полное руководство по рендерингу Markdown и типографике в теме Mini"
-categories = ["getting-started"]
+categories = ["writing"]
 dropCap = true
 +++
 

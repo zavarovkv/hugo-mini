@@ -5,7 +5,7 @@ seoDescription = "See how Hugo Mini renders Markdown headings, footnotes, block 
 slug = "hello-world"
 date = "2026-04-01T12:00:00+00:00"
 description = "A complete guide to Markdown rendering and typography in the Mini theme"
-categories = ["getting-started"]
+categories = ["writing"]
 dropCap = true
 +++
 
