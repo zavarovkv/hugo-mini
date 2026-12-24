@@ -2,30 +2,16 @@
 
 All notable changes to the Mini Hugo theme are documented here.
 
-[Unreleased](#unreleased) · [Latest recorded release](#400--2026-11-18) · [GitHub releases](https://github.com/zavarovkv/hugo-mini/releases)
+[Unreleased](#unreleased) · [Latest recorded release](#410--2026-12-24) · [GitHub releases](https://github.com/zavarovkv/hugo-mini/releases)
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-- Refresh GitHub stars for both demo projects on each Vercel build.
-- Add a random article link to both demo homepages.
-- Increase the demo header circle to 45 px while keeping the quotation marks at their original size.
-- Use the homepage arrow for the 404 return link and underline only its label.
-- Refresh the README animation with the current demo and its yellow quotation mark logo.
-- Preserve trailing dots in inline code at the end of Russian quotations.
-- Use Beauty.css print colors for status text and form borders in dark mode.
+## [4.1.0] — 2026-12-24
 
-- Identify posts by their Hugo section across feeds, metadata and article layouts, including pages with a custom content type.
-
-- Align the view-count eye with the height of the digits beside it.
-- Align link arrows with the x-height of their labels and center the language label and translation marker in the footer icon row.
-
-- Numeric highlights use a clearer label and an optional smaller daily change from Beauty.css.
-
-- Article and list titles use their public slug for heading links. Existing title bookmarks resolve to the new anchors.
-- Prices and numeric highlights share the quotation font and Beauty's value, unit and caption typography.
-- Keep analytics off in development, announce search failures, and preserve icon sizes in narrow footers. Scrollable tables wrap long cells in print.
+Mini now bundles [Beauty.css 0.5.0](https://github.com/zavarovkv/beauty-css/releases/tag/v0.5.0).
+The Hugo module path stays at `github.com/zavarovkv/hugo-mini/v4`. Sites with `backToTop` in their configuration can remove the unused setting.
 
 ### Added
 
@@ -33,13 +19,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 - Custom layouts can reuse the homepage H1 sizes through `--home-h1-size` and `--home-h1-size-small`.
 - Header avatars can play a short, opt-in sprite animation on pointer hover in either color scheme.
 - The mobile menu includes the footer’s social links, language switcher and color-scheme toggle.
+- Numeric highlights use a clearer label and can show a smaller daily change.
 
 ### Changed
 
 - Use black quotation marks on a yellow circle for the bundled favicon, device icons, and header and project marks in both color schemes.
-
+- Both demo homepages include the random article link and refresh GitHub stars for both projects on each Vercel build.
+- Increase the demo header circle to 45 px while keeping the quotation marks at their original size. The README animation shows the updated demo.
+- Article and list titles use their public slug for heading links. Existing title bookmarks resolve to the new anchors.
+- Prices and numeric highlights share the quotation font and Beauty's value, unit and caption typography.
 - Fully quoted links in Russian and English prose keep their quotation marks clickable and underline the title inside.
-
+- Align the view-count eye with the height of the digits beside it.
+- Align link arrows with the x-height of their labels and center the language label and translation marker in the footer icon row.
 - Language codes use the regular body face at 15 px, centered beside the theme toggle.
 - Search, menu and theme controls use larger outline icons.
 - Narrow titles keep words together when they fit the reading column.
@@ -52,7 +43,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 - Article drop caps use an inky link tint on light backgrounds and a paler tint on dark backgrounds.
 - Enlarged author statements share the drop-cap color on screen.
 - Image and Mermaid figures share centered italic captions and 32–56 px of vertical space. Wide figures extend equally into both margins.
-
 - Article titles align with the reading column, at 46 px on desktop and 34 px on mobile, with 32 px below the title. Section headings use 28 px type and sit closer to their opening paragraph.
 - Footnotes use tighter leading and begin with a number linking to the first citation, including in the desktop margin.
 - Mobile menu links and search use 24 px labels in borderless rows at least 76 px tall.
@@ -63,6 +53,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Fixed
 
+- Identify posts by their Hugo section across feeds, metadata and article layouts, including pages with a custom content type.
+- Use the homepage arrow for the 404 return link and underline only its label.
+- Preserve trailing dots in inline code at the end of Russian quotations.
+- Use Beauty.css print colors for status text and form borders in dark mode. Scrollable tables wrap long cells in print.
+- Keep analytics off in development, announce search failures, and preserve icon sizes in narrow footers.
 - Search dialog button styles apply only to the close control, so embedded forms retain their own button colors.
 - Drop caps rise an eighth of a line and sit on the second baseline. The third line starts at the paragraph margin.
 - The “New” badge uses 12 px bold text on a 16 px line and sits one word space from the title in article lists and on the reading shelf. Its brighter green darkens when readers request more contrast.
@@ -520,7 +515,8 @@ Nothing else changes: config params, front matter, shortcodes and i18n keys are 
 - Yandex.Metrika analytics (optional, `params.yandexMetrikaId`)
 - Console art feature (`params.consoleArt`)
 
-[Unreleased]: https://github.com/zavarovkv/hugo-mini/compare/v4.0.0...HEAD
+[Unreleased]: https://github.com/zavarovkv/hugo-mini/compare/v4.1.0...HEAD
+[4.1.0]: https://github.com/zavarovkv/hugo-mini/compare/v4.0.0...v4.1.0
 [4.0.0]: https://github.com/zavarovkv/hugo-mini/compare/v3.5.0...v4.0.0
 [3.5.0]: https://github.com/zavarovkv/hugo-mini/compare/v3.4.0...v3.5.0
 [3.4.0]: https://github.com/zavarovkv/hugo-mini/compare/v3.3.0...v3.4.0

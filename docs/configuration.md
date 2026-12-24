@@ -40,7 +40,7 @@ Remove `theme = "hugo-mini"` if switching from a submodule, then add:
     path = "github.com/zavarovkv/hugo-mini/v4"
 ```
 
-Run `hugo mod get github.com/zavarovkv/hugo-mini/v4@v4.0.0` and preview with `hugo server`. Git submodules use the repository URL without a version suffix. To enable full-text search, add the [Pagefind build step](search.md#build-and-preview).
+Run `hugo mod get github.com/zavarovkv/hugo-mini/v4@v4.1.0` and preview with `hugo server`. Git submodules use the repository URL without a version suffix. To enable full-text search, add the [Pagefind build step](search.md#build-and-preview).
 
 ## Updating
 
@@ -67,8 +67,8 @@ The one-click Vercel starter pins an exact theme commit. Follow its [update inst
 
 ### Upgrade from v3 to v4
 
-- **Hugo Modules.** Change the site's `module.imports` path from `github.com/zavarovkv/hugo-mini/v3` to `github.com/zavarovkv/hugo-mini/v4`. Run `hugo mod get github.com/zavarovkv/hugo-mini/v4@v4.0.0`, then `hugo mod tidy`. Commit the Hugo config, `go.mod` and `go.sum`.
-- **Git submodules.** From the site root, run `git -C themes/hugo-mini fetch origin tag v4.0.0`, then `git -C themes/hugo-mini checkout v4.0.0`. Commit the updated submodule pointer.
+- **Hugo Modules.** Change the site's `module.imports` path from `github.com/zavarovkv/hugo-mini/v3` to `github.com/zavarovkv/hugo-mini/v4`. Run `hugo mod get github.com/zavarovkv/hugo-mini/v4@v4.1.0`, then `hugo mod tidy`. Commit the Hugo config, `go.mod` and `go.sum`.
+- **Git submodules.** From the site root, run `git -C themes/hugo-mini fetch origin tag v4.1.0`, then `git -C themes/hugo-mini checkout v4.1.0`. Commit the updated submodule pointer.
 - **Article sidebar.** Remove `recentSidebarCount` from your config and calls to `recent-posts.html` from custom layouts. The built-in list beside or below articles was removed. Use [`latest-posts`](homepage.md#latest-articles) to place a recent-articles list on a content page.
 - **Custom styles.** Update [retired color tokens](customization.md#assets) if your stylesheet uses them.
 
