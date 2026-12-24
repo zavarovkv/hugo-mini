@@ -12,7 +12,7 @@
 
 **[Демо](https://hugo-mini-demo.vercel.app/ru/)** · **[Быстрый старт](#быстрый-старт)** · **[Каталог тем Hugo](https://themes.gohugo.io/themes/hugo-mini/)** · **[Документация](#документация)**
 
-[![Главная Hugo Mini со ссылками «Все статьи» и «Рандом», страница «О проекте» и мобильное меню в темной теме на компьютере и светлой на iPhone](https://raw.githubusercontent.com/zavarovkv/hugo-mini/main/images/readme-preview-v11.gif)](https://hugo-mini-demo.vercel.app/ru/)
+[![Hugo Mini на компьютере и iPhone. Главная со ссылкой «Рандом» и звездами GitHub у обоих проектов, страница «О проекте» и мобильное меню](https://raw.githubusercontent.com/zavarovkv/hugo-mini/main/images/readme-preview-v12.gif)](https://hugo-mini-demo.vercel.app/ru/)
 
 В комплекте **Inter**. В публичном демо основной текст набран Стори, заголовки статей — Сурдином, цитаты — Миртой. У этих шрифтов отдельные лицензии. [Шрифты демо](docs/demo.md#deployment-owned-demo-fonts)
 
