@@ -1,1 +1,1 @@
-{{ partial "sitemap.xml" .Data.Pages }}
+{{ partial "sitemap.xml" (slice .Data) }}

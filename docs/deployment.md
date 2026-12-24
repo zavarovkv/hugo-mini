@@ -27,7 +27,7 @@ put this line in the **site's** `layouts/sitemapindex.xml` to list all languages
 directly in the root sitemap. The per-language files remain available.
 
 ```go-html-template
-{{ partial "sitemap.xml" site.AllPages }}
+{{ partial "sitemap.xml" (partialCached "sites.html" site.Home) }}
 ```
 
 The demo uses this setup. Keep Hugo's default index or split the maps for larger

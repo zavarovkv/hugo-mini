@@ -1,1 +1,1 @@
-{{ partial "sitemap.xml" site.AllPages }}
+{{ partial "sitemap.xml" (partialCached "sites.html" site.Home) }}
