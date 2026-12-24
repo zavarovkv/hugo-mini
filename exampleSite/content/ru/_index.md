@@ -1,12 +1,13 @@
 +++
-description = "Минималистичная тема для блога на Hugo с темной темой и мультиязычностью"
+seoTitle = "Hugo Mini — минималистичная тема для блога на Hugo"
+description = "Тема для длинных статей и эссе на Hugo. Сноски на полях, темная тема, поиск Pagefind на нескольких языках и широкие диаграммы Mermaid."
 +++
 
 # Hugo Mini {.no-anchor}
 
-Тема для личных блогов, эссе и заметок.
+Тема для длинных статей и эссе на Hugo. Посмотрите, как работают [сноски на полях]({{< relref "/blog/sidenotes" >}}), [поиск на двух языках]({{< relref "/blog/pagefind" >}}) и [широкие диаграммы]({{< relref "/blog/mermaid-demo" >}}).
 
-В [примере статьи]({{< relref "/blog/hello-world" >}}) собраны цитаты, списки и таблицы. Чтобы запустить свой блог, начните с [инструкции](https://github.com/zavarovkv/hugo-mini/blob/main/README.ru.md#быстрый-старт) на GitHub.
+В [примере статьи]({{< relref "/blog/hello-world" >}}) собраны цитаты, списки и таблицы. Чтобы запустить свой блог, начните с <a href="https://github.com/zavarovkv/hugo-mini/blob/main/README.ru.md#быстрый-старт" target="_blank" rel="noopener" referrerpolicy="origin">инструкции</a> на GitHub.
 
 {{< columns ratio="3:2" >}}
 {{< featured-posts archive="/blog/" archiveLabel="Все статьи" randomLabel="Рандом" >}}

@@ -1,5 +1,6 @@
 +++
 title = "Theme Features"
+seoTitle = "Hugo Mini Theme Features"
 slug = "theme-features"
 date = "2026-03-01T12:00:00+00:00"
 description = "Dark mode, categories, new-post badges, social sharing, and other built-in features"
@@ -8,6 +9,8 @@ pinned = true
 +++
 
 Beyond Markdown and shortcodes, Mini includes several features that work through configuration — no code changes needed.
+
+Start with [a bilingual blog]({{< relref "/blog/multilingual" >}}), then add [Pagefind search]({{< relref "/blog/pagefind" >}}) or [margin notes]({{< relref "/blog/sidenotes" >}}).
 
 ## Dark Mode
 

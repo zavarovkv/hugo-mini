@@ -1,5 +1,6 @@
 +++
 title = "Under the Hood"
+seoTitle = "How Hugo Mini Works"
 slug = "under-the-hood"
 date = "2026-02-15T12:00:00+00:00"
 description = "Architecture decisions and technical details that make Mini fast, private, and self-contained"

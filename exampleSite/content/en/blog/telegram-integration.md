@@ -1,5 +1,6 @@
 +++
 title = "Telegram Integration"
+seoTitle = "How to Add Telegram Comments to Hugo | Hugo Mini"
 slug = "telegram-integration"
 date = "2026-04-05T12:00:00+00:00"
 description = "How to show a Telegram discussion, views and reactions on a blog post"

@@ -1,5 +1,5 @@
 baseURL = "https://example.com/"
-title   = "Mini Blog"
+title   = "Hugo Mini"
 theme   = "hugo-mini"
 
 defaultContentLanguage              = "en"
@@ -40,8 +40,8 @@ ignoreErrors    = ["error-disable-taxonomy"]
 [params]
   search = true
   rememberLanguage = true
-  authorName = "Jane Doe"  # fictitious example author
-  authorURL  = ""          # no real profile in the public demo
+  authorName = "Konstantin Zavarov"
+  authorURL  = "https://zavarov.com/en/"
 
   # Appearance
   fontDisplay = "optional"  # keep the first visible typeface on a slow connection
@@ -83,10 +83,10 @@ ignoreErrors    = ["error-disable-taxonomy"]
   # umamiSrc          = "https://cloud.umami.is/script.js"    # override for self-hosted
 
   [params.author]
-    jobTitle = "Writer"
+    jobTitle = "Head of Product"
 
   [params.social]
-    github = "https://github.com/zavarovkv/hugo-mini"
+    github = "https://github.com/zavarovkv"
 
 [markup]
   [markup.goldmark]
@@ -126,6 +126,9 @@ ignoreErrors    = ["error-disable-taxonomy"]
     weight = 2
     label = "RU"
     contentDir = "content/ru"
+    [languages.ru.params]
+      authorName = "Константин Заваров"
+      authorURL = "https://zavarov.com/"
     [languages.ru.permalinks]
       blog = "/:slug/"
     [languages.ru.menu]

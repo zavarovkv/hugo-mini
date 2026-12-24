@@ -1,12 +1,13 @@
 +++
-description = "A minimal Hugo blog theme with dark mode and multilingual support"
+seoTitle = "Hugo Mini — Minimal Hugo Theme for Long-form Blogs"
+description = "A minimal Hugo theme for blogs and essays with responsive margin notes, dark mode, multilingual Pagefind search and wide Mermaid diagrams."
 +++
 
 # Hugo Mini {.no-anchor}
 
-A theme for personal blogs, essays and notes.
+A minimal Hugo theme for long-form writing. Try the [margin notes]({{< relref "/blog/sidenotes" >}}), [multilingual search]({{< relref "/blog/pagefind" >}}) and [wide diagrams]({{< relref "/blog/mermaid-demo" >}}).
 
-Explore the [sample article]({{< relref "/blog/hello-world" >}}) to see how quotations, lists and tables look. Follow the [quick start guide](https://github.com/zavarovkv/hugo-mini/blob/main/README.md#quick-start) to set up your own blog.
+Explore the [sample article]({{< relref "/blog/hello-world" >}}) to see how quotations, lists and tables look. Follow the <a href="https://github.com/zavarovkv/hugo-mini/blob/main/README.md#quick-start" target="_blank" rel="noopener" referrerpolicy="origin">quick start guide</a> to set up your own blog.
 
 {{< columns ratio="3:2" >}}
 {{< featured-posts archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}

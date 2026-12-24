@@ -8,6 +8,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ## [Unreleased]
 
+### Added
+
+- Optional `seoTitle` and `seoDescription` overrides for search metadata, independent of headings and preview cards.
+- A shared URL set template for sites that opt into a single multilingual sitemap at the root.
+- Bilingual guides to margin notes, Pagefind and multilingual blogs, plus checks against the finished demo HTML.
+
+### Changed
+
+- Use the configured author URL for the homepage Person record. The demo identifies Hugo Mini and its author consistently across both languages.
+
 ## [4.1.1] — 2026-12-24
 
 ### Changed

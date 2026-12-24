@@ -1,0 +1,8 @@
+{{- if and .IsHome hugo.IsProduction (eq .Site.BaseURL "https://hugo-mini-demo.vercel.app/") -}}
+  {{- with getenv "HUGO_GOOGLE_SITE_VERIFICATION" }}
+  <meta name="google-site-verification" content="{{ . }}">
+  {{- end }}
+  {{- with getenv "HUGO_YANDEX_VERIFICATION" }}
+  <meta name="yandex-verification" content="{{ . }}">
+  {{- end }}
+{{- end -}}

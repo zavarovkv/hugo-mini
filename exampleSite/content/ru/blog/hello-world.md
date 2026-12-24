@@ -1,5 +1,7 @@
 +++
 title = "Типографика и Markdown"
+seoTitle = "Типографика и Markdown в Hugo | Hugo Mini"
+seoDescription = "Пример статьи на Hugo Mini с заголовками, сносками, цитатами, списками, таблицами и блоками кода в Markdown."
 slug = "hello-world"
 date = "2026-04-01T12:00:00+00:00"
 description = "Полное руководство по рендерингу Markdown и типографике в теме Mini"

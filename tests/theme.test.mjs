@@ -35,10 +35,14 @@ test("the bilingual demo keeps its article links and illustrations under its dep
   const base = new URL("https://example.org/handbook/");
   execFileSync(process.env.HUGO_BIN || "hugo", ["--source", join(themeRoot, "exampleSite"),
     "--themesDir", themes, "--destination", output, "--baseURL", base.href, "--minify"], { stdio: "pipe" });
+  const checker = join(themeRoot, "scripts/check-seo.mjs");
+  const checkSEO = () => execFileSync(process.execPath, [checker, output, base.href], { stdio: "pipe" });
+  checkSEO();
   for (const lang of ["", "ru/"]) {
-    for (const page of ["", "hello-world/", "shortcodes-demo/", "theme-features/"]) {
+    for (const page of ["", "hello-world/", "shortcodes-demo/", "theme-features/", "sidenotes/", "multilingual/", "pagefind-search/"]) {
       const route = lang + page;
       const html = await readFile(join(output, route, "index.html"), "utf8");
+      assert.ok(html.includes('hreflang=x-default') || html.includes('hreflang="x-default"'), route);
       for (const [tag] of html.matchAll(/<(?:a|img)\b[^>]*>/g)) {
         const address = attribute(tag, tag.startsWith("<a ") ? "href" : "src");
         if (!address) continue;
@@ -47,6 +51,8 @@ test("the bilingual demo keeps its article links and illustrations under its dep
       }
     }
   }
+  await rm(join(output, "pagefind-search/index.html"));
+  assert.throws(checkSEO, /pagefind-search/);
 });
 
 for (const basePath of ["/", "/sub/"]) {

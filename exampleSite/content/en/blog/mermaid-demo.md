@@ -1,5 +1,6 @@
 +++
 title = "Diagrams with Mermaid"
+seoTitle = "How to Add Mermaid Diagrams to Hugo | Hugo Mini"
 slug = "mermaid-demo"
 date = "2026-02-01T12:00:00+00:00"
 description = "Creating flowcharts, sequence diagrams, and more with Mermaid"

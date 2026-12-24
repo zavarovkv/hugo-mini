@@ -1,5 +1,7 @@
 +++
 title = "Typography & Markdown"
+seoTitle = "Markdown Typography in Hugo | Hugo Mini"
+seoDescription = "See how Hugo Mini renders Markdown headings, footnotes, block quotes, lists, tables and code in a sample article."
 slug = "hello-world"
 date = "2026-04-01T12:00:00+00:00"
 description = "A complete guide to Markdown rendering and typography in the Mini theme"

@@ -1,5 +1,6 @@
 +++
 title = "Интеграция с Telegram"
+seoTitle = "Как добавить комментарии Telegram в Hugo | Hugo Mini"
 slug = "telegram-integration"
 date = "2026-04-05T12:00:00+00:00"
 description = "Как подключить комментарии Telegram и показывать просмотры и реакции под статьей"

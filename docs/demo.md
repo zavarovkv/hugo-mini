@@ -6,6 +6,23 @@
 [starter](../starter/README.md) instead. The public demo exercises neutral bilingual
 content, without author-specific Telegram links or analytics.
 
+## Search and discovery
+
+After `npm run build`, run `node scripts/check-seo.mjs exampleSite/public https://example.com/`.
+CI checks the two homepages, unique titles and descriptions, canonical URLs,
+reciprocal alternates and the root sitemap against the final HTML. Keep `/pagefind/`
+for the generated search bundle. The guide uses `/pagefind-search/`.
+
+For the public demo, set the **Production** variables `HUGO_GOOGLE_SITE_VERIFICATION`
+and `HUGO_YANDEX_VERIFICATION` on Vercel to the public meta tag values supplied by
+each service for this host. Never reuse another site's verification codes.
+After deployment, verify the URL-prefix property in Search Console and the host in
+Yandex Webmaster. Submit `https://hugo-mini-demo.vercel.app/sitemap.xml` to both.
+Compare clicks and impressions by query and language over equal periods.
+Only the homepage quick-start link sends the origin to GitHub for aggregate
+[referral reporting](https://github.com/zavarovkv/hugo-mini/graphs/traffic).
+It sends no page path or query string. Referrals do not attribute individual stars.
+
 ## Configure Vercel
 
 1. Import `zavarovkv/hugo-mini` as a separate Vercel project.

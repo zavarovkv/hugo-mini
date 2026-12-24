@@ -46,6 +46,9 @@ jobs:
         # resolves to the checked-out repo root.
         run: npm run build
 
+      - name: Check metadata and both languages in the root sitemap
+        run: node scripts/check-seo.mjs exampleSite/public https://example.com/
+
       - name: Check reading features in both demo languages
         run: |
           for prefix in '' ru/; do

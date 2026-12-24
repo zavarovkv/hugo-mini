@@ -1,5 +1,6 @@
 +++
 title = "Math Formulas with KaTeX"
+seoTitle = "How to Render Math in Hugo with KaTeX | Hugo Mini"
 slug = "math-demo"
 date = "2026-03-15T12:00:00+00:00"
 description = "Rendering mathematical notation with KaTeX — inline and block formulas"

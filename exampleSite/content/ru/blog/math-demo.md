@@ -1,5 +1,6 @@
 +++
 title = "Математические формулы с KaTeX"
+seoTitle = "Как выводить формулы в Hugo с помощью KaTeX | Hugo Mini"
 slug = "math-demo"
 date = "2026-03-15T12:00:00+00:00"
 description = "Рендеринг математических формул с KaTeX — инлайновые и блочные"
