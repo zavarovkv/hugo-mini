@@ -101,7 +101,13 @@
   <link rel="preload" href="{{ "fonts/inter-v20-cyrillic_cyrillic-ext_latin_latin-ext-600.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{- end -}}
   {{- block "favicon" . }}{{ partial "favicon.html" . }}{{ end -}}
-  <title>{{- block "title" . }}{{ with .Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{- end }}</title>
+  <title>
+    {{- block "title" . -}}
+      {{- with .Params.seoTitle -}}{{ . }}{{- else -}}
+        {{- with .Title }}{{ . }} | {{ end }}{{ .Site.Title }}
+      {{- end -}}
+    {{- end -}}
+  </title>
 
   {{- partial "seo_tags.html" . -}}
   {{- partial "structured_data.html" . -}}

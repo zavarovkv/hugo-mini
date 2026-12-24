@@ -19,10 +19,14 @@ draft = false
 +++
 ```
 
+Use `seoTitle` and `seoDescription` for search-specific wording, including on a homepage. Both are optional. Headings, post lists, social cards, JSON-LD headlines, feeds and Pagefind keep the editorial title and description. Search engines may choose other wording.
+
 Add optional fields as needed:
 
 | Field | Effect |
 | --- | --- |
+| `seoTitle` | Complete HTML title, including any brand suffix. The default remains the page title followed by the site name. |
+| `seoDescription` | Plain text for the description meta tag. Defaults to the existing description or summary. |
 | `pinned = true` | Move the post to the top of its category group. |
 | `hidden = true` | Omit from listings, RSS, JSON Feed, `llms.txt` and local search; keep the public URL and sitemap entry. |
 | `noindex = true` | Ask search engines not to index the page; omit it from the sitemap and local search. |

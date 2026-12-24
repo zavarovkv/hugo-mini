@@ -22,6 +22,18 @@ the default root `sitemap.xml`. If you rename or disable the sitemap, supply a m
 `layouts/robots.txt`. See [front matter](content.md#front-matter) for page-level
 sitemap, noindex and canonical settings.
 
+For a small multilingual site on one host with the default language at the root,
+put this line in the **site's** `layouts/sitemapindex.xml` to list all languages
+directly in the root sitemap. The per-language files remain available.
+
+```go-html-template
+{{ partial "sitemap.xml" site.AllPages }}
+```
+
+The demo uses this setup. Keep Hugo's default index or split the maps for larger
+sites. A [single sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+is limited to 50,000 URLs and 50 MB uncompressed.
+
 ## GitHub Pages
 
 In your Pages workflow, check out the theme, install Hugo Extended and use the build command above. Upload `public/` as the Pages artifact and deploy it. The [production blog workflow](https://github.com/zavarovkv/zavarov.com/blob/main/.github/workflows/gh-pages.yml) also shows optional site-specific translation and font steps.

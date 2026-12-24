@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { parse } from 'parse5';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, symlink, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -78,6 +79,43 @@ test('image shortcodes reject missing dimensions and invalid layout options', as
       '_index.md': `+++\ntitle="Images"\n+++\n{{< image ${params} >}}`,
     }), error);
   }
+});
+
+test('search overrides are escaped and leave headings and social previews intact', async (t) => {
+  const example = await site(t, `baseURL="https://example.org/"
+title="Journal"
+theme="hugo-mini"
+disableKinds=["taxonomy","term"]`, {
+    'blog/story.md': `+++
+title="A story"
+description="A short introduction"
+seoTitle="Reading & writing"
+seoDescription='A "quoted" phrase & a question'
++++
+Body`,
+    'blog/other.md': '+++\ntitle="Other"\ndescription="Plain"\n+++\nBody',
+  });
+  function metadata(html) {
+    const doc = parse(html).childNodes.find(n => n.tagName === 'html');
+    const tags = doc.childNodes.find(n => n.tagName === 'head').childNodes;
+    const meta = tags.filter(n => n.tagName === 'meta').map(n => Object.fromEntries(n.attrs.map(a => [a.name, a.value])));
+    return {
+      title: tags.find(n => n.tagName === 'title').childNodes[0].value,
+      description: meta.find(m => m.name === 'description').content,
+      social: meta.find(m => m.property === 'og:title').content,
+      summary: meta.find(m => m.property === 'og:description').content,
+    };
+  }
+  const story = await example.read('blog/story/index.html');
+  assert.deepEqual(metadata(story), {
+    title: 'Reading & writing', description: 'A "quoted" phrase & a question',
+    social: 'A story', summary: 'A short introduction',
+  });
+  assert.match(story, /<h1[^>]*>A story<\/h1>/);
+  assert.match(story, /"headline":"A story"/);
+  assert.deepEqual(metadata(await example.read('blog/other/index.html')), {
+    title: 'Other | Journal', description: 'Plain', social: 'Other', summary: 'Plain',
+  });
 });
 
 test('Markdown URL safety, plain metadata and valid JSON Feed survive rendering', async (t) => {

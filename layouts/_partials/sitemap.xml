@@ -1,0 +1,28 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- $pages := where . "Sitemap.Disable" "ne" true -}}
+  {{- $pages = where $pages "Draft" "ne" true -}}
+  {{- range where $pages "Params.noindex" "ne" true }}
+  {{- $dates := partial "page-dates.html" . -}}
+  {{- $isPost := partial "is-post.html" . -}}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not $dates.modified.IsZero }}
+    <lastmod>{{ safeHTML ($dates.modified.Format "2006-01-02T15:04:05-07:00") }}</lastmod>
+    {{- end }}
+    {{- if .IsHome }}
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    {{- else if eq .Kind "section" }}
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    {{- else if $isPost }}
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    {{- else }}
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    {{- end }}
+  </url>
+  {{- end }}
+</urlset>

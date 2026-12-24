@@ -1,17 +1,4 @@
-{{- /*
-  Meta tags: primary, Open Graph, Twitter Card.
-
-  Title and description are resolved once at the top and reused, so the plain
-  meta, og: and twitter: variants can never drift apart — they previously
-  repeated the expression, and only the plain one fell back to .Summary, which
-  left og:description empty on any page without an explicit description.
-
-  Schema.org lives in structured_data.html (JSON-LD). Hugo's internal
-  _internal/schema.html is deliberately not used: it emits itemprop attributes
-  that require an enclosing itemscope/itemtype, which this theme's markup does
-  not provide, so the microdata was inert while still duplicating everything
-  JSON-LD already states.
-*/ -}}
+{{- /* Search overrides leave social previews and editorial metadata intact. */ -}}
 {{- $title := .Title | default site.Title -}}
 {{- $seo := partial "page-seo.html" . -}}
 {{- $isPost := partial "is-post.html" . -}}
@@ -23,7 +10,7 @@
 {{- $ogLocale := partial "og-locale.html" site.Language -}}
 
 <!-- Primary Meta Tags -->
-<meta name="description" content="{{ $description }}" />
+<meta name="description" content="{{ .Params.seoDescription | default $description }}" />
 {{- if $isPost }}
 {{- $dates := partial "page-dates.html" . -}}
 <meta name="author" content="{{ .Params.author | default (site.Params.authorName | default site.Title) }}" />
