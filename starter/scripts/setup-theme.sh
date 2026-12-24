@@ -2,7 +2,7 @@
 # Install and verify an exact reviewed Hugo Mini revision.
 set -euo pipefail
 
-theme_sha="fbf07fa26f1219bd998df3098370eac8d6211edc"
+theme_sha="7d1691504987aeedcfb4d172c3b64b1d12278a90"
 root_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 theme_dir="${root_dir}/themes/hugo-mini"
 
