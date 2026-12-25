@@ -9,10 +9,7 @@ A minimal Hugo theme for long-form writing. Try the [margin notes]({{< relref "/
 
 Explore the [sample article]({{< relref "/blog/hello-world" >}}) to see how quotations, lists and tables look. Follow the <a href="https://github.com/zavarovkv/hugo-mini/blob/main/README.md#quick-start" target="_blank" rel="noopener" referrerpolicy="origin">quick start guide</a> to set up your own blog.
 
-{{< columns ratio="3:2" >}}
-{{< featured-posts archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}
-
-{{< column >}}
+{{< featured-posts columns="2" archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}
 
 ## Projects {.posts-group-title .no-anchor}
 
@@ -27,5 +24,9 @@ The CSS library that styles its text, tables and figures.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/beauty-css" >}} {{< npm-downloads package="beauty-css" >}}</p>
 {{< /project >}}
-{{< /column >}}
-{{< /columns >}}
+
+{{< project name="MetkaID" url="https://metkaid.com/" icon="images/metkaid.svg" >}}
+A browser tool for adding and checking invisible watermarks in PDFs.
+
+<p class="beauty-note">{{< github-stars repo="zavarovkv/metkaid.com" >}}</p>
+{{< /project >}}

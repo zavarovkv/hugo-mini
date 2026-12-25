@@ -56,8 +56,10 @@ Use `params.featuredPosts` to choose articles and their order.
 2. Insert the list in your homepage:
 
    ```text
-   {{< featured-posts archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}
+   {{< featured-posts columns="2" archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}
    ```
+
+By default the list has one column. Set `columns="2"` to show two equal columns above `48rem`, in reading order across each row. The heading spans both columns. The archive and random links line up below them. On smaller screens the list and links stack in source order. Put [projects](#projects) after the shortcode for a full-width list.
 
 Use the **content path**. For `content/en/blog/first-steps.md`, enter `/blog/first-steps` even if the published URL is `/en/getting-started/`. Set `featuredPosts` under `[languages.<lang>.params]` for a different selection per language.
 

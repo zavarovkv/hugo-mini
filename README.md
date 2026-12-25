@@ -30,7 +30,7 @@ Mini comes with **Inter**. The [demo fonts](docs/demo.md#deployment-owned-demo-f
 ## Features
 
 - **Writing.** [Beauty.css](https://github.com/zavarovkv/beauty-css) handles typography and print layouts. Add wide images, highlighted code and KaTeX formulas. [Writing examples](docs/typography.md)
-- **Homepage.** Choose featured posts, projects and reading lists. Add a random article link or [animate your avatar](docs/configuration.md).
+- **Homepage.** Show [featured articles](docs/homepage.md#featured-articles) in one or two columns, followed by projects or reading lists. Add a random article link or [animate your avatar](docs/configuration.md).
 - **Reading.** Switch between light and dark modes, navigate by keyboard or search with [Pagefind](docs/search.md). The interface supports English and Russian.
 - **Publishing.** Serve fonts, styles and core JavaScript from your own domain. Mini generates RSS, a sitemap and social cards. Customize [search metadata](docs/content.md#front-matter) or enable JSON Feed, Telegram comments, sharing and analytics.
 

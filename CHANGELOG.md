@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Added
 
+- Optional `columns="2"` for featured articles. Both demo homepages show eight articles above a single list of projects, including MetkaID.
 - Optional `preload = "auto"` for quotation fonts. The demo uses it and caches fingerprinted CSS and JavaScript for one year.
 - Optional `npm-downloads` shortcode and build helper for localized, cached package download totals. Both demo homepages show Beauty.css downloads alongside GitHub stars and refresh them on Vercel builds.
 - Optional `seoTitle` and `seoDescription` overrides for search metadata, independent of headings and preview cards.

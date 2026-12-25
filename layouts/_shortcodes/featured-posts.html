@@ -1,3 +1,7 @@
+{{- $columns := string (.Get "columns" | default 1) -}}
+{{- if not (in (slice "1" "2") $columns) -}}
+  {{- errorf "featured-posts columns must be 1 or 2 (%s)" .Position -}}
+{{- end -}}
 {{- $posts := partialCached "main-pages.html" .Page .Page.Language.Lang -}}
 {{- $featured := slice -}}
 {{- range .Page.Site.Params.featuredPosts -}}
@@ -11,6 +15,7 @@
   "Page" .Page
   "Pages" $featured
   "Class" "featured-posts"
+  "Columns" $columns
   "Title" (i18n "featured_posts")
   "Archive" (.Get "archive")
   "ArchiveLabel" (.Get "archiveLabel")
