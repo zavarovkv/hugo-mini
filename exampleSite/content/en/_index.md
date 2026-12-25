@@ -14,19 +14,13 @@ Explore the [sample article]({{< relref "/blog/hello-world" >}}) to see how quot
 ## Projects {.posts-group-title .no-anchor}
 
 {{< project name="Hugo Mini" url="https://themes.gohugo.io/themes/hugo-mini/" icon="images/hugo-mini-logo-light.svg" iconDark="images/hugo-mini-logo-dark.svg" >}}
-The Hugo theme behind this blog.
+The Hugo theme behind this blog. It supports multilingual search and displays footnotes in the margins.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/hugo-mini" >}}</p>
 {{< /project >}}
 
 {{< project name="Beauty.css" url="https://www.npmjs.com/package/beauty-css" icon="images/beauty-logo-light.svg" iconDark="images/beauty-logo-dark.svg" >}}
-The CSS library that styles its text, tables and figures.
+A CSS library for typography, tables, and forms. Apply it to an entire page or a single article.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/beauty-css" >}} {{< npm-downloads package="beauty-css" >}}</p>
-{{< /project >}}
-
-{{< project name="MetkaID" url="https://metkaid.com/" icon="images/metkaid.svg" >}}
-A browser tool for adding and checking invisible watermarks in PDFs.
-
-<p class="beauty-note">{{< github-stars repo="zavarovkv/metkaid.com" >}}</p>
 {{< /project >}}

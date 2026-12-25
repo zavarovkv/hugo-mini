@@ -3,15 +3,14 @@
 <section class="{{ $.Class }}"{{ if eq $.Columns "2" }} data-columns="2"{{ end }}>
   <h2 class="posts-group-title">{{ $.Title }}</h2>
   <ul class="blog-posts">
-    {{- range . }}
-    <li><a href="{{ .RelPermalink }}">{{ partial "typography/title.html" . }}</a></li>
+    {{- $firstColumnEnd := div (sub (len .) 1) 2 -}}
+    {{- range $index, $post := . }}
+    <li{{ if and (eq $.Columns "2") (eq $index $firstColumnEnd) }} class="post-column-end"{{ end }}>
+      <a href="{{ $post.RelPermalink }}">{{ partial "typography/title.html" $post }}</a>
+    </li>
     {{- end }}
   </ul>
   {{- $actions := slice -}}
-  {{- with $.Archive -}}
-    {{- $url := partial "localized-link.html" (dict "Destination" . "Page" $page) -}}
-    {{- $actions = $actions | append (dict "url" $url "label" ($.ArchiveLabel | default (i18n "articles"))) -}}
-  {{- end -}}
   {{- with $.RandomLabel -}}
     {{- $urls := slice -}}
     {{- range where (partialCached "main-pages.html" $page $page.Language.Lang) "Draft" false -}}
@@ -20,6 +19,10 @@
     {{- with $urls -}}
       {{- $actions = $actions | append (dict "url" (index . 0) "label" $.RandomLabel "choices" .) -}}
     {{- end -}}
+  {{- end -}}
+  {{- with $.Archive -}}
+    {{- $url := partial "localized-link.html" (dict "Destination" . "Page" $page) -}}
+    {{- $actions = $actions | append (dict "url" $url "label" ($.ArchiveLabel | default (i18n "articles"))) -}}
   {{- end -}}
   {{- with $actions }}
   <p{{ if gt (len .) 1 }} class="post-list-actions"{{ end }}>

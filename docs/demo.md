@@ -34,7 +34,7 @@ It sends no page path or query string. Referrals do not attribute individual sta
 | Build concern | Behavior |
 | --- | --- |
 | Hugo | Download a pinned Extended release and verify its official SHA-256 digest. Update version and checksum together. |
-| Project counters | Before Hugo runs, Vercel refreshes GitHub stars for Hugo Mini, Beauty.css and MetkaID, plus [Beauty.css downloads](homepage.md#npm-downloads). Failed requests fall back to `exampleSite/data/github_stars.json` and `exampleSite/data/npm_downloads.json`. Local and CI builds read those snapshots offline. |
+| Project counters | Before Hugo runs, Vercel refreshes GitHub stars for Hugo Mini and Beauty.css, plus [Beauty.css downloads](homepage.md#npm-downloads). Failed requests fall back to `exampleSite/data/github_stars.json` and `exampleSite/data/npm_downloads.json`. Local and CI builds read those snapshots offline. |
 | Search | Index both languages after Hugo; publish `exampleSite/public/pagefind/` with the site. |
 | Checkout path | Create a temporary theme-directory symlink for Vercel's generic checkout path. |
 | Production URL | Use `VERCEL_PROJECT_PRODUCTION_URL`, falling back to `VERCEL_URL`. |

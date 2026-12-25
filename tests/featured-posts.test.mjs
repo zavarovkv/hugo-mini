@@ -121,9 +121,9 @@ weight = 2
           `${lang}: the heading uses the current language`);
         const expected = ["third", "old", "next"].map(name => `/sub/${prefix}essays/${lang}-${name}/`);
         if (lang === "en") expected.push("/sub/essays/en-only/");
-        expected.push(`/sub/${prefix}writing/`, `/sub/${prefix}essays/${lang}-latest/`);
+        expected.push(`/sub/${prefix}essays/${lang}-latest/`, `/sub/${prefix}writing/`);
         assert.deepEqual(links(featured), expected,
-          `${lang}: selection, archive and no-script random destination use eligible current-language URLs`);
+          `${lang}: selection, no-script random destination and archive use eligible current-language URLs`);
         assert.ok(featured.includes(lang === "en" ? "Read all essays" : "Все статьи"),
           `${lang}: the archive retains its custom label`);
         for (const name of ["third", "old", "next"]) {

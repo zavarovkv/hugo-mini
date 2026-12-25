@@ -19,7 +19,7 @@ following text. Paragraphs use a compact 12 px interval.
 | `--content-item-gap` | 12 px | Paragraphs, listing items, module heading to content |
 | `--content-group-gap` | 24 px | Separate projects, archive link after a list |
 
-Columns begin 64 px after the introduction above `48rem`; mobile and print use
+The `columns` shortcode begins 64 px after the introduction above `48rem`. Mobile and print use
 the shared 56 px section gap. Within homepage columns, allow 16 px after section
 headings and between projects, 8 px between article titles, and 12 px before
 the archive link alone. A pair of archive and random links starts 20 px below
@@ -36,7 +36,7 @@ the list. The article archive uses the same 16 px heading gap and
 - Posts appear newest first. Hidden posts are excluded; normal Hugo builds also exclude drafts and future posts.
 - Pinning applies only to category listings. With no eligible posts, the block is omitted.
 - `archive` adds a link below the list; its optional `archiveLabel` defaults to the localized “Articles” label. Internal page URLs resolve in the current language when available.
-- `randomLabel="Random"` adds a link beside the archive on desktop and below it on mobile. It picks from all listed posts in the current language on the reader's device. With JavaScript disabled it opens the newest listed post. Both post-list shortcodes accept this option.
+- `randomLabel="Random"` adds a link to the left of the archive on desktop and above it on mobile. It picks from all listed posts in the current language on the reader's device. With JavaScript disabled it opens the newest listed post. Both post-list shortcodes accept this option.
 
 Titles wrap normally within the column. The archive and random labels share the
 bold weight of project names and have a small arrow. Arrow motion respects reduced-motion
@@ -59,7 +59,7 @@ Use `params.featuredPosts` to choose articles and their order.
    {{< featured-posts columns="2" archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}
    ```
 
-By default the list has one column. Set `columns="2"` to show two equal columns above `48rem`, in reading order across each row. The heading spans both columns. The archive and random links line up below them. On smaller screens the list and links stack in source order. Put [projects](#projects) after the shortcode for a full-width list.
+By default the list has one column. Set `columns="2"` to show two equal-width columns above `48rem`. Articles flow down the left column first, with an extra article on the left for odd counts. Each column keeps 8 px between titles even when a title wraps. The random and archive links line up below the list. On smaller screens the list and links stack in source order. Put [projects](#projects) after the shortcode for a full-width list with the same section spacing.
 
 Use the **content path**. For `content/en/blog/first-steps.md`, enter `/blog/first-steps` even if the published URL is `/en/getting-started/`. Set `featuredPosts` under `[languages.<lang>.params]` for a different selection per language.
 

@@ -49,17 +49,17 @@ test("the bilingual demo keeps its article links and illustrations under its dep
       if (!page) {
         const featured = html.match(/<section\b[^>]*featured-posts[^>]*>[\s\S]*?<\/section>/)?.[0];
         assert.equal(attribute(featured, "data-columns"), "2");
-        assert.equal(featured.match(/<li>/g)?.length, 8);
+        const items = [...featured.matchAll(/<li\b[^>]*>/g)].map(([tag]) => tag);
+        assert.equal(items.length, 10);
+        assert.equal(attribute(items[4], "class"), "post-column-end");
         assert.ok(html.indexOf("project-entry") > html.indexOf(featured) + featured.length);
+        assert.deepEqual([...html.matchAll(/<span\b[^>]*project-name[^>]*>([^<]+)<\/span>/g)].map(m => m[1]), ["Hugo Mini", "Beauty.css"]);
         const links = [...html.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
         const github = links.findIndex(tag => attribute(tag, "href") === "https://github.com/zavarovkv/beauty-css");
         assert.ok(github >= 0, "Beauty.css GitHub link");
         const npm = links[github + 1];
         assert.equal(attribute(npm, "href"), "https://www.npmjs.com/package/beauty-css");
         assert.match(attribute(npm, "aria-label"), lang ? /Всего скачиваний из npm — \d/ : /Total npm downloads — \d/);
-        assert.equal(attribute(links[github + 2], "href"), lang ? "https://metkaid.com/ru/" : "https://metkaid.com/");
-        assert.equal(attribute(links[github + 3], "href"), "https://github.com/zavarovkv/metkaid.com");
-        assert.match(attribute(links[github + 3], "aria-label"), /\d/);
       }
       assert.ok(html.includes('hreflang=x-default') || html.includes('hreflang="x-default"'), route);
       for (const [tag] of html.matchAll(/<(?:a|img)\b[^>]*>/g)) {

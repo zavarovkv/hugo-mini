@@ -51,7 +51,7 @@ fi
 scripts_dir="${PWD}/scripts"
 (
   cd "$demo_source"
-  node "$scripts_dir/fetch-github-stars.mjs" zavarovkv/hugo-mini zavarovkv/beauty-css zavarovkv/metkaid.com
+  node "$scripts_dir/fetch-github-stars.mjs" zavarovkv/hugo-mini zavarovkv/beauty-css
   node "$scripts_dir/fetch-npm-downloads.mjs" beauty-css
 )
 

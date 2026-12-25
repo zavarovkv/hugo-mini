@@ -55,13 +55,15 @@ ignoreErrors    = ["error-disable-taxonomy"]
   # Curated order for the featured-posts shortcode; use content paths, not slugs.
   featuredPosts = [
     "/blog/theme-features",
-    "/blog/shortcodes-demo",
     "/blog/mermaid-demo",
-    "/blog/math-demo",
     "/blog/telegram-integration",
-    "/blog/under-the-hood",
     "/blog/sidenotes",
+    "/blog/hello-world",
+    "/blog/shortcodes-demo",
+    "/blog/math-demo",
+    "/blog/under-the-hood",
     "/blog/pagefind",
+    "/blog/multilingual",
   ]
   newPostDays          = 30   # days before "New" badge disappears
   aiTranslatedLang = "en"   # show AI sparkle on English, not Russian

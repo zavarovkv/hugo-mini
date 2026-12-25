@@ -14,19 +14,13 @@ description = "Тема для длинных статей и эссе на Hugo
 ## Проекты {.posts-group-title .no-anchor}
 
 {{< project name="Hugo Mini" url="https://themes.gohugo.io/themes/hugo-mini/" icon="images/hugo-mini-logo-light.svg" iconDark="images/hugo-mini-logo-dark.svg" >}}
-Тема для Hugo, на которой работает этот блог.
+Тема для Hugo со сносками на полях и поиском на разных языках. На ней работает этот блог.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/hugo-mini" >}}</p>
 {{< /project >}}
 
 {{< project name="Beauty.css" url="https://www.npmjs.com/package/beauty-css" icon="images/beauty-logo-light.svg" iconDark="images/beauty-logo-dark.svg" >}}
-CSS-библиотека для оформления текста, таблиц и иллюстраций.
+CSS-библиотека для текста, таблиц и форм. Можно оформить всю страницу или только статью.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/beauty-css" >}} {{< npm-downloads package="beauty-css" >}}</p>
-{{< /project >}}
-
-{{< project name="MetkaID" url="https://metkaid.com/ru/" icon="images/metkaid.svg" >}}
-Сервис для добавления и проверки невидимых меток в PDF прямо в браузере.
-
-<p class="beauty-note">{{< github-stars repo="zavarovkv/metkaid.com" >}}</p>
 {{< /project >}}
