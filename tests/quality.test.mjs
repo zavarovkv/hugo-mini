@@ -605,6 +605,23 @@ weight=400
   const standard = await example.read(cssPath(await example.read('default/index.html')));
   assert.doesNotMatch(standard, /Quote Font|private\//);
   assert.match(standard, /--font-quote:var\(--font-main\)/);
+  const auto = await site(t, config + 'preload="auto"\n[markup.goldmark.renderer]\nunsafe=true', {
+    ...content,
+    'plain.md': '+++\ntitle="Plain"\n+++\nUse `<blockquote>` or `<q>`.',
+    'stat.md': '+++\ntitle="Stat"\n+++\n<span class="beauty-stat-value beauty-nowrap">99</span>',
+    'legacy.md': '+++\ntitle="Legacy"\n+++\n<q>Quoted</q>',
+  }, {}, assets);
+  const hint = /rel=preload[^>]+quote\./;
+  const plain = await auto.read('plain/index.html');
+  assert.doesNotMatch(plain, hint);
+  assert.doesNotMatch(await auto.read('default/index.html'), hint);
+  for (const page of ['custom', 'stat', 'legacy']) {
+    const rendered = await auto.read(page + '/index.html');
+    assert.match(rendered, hint);
+    assert.equal(cssPath(rendered), cssPath(plain));
+  }
+  const always = await site(t, config + 'preload=true', content, {}, assets);
+  assert.match(await always.read('index.html'), hint);
   await assert.rejects(site(t, config, content, {}, {'private/body.woff2': bytes, 'private/bold.woff2': bytes}), /fonts: missing site asset/);
   await assert.rejects(site(t, config.replace('family="Quote Font"', 'family="Bad; Font"'), content, {}, assets), /fonts.quote.family must be a plain/);
   await assert.rejects(site(t, config.replace('family="Quote Font"', 'family="Body Font"'), content, {}, assets), /fonts.quote.family must differ/);

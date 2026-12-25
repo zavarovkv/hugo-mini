@@ -25,7 +25,7 @@ Beautiful typography, responsive margin notes, wide diagrams and multilingual se
 - [Wide diagrams](https://hugo-mini-demo.vercel.app/mermaid-demo/#sequence-diagram) — see how a Mermaid figure extends beyond the text column.
 - [Multilingual search](https://hugo-mini-demo.vercel.app/pagefind-search/) — open search, try `Hugo`, then switch languages and try again.
 
-Mini comes with **Inter**. The [demo fonts](docs/demo.md#deployment-owned-demo-fonts) Story, Sourdine and Mirta are licensed separately.
+Mini comes with **Inter**. The [demo fonts](docs/demo.md#deployment-owned-demo-fonts) Story, Sourdine and Mirta are licensed separately. Mini can [preload the quotation font](docs/fonts.md#a-separate-quotation-family) only on pages that use it.
 
 ## Features
 

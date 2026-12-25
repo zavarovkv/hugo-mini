@@ -93,9 +93,13 @@
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
   {{- $fonts := partialCached "font-profile.html" . .Site.Language.Lang (.Params.useDefaultFonts | default false) -}}
   {{- if $fonts.custom -}}
-    {{- range $fonts.faces -}}{{- if .preload }}
+    {{- range $fonts.faces -}}
+      {{- /* Keep page-specific hints outside the cached font profile and shared CSS. */ -}}
+      {{- $autoQuote := and (eq .family $fonts.quoteFamily) (eq .preload "auto") -}}
+      {{- if and .preload (or (not $autoQuote) (findRE `(?i)<(?:blockquote|q)\b|<[^>]+\bclass=["'][^"']*\bbeauty-stat-value\b` $.Content 1)) }}
   <link rel="preload" href="{{ .url }}" as="font" type="{{ .mime }}" crossorigin>
-    {{- end -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
   {{- else }}
   <link rel="preload" href="{{ "fonts/inter-v20-cyrillic_cyrillic-ext_latin_latin-ext-300.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ "fonts/inter-v20-cyrillic_cyrillic-ext_latin_latin-ext-600.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>

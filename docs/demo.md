@@ -43,7 +43,7 @@ It sends no page path or query string. Referrals do not attribute individual sta
 
 ## Deployment-owned demo fonts
 
-On the public demo, article H2s share the title face. [Shortcodes](https://hugo-mini-demo.vercel.app/shortcodes-demo/#wide-images) demonstrates the heading, wide illustration and caption together. [Typography](https://hugo-mini-demo.vercel.app/hello-world/) shows drop caps, author statements and footnotes. The demo uses `fontDisplay = "optional"` and a one-year immutable cache for fingerprinted font URLs.
+On the public demo, article H2s share the title face. [Shortcodes](https://hugo-mini-demo.vercel.app/shortcodes-demo/#wide-images) demonstrates the heading, wide illustration and caption together. [Typography](https://hugo-mini-demo.vercel.app/hello-world/) shows drop caps, author statements and footnotes. The demo uses `fontDisplay = "optional"` and [automatic quotation font preloading](fonts.md#a-separate-quotation-family). Vercel caches fingerprinted fonts, CSS and JavaScript for one year. HTML and the search entry points keep their usual revalidation policy.
 
 The maintained demo uses licensed body, title and quotation faces. They are **not**
 distributed in the repository. Ordinary clones, CI, the Hugo Themes catalog and

@@ -26,6 +26,16 @@ test('demo profile verifies and preserves bytes in the temporary consumer site',
   assert.deepEqual(JSON.parse(await readFile(join(root, 'demo-fonts.json'), 'utf8')), { params: { fonts: profile().fonts } });
 });
 
+test('the demo preloads the optional quotation font by page', async t => {
+  const root = await directory(t);
+  const input = profile();
+  input.fonts.quote = { family: 'Quotes', source: 'private-fonts/quote.woff2', preload: false };
+  input.files.push({ ...input.files[0], source: input.fonts.quote.source });
+  await prepareDemoFonts(input, root, download);
+  const { params } = JSON.parse(await readFile(join(root, 'demo-fonts.json'), 'utf8'));
+  assert.deepEqual(params.fonts.quote, { ...input.fonts.quote, preload: 'auto' });
+});
+
 test('failed or altered font downloads abort without publishing a profile', async t => {
   const root = await directory(t);
   for (const fetcher of [async () => new Response('altered'), async () => new Response('', { status: 404 })]) {

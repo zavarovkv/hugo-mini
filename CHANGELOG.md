@@ -15,6 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Added
 
+- Optional `preload = "auto"` for quotation fonts. The demo uses it and caches fingerprinted CSS and JavaScript for one year.
 - Optional `npm-downloads` shortcode and build helper for localized, cached package download totals. Both demo homepages show Beauty.css downloads alongside GitHub stars and refresh them on Vercel builds.
 - Optional `seoTitle` and `seoDescription` overrides for search metadata, independent of headings and preview cards.
 - A shared URL set template for sites that opt into a single multilingual sitemap at the root.

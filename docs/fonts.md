@@ -98,7 +98,7 @@ Add an upright face to an existing body profile:
 family = "My Quote Font"
 source = "private-fonts/quote-regular.woff2"
 weight = 400
-preload = false
+preload = "auto"
 ```
 
 The family must differ from body and title families. Weight defaults to 400.
@@ -107,8 +107,10 @@ block-style `q` and `beauty-quotation` through Beauty tokens.
 
 Captions and attributions keep the body face. Inline quotation marks do not switch
 fonts. Sizes and spacing stay unchanged; no synthetic weight or style is added.
-Leave preloading off to request the face only where used. Without this profile,
-quotations use the body family.
+With `preload = "auto"`, Hugo adds a preload hint only when the page content
+contains a blockquote, a legacy `q` or a `beauty-stat-value`. Pages share the same
+stylesheet. Use `true` for a site-wide hint or `false` (the default) to let the
+browser request the font when needed. Without this profile, quotations use the body family.
 
 ## Ownership and delivery
 

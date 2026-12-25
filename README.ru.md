@@ -25,7 +25,7 @@
 - [Широкие диаграммы](https://hugo-mini-demo.vercel.app/ru/mermaid-demo/#диаграмма-последовательности) — посмотрите, как схема Mermaid выходит за границы текстовой колонки.
 - [Поиск на двух языках](https://hugo-mini-demo.vercel.app/ru/pagefind-search/) — введите в поиске `Hugo`, переключите язык и повторите запрос.
 
-В комплекте с Mini идет **Inter**. Для [шрифтов демо](docs/demo.md#deployment-owned-demo-fonts) Стори, Сурдин и Мирта нужны отдельные лицензии.
+В комплекте с Mini идет **Inter**. Для [шрифтов демо](docs/demo.md#deployment-owned-demo-fonts) Стори, Сурдин и Мирта нужны отдельные лицензии. Mini умеет [предзагружать шрифт цитат](docs/fonts.md#a-separate-quotation-family) только на страницах, где он нужен.
 
 ## Возможности
 

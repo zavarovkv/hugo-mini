@@ -38,7 +38,8 @@ export async function prepareDemoFonts(profile, directory, fetchFont = fetch) {
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, bytes);
   }
-  await writeFile(join(directory, 'demo-fonts.json'), JSON.stringify({ params: { fonts } }));
+  const demoFonts = fonts.quote ? { ...fonts, quote: { ...fonts.quote, preload: 'auto' } } : fonts;
+  await writeFile(join(directory, 'demo-fonts.json'), JSON.stringify({ params: { fonts: demoFonts } }));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
