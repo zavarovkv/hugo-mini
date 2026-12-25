@@ -20,7 +20,7 @@ description = "Минималистичная тема для личного б�
 {{< /project >}}
 
 {{< project name="Beauty.css" url="https://www.npmjs.com/package/beauty-css" icon="images/beauty-logo-light.svg" iconDark="images/beauty-logo-dark.svg" >}}
-Один CSS-файл оформляет текст, таблицы и формы без JavaScript и лишних классов. Стили можно применить ко всей странице или только к статье.
+За типографику в этом блоге отвечает Beauty.css. Чтобы использовать те же стили на своем сайте, достаточно подключить один CSS-файл.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/beauty-css" >}} {{< npm-downloads package="beauty-css" >}}</p>
 {{< /project >}}

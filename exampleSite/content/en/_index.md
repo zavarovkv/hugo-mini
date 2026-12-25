@@ -20,7 +20,7 @@ A Hugo theme for personal blogs with built-in typography and full-text search. W
 {{< /project >}}
 
 {{< project name="Beauty.css" url="https://www.npmjs.com/package/beauty-css" icon="images/beauty-logo-light.svg" iconDark="images/beauty-logo-dark.svg" >}}
-One CSS file styles text, tables, and forms without JavaScript or extra classes. Apply it to a whole page or just one article.
+Beauty.css handles typography on this blog. Add a single CSS file to use the same styles on your own site.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/beauty-css" >}} {{< npm-downloads package="beauty-css" >}}</p>
 {{< /project >}}
