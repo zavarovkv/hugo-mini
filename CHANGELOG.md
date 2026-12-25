@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Fixed
 
+- Remove links from both demo About pages to an unpublished post.
 - Keep the New badge with the final word in post and book lists. English articles stay with the following word in visible page titles.
 
 ### Added
