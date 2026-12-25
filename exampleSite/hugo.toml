@@ -58,12 +58,10 @@ ignoreErrors    = ["error-disable-taxonomy"]
     "/blog/mermaid-demo",
     "/blog/telegram-integration",
     "/blog/sidenotes",
-    "/blog/hello-world",
     "/blog/shortcodes-demo",
     "/blog/math-demo",
     "/blog/under-the-hood",
     "/blog/pagefind",
-    "/blog/multilingual",
   ]
   newPostDays          = 30   # days before "New" badge disappears
   aiTranslatedLang = "en"   # show AI sparkle on English, not Russian

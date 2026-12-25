@@ -1612,7 +1612,6 @@
   }
   .project-description {
     --beauty-space: var(--content-detail-gap);
-    --beauty-text-wrap: balance;
     margin-block-start: var(--content-detail-gap);
   }
   .project-description > :first-child { margin-block-start: 0; }

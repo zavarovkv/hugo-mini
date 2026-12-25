@@ -20,7 +20,7 @@ description = "Минималистичная тема для личного б�
 {{< /project >}}
 
 {{< project name="Beauty.css" url="https://www.npmjs.com/package/beauty-css" icon="images/beauty-logo-light.svg" iconDark="images/beauty-logo-dark.svg" >}}
-За типографику в этом блоге отвечает Beauty.css. Чтобы использовать те же стили на своем сайте, достаточно подключить один CSS-файл.
+За типографику в этом блоге отвечает Beauty.css. Чтобы использовать те же стили на своем сайте, достаточно подключить один CSS‑файл.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/beauty-css" >}} {{< npm-downloads package="beauty-css" >}}</p>
 {{< /project >}}

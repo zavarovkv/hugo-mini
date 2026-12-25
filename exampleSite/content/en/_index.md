@@ -14,13 +14,13 @@ Open the [sample article]({{< relref "/blog/hello-world" >}}) to see how text, q
 ## Projects {.posts-group-title .no-anchor}
 
 {{< project name="Hugo Mini" url="https://themes.gohugo.io/themes/hugo-mini/" icon="images/hugo-mini-logo-light.svg" iconDark="images/hugo-mini-logo-dark.svg" >}}
-A Hugo theme for personal blogs with built-in typography and full-text search. Write posts in Markdown and publish in multiple languages.
+Hugo Mini brings responsive typography and full‑text search to your personal blog. Write posts in Markdown and publish in multiple languages.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/hugo-mini" >}}</p>
 {{< /project >}}
 
 {{< project name="Beauty.css" url="https://www.npmjs.com/package/beauty-css" icon="images/beauty-logo-light.svg" iconDark="images/beauty-logo-dark.svg" >}}
-Beauty.css handles typography on this blog. Add a single CSS file to use the same styles on your own site.
+Beauty.css styles the headings, paragraphs, quotes, and tables you see on this blog. Add one CSS file to use the same styles on your own site.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/beauty-css" >}} {{< npm-downloads package="beauty-css" >}}</p>
 {{< /project >}}

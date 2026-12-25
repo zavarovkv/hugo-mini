@@ -50,8 +50,8 @@ test("the bilingual demo keeps its article links and illustrations under its dep
         const featured = html.match(/<section\b[^>]*featured-posts[^>]*>[\s\S]*?<\/section>/)?.[0];
         assert.equal(attribute(featured, "data-columns"), "2");
         const items = [...featured.matchAll(/<li\b[^>]*>/g)].map(([tag]) => tag);
-        assert.equal(items.length, 10);
-        assert.equal(attribute(items[4], "class"), "post-column-end");
+        assert.equal(items.length, 8);
+        assert.equal(attribute(items[items.length / 2 - 1], "class"), "post-column-end");
         assert.ok(html.indexOf("project-entry") > html.indexOf(featured) + featured.length);
         assert.deepEqual([...html.matchAll(/<span\b[^>]*project-name[^>]*>([^<]+)<\/span>/g)].map(m => m[1]), ["Hugo Mini", "Beauty.css"]);
         const links = [...html.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);

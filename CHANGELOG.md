@@ -16,7 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Added
 
-- Optional `columns="2"` for featured articles. Each column flows independently, with the extra article on the left for an odd count. Both demo homepages show ten articles above Hugo Mini and Beauty.css.
+- Optional `columns="2"` for featured articles. Each column flows independently, with the extra article on the left for an odd count. Both demo homepages show eight articles above Hugo Mini and Beauty.css.
 - Optional `preload = "auto"` for quotation fonts. The demo uses it and caches fingerprinted CSS and JavaScript for one year.
 - Optional `npm-downloads` shortcode and build helper for localized, cached package download totals. Both demo homepages show Beauty.css downloads alongside GitHub stars and refresh them on Vercel builds.
 - Optional `seoTitle` and `seoDescription` overrides for search metadata, independent of headings and preview cards.
@@ -26,7 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 ### Changed
 
 - Label npm totals “Downloads” in English and “Скачиваний” in Russian. Keep the plain npm link when the count is unavailable.
-- Place the random link before the archive below article lists and balance lines in project descriptions.
+- Place the random link before the archive below article lists.
 - Refresh both READMEs with live examples, a desktop and mobile walkthrough, and a direct link to deploy the starter.
 - Use the configured author URL for the homepage Person record. The demo identifies Hugo Mini and its author consistently across both languages.
 
