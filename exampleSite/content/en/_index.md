@@ -14,13 +14,13 @@ Open the [sample article]({{< relref "/blog/hello-world" >}}) to see how text, q
 ## Projects {.posts-group-title .no-anchor}
 
 {{< project name="Hugo Mini" url="https://themes.gohugo.io/themes/hugo-mini/" icon="images/hugo-mini-logo-light.svg" iconDark="images/hugo-mini-logo-dark.svg" >}}
-A Hugo blog theme built around typography. Type size and spacing adapt to each screen. Includes multilingual search, Telegram comments and reactions.
+A minimalist Hugo theme with a focus on typography. It includes a responsive layout, full-text search, multilingual support, and Telegram integration. This blog runs on Hugo Mini.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/hugo-mini" >}}</p>
 {{< /project >}}
 
 {{< project name="Beauty.css" url="https://www.npmjs.com/package/beauty-css" icon="images/beauty-logo-light.svg" iconDark="images/beauty-logo-dark.svg" >}}
-A CSS library that styles text, tables, and forms without classes or JavaScript. It includes dark mode and print styles in under 6 KB (gzip).
+A lightweight CSS library for styling web pages without extra classes or JavaScript. It grew out of the typography work on Hugo Mini.
 
 <p class="beauty-note">{{< github-stars repo="zavarovkv/beauty-css" >}} {{< npm-downloads package="beauty-css" >}}</p>
 {{< /project >}}
