@@ -61,7 +61,7 @@ test("API outages, rate limits, and invalid counts preserve the last snapshot wi
   await assert.rejects(fetchGitHubStars({ root, repos: ["example/project"] }), /non-negative integer/);
 });
 
-test("the shortcode renders localized counts, zero, and a plain link when data is unavailable", async (t) => {
+test("project shortcodes render localized counts, zero, and plain links when data is unavailable", async (t) => {
   const root = await fixture(t);
   for (const dir of ["themes", "data", "content/en", "content/ru"]) await mkdir(join(root, dir), { recursive: true });
   await symlink(themeRoot, join(root, "themes/hugo-mini"), "dir");
@@ -78,7 +78,11 @@ contentDir = "content/ru"
 weight = 2
 `);
   await writeFile(join(root, "data/github_stars.json"), JSON.stringify({ "example/zero": 0, "example/one": 1, "example/many": 24 }));
-  const body = '+++\n+++\n\n' + ["zero", "one", "many", "unknown"].map((repo) => `{{< github-stars repo="example/${repo}" >}}.`).join("\n\n");
+  await writeFile(join(root, "data/npm_downloads.json"), JSON.stringify({ zero: 0, "@example/mini": 2060 }));
+  const body = '+++\n+++\n\n' + [
+    ...["zero", "one", "many", "unknown"].map((repo) => `{{< github-stars repo="example/${repo}" >}}.`),
+    ...["zero", "@example/mini", "unknown"].map((name) => `{{< npm-downloads package="${name}" >}}.`),
+  ].join("\n\n");
   for (const lang of ["en", "ru"]) await writeFile(join(root, `content/${lang}/_index.md`), body);
   execFileSync(process.env.HUGO_BIN || "hugo", ["--source", root, "--minify", "--panicOnWarning"], { stdio: "pipe" });
   for (const [prefix, labels] of [["", ["0 stars on GitHub", "1 star on GitHub", "24 stars on GitHub"]], ["ru/", ["0 звезд на GitHub", "1 звезда на GitHub", "24 звезды на GitHub"]]]) {
@@ -87,7 +91,11 @@ weight = 2
     const unknownLink = html.match(/<a\b[^>]*href=(?:"https:\/\/github.com\/example\/unknown"|https:\/\/github.com\/example\/unknown)[^>]*>[\s\S]*?<\/a>/)?.[0];
     assert.ok(unknownLink?.includes("GitHub"));
     assert.ok(!unknownLink.includes("github-stars"));
-    assert.equal((html.match(/<svg viewBox="0 0 16 16"/g) || []).length, 3);
-    assert.equal((html.match(/<\/a>\./g) || []).length, 4, "inline shortcodes must not add spaces before punctuation");
+    assert.match(html, prefix ? /Всего скачиваний из npm — 2\s060/ : /Total npm downloads — 2,060/);
+    assert.ok(html.includes("https://www.npmjs.com/package/@example/mini"));
+    assert.ok(html.includes(prefix ? "Всего скачиваний из npm — 0" : "Total npm downloads — 0"));
+    assert.match(html, /package\/unknown[^>]*><span[^>]*>npm<\/span><\/a>/);
+    assert.equal((html.match(/<svg viewBox="0 0 16 16"/g) || []).length, 5);
+    assert.equal((html.match(/<\/a>\./g) || []).length, 7, "inline shortcodes must not add spaces before punctuation");
   }
 });

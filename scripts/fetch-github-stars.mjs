@@ -1,12 +1,10 @@
 #!/usr/bin/env node
-import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
-import { writeJSON } from "./lib/files.mjs";
+import { readCounts, validCount, writeJSON } from "./lib/files.mjs";
 
 const repositoryPattern = /^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+$/;
-const validCount = (value) => Number.isSafeInteger(value) && value >= 0;
 
 // Run from the consuming site's root. Only public repository counts are saved;
 // optional credentials stay in the build process and never reach the browser.
@@ -18,14 +16,7 @@ export async function fetchGitHubStars({
     throw new Error("Pass one or more GitHub repositories as owner/repo.");
   }
   const output = join(root, "data/github_stars.json");
-  let previous;
-  try { previous = await readFile(output, "utf8"); }
-  catch (error) { if (error.code !== "ENOENT") throw error; }
-  const counts = previous === undefined ? {} : JSON.parse(previous);
-  if (!counts || Array.isArray(counts) || typeof counts !== "object" ||
-      Object.values(counts).some((count) => !validCount(count))) {
-    throw new Error("data/github_stars.json must map repositories to non-negative integer counts.");
-  }
+  const counts = await readCounts(output);
   const headers = { Accept: "application/vnd.github+json", "User-Agent": "hugo-mini" };
   if (token) headers.Authorization = `Bearer ${token}`;
   let changed = false;

@@ -36,6 +36,7 @@ Look up a setting, shortcode or template hook. Each guide includes its defaults 
 | `latest-posts`, `featured-posts`, `columns`, `column` | [Homepage blocks](homepage.md) |
 | `project` and optional interactive marks | [Projects](homepage.md#projects) |
 | `github-stars` and saved counters | [GitHub stars](homepage.md#github-stars) |
+| `npm-downloads` and total package downloads | [npm downloads](homepage.md#npm-downloads) |
 | `reading-list` and localized bookshelves | [Reading lists](homepage.md#reading-lists) |
 | `plug` and `wavy-arrow` | [Divider](media.md#divider), [inline arrow](media.md#wavy-arrow) |
 | `loading-skeleton` | [Loading values](customization.md#loading-values) |

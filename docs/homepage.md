@@ -5,7 +5,7 @@
 Build a homepage in `content/_index.md` using ordinary Markdown and the blocks below.
 On multilingual sites, use each language's homepage file.
 
-[Introduction](#homepage-introduction) · [Recent posts](#latest-articles) · [Featured posts](#featured-articles) · [Columns](#columns) · [Projects](#projects) · [Stars](#github-stars) · [Reading lists](#reading-lists)
+[Introduction](#homepage-introduction) · [Recent posts](#latest-articles) · [Featured posts](#featured-articles) · [Columns](#columns) · [Projects](#projects) · [Stars](#github-stars) · [Downloads](#npm-downloads) · [Reading lists](#reading-lists)
 
 ## Homepage introduction
 
@@ -146,6 +146,22 @@ node themes/hugo-mini/scripts/fetch-github-stars.mjs example/project
 
 Commit the data file for a fresh-checkout fallback. Run the helper before production
 builds, or schedule rebuilds to refresh between posts. Hugo reads local data only.
+
+## npm downloads
+
+```text
+{{< github-stars repo="example/project" >}} {{< npm-downloads package="example-package" >}}
+```
+
+Run `node themes/hugo-mini/scripts/fetch-npm-downloads.mjs example-package`
+from the site root before Hugo. Pass one or more public package names, including
+scoped names like `@example/project`. No token is needed.
+
+The helper sums [npm download counts](https://github.com/npm/registry/blob/main/docs/download-counts.md)
+from package creation through the last available UTC day in non-overlapping
+periods of up to 365 days. Commit `data/npm_downloads.json` for offline builds.
+Failed requests, incomplete history and lower totals preserve the previous count.
+Without a saved count the shortcode renders a plain link. Browsers never fetch statistics.
 
 ## Reading lists
 

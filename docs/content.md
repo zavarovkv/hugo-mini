@@ -116,6 +116,7 @@ These components also work in ordinary content pages:
 | <a id="columns"></a>`columns` / `column` | [Responsive columns](homepage.md#columns) |
 | <a id="projects"></a>`project` | [Project descriptions and icons](homepage.md#projects) |
 | <a id="github-stars"></a>`github-stars` | [Build-time GitHub counters](homepage.md#github-stars) |
+| `npm-downloads` | [Total npm downloads](homepage.md#npm-downloads) |
 | <a id="reading-lists"></a>`reading-list` | [Localized bookshelves](homepage.md#reading-lists) |
 
 ## Article keyboard navigation
