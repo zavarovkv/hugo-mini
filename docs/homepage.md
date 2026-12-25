@@ -163,7 +163,7 @@ The helper sums [npm download counts](https://github.com/npm/registry/blob/main/
 from package creation through the last available UTC day in non-overlapping
 periods of up to 365 days. Commit `data/npm_downloads.json` for offline builds.
 Failed requests, incomplete history and lower totals preserve the previous count.
-Without a saved count the shortcode renders a plain link. Browsers never fetch statistics.
+The package link shows “Downloads” or “Скачиваний” beside the total. Without a saved count it reads “npm”. Browsers never fetch statistics.
 
 ## Reading lists
 

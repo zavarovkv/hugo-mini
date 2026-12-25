@@ -164,6 +164,9 @@ few = "{{ .Count }} звезды на GitHub"
 many = "{{ .Count }} звезд на GitHub"
 other = "{{ .Count }} звезды на GitHub"
 
+[npm_downloads_label]
+other = "Скачиваний"
+
 [npm_downloads]
 other = "Всего скачиваний из npm — {{ .Number }}"
 

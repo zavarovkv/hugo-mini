@@ -162,6 +162,9 @@ other = "to"
 one = "{{ .Count }} star on GitHub"
 other = "{{ .Count }} stars on GitHub"
 
+[npm_downloads_label]
+other = "Downloads"
+
 [npm_downloads]
 other = "Total npm downloads — {{ .Number }}"
 

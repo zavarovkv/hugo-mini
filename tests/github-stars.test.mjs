@@ -91,6 +91,8 @@ weight = 2
     const unknownLink = html.match(/<a\b[^>]*href=(?:"https:\/\/github.com\/example\/unknown"|https:\/\/github.com\/example\/unknown)[^>]*>[\s\S]*?<\/a>/)?.[0];
     assert.ok(unknownLink?.includes("GitHub"));
     assert.ok(!unknownLink.includes("github-stars"));
+    const downloadLabel = prefix ? "Скачиваний" : "Downloads";
+    assert.equal(html.split(`>${downloadLabel}</span>`).length - 1, 2, "visible labels for zero and nonzero totals");
     assert.match(html, prefix ? /Всего скачиваний из npm — 2\s060/ : /Total npm downloads — 2,060/);
     assert.ok(html.includes("https://www.npmjs.com/package/@example/mini"));
     assert.ok(html.includes(prefix ? "Всего скачиваний из npm — 0" : "Total npm downloads — 0"));
