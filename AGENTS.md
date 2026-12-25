@@ -77,6 +77,8 @@ The example site must continue to produce HTML, RSS, JSON Feed, `llms.txt`, site
 
 ## Validation
 
+When maintaining the author's blog and this theme, apply shared functionality to both zavarov.com and the Vercel demo in the same task. Check both languages, site configuration, saved data and build steps, including `scripts/build-vercel-demo.sh` and the blog's build workflow. Verify both builds and both live sites after deployment. Keep personal content, credentials and site-specific features out of the demo.
+
 For layout, CSS, JavaScript, asset, i18n, or example-content changes:
 
 1. Run `npm run build` (Hugo and Pagefind).

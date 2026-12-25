@@ -46,6 +46,14 @@ test("the bilingual demo keeps its article links and illustrations under its dep
     for (const page of ["", "hello-world/", "shortcodes-demo/", "theme-features/", "sidenotes/", "multilingual/", "pagefind-search/"]) {
       const route = lang + page;
       const html = await readFile(join(output, route, "index.html"), "utf8");
+      if (!page) {
+        const links = [...html.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
+        const github = links.findIndex(tag => attribute(tag, "href") === "https://github.com/zavarovkv/beauty-css");
+        assert.ok(github >= 0, "Beauty.css GitHub link");
+        const npm = links[github + 1];
+        assert.equal(attribute(npm, "href"), "https://www.npmjs.com/package/beauty-css");
+        assert.match(attribute(npm, "aria-label"), lang ? /Всего скачиваний из npm — \d/ : /Total npm downloads — \d/);
+      }
       assert.ok(html.includes('hreflang=x-default') || html.includes('hreflang="x-default"'), route);
       for (const [tag] of html.matchAll(/<(?:a|img)\b[^>]*>/g)) {
         const address = attribute(tag, tag.startsWith("<a ") ? "href" : "src");
