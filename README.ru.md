@@ -1,6 +1,6 @@
 # Hugo Mini
 
-[![Release](https://img.shields.io/github/v/release/zavarovkv/hugo-mini)](https://github.com/zavarovkv/hugo-mini/releases)
+[![Release](https://img.shields.io/github/v/release/zavarovkv/hugo-mini?display_name=tag)](https://github.com/zavarovkv/hugo-mini/releases)
 [![Build](https://github.com/zavarovkv/hugo-mini/actions/workflows/test-example-site.yml/badge.svg)](https://github.com/zavarovkv/hugo-mini/actions/workflows/test-example-site.yml)
 [![License](https://img.shields.io/github/license/zavarovkv/hugo-mini)](https://github.com/zavarovkv/hugo-mini/blob/main/LICENSE)
 
