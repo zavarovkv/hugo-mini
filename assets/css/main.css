@@ -1426,6 +1426,9 @@
     --beauty-space: var(--content-group-gap);
     margin-block: var(--section-gap);
   }
+  .home-content > .featured-posts {
+    margin-block: calc(var(--section-gap) + var(--content-detail-gap));
+  }
   :is(.latest-posts, .featured-posts) > :last-child { margin-block-end: 0; }
   .post-list-actions {
     display: grid;
