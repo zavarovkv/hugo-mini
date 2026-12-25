@@ -8,28 +8,39 @@
   <a href="README.md">English</a> | <a href="README.ru.md">Русский</a>
 </p>
 
-**Тема Hugo для личных блогов, эссе и заметок.** Пишите в Markdown и публикуйте статический сайт. Шрифты, стили и основной JavaScript загружаются с вашего домена.
+**Минималистичная тема Hugo для тех, кто любит писать.**
+
+Выразительная типографика, сноски на полях, широкие диаграммы и поиск на нескольких языках. Пишите в Markdown и публикуйте блог на любом статическом хостинге.
 
 **[Демо](https://hugo-mini-demo.vercel.app/ru/)** · **[Быстрый старт](#быстрый-старт)** · **[Каталог тем Hugo](https://themes.gohugo.io/themes/hugo-mini/)** · **[Документация](#документация)**
 
-[![Hugo Mini в темной теме на компьютере и в светлой на iPhone. Главная со ссылкой «Рандом» и звездами GitHub у обоих проектов, страница «О проекте» и мобильное меню](https://raw.githubusercontent.com/zavarovkv/hugo-mini/main/images/readme-preview-v13.gif)](https://hugo-mini-demo.vercel.app/ru/)
+[![Развернуть на Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzavarovkv%2Fhugo-mini%2Ftree%2Fmain%2Fstarter&project-name=my-mini-blog&repository-name=my-mini-blog)
 
-В комплекте **Inter**. В публичном демо основной текст набран Стори, заголовки статей — Сурдином, цитаты — Миртой. У этих шрифтов отдельные лицензии. [Шрифты демо](docs/demo.md#deployment-owned-demo-fonts)
+[![Hugo Mini в темной теме на компьютере и в светлой на телефоне. Главная, статья с буквицей и сноской на полях, диаграммы Mermaid и результаты поиска.](https://raw.githubusercontent.com/zavarovkv/hugo-mini/main/images/readme-preview-v14.gif)](https://hugo-mini-demo.vercel.app/ru/)
+
+## Попробуйте Mini
+
+- [Типографика](https://hugo-mini-demo.vercel.app/ru/hello-world/) — посмотрите, как выглядят буквица, цитаты и таблицы в статье.
+- [Сноски на полях](https://hugo-mini-demo.vercel.app/ru/sidenotes/) — сузьте окно, и примечания переместятся в конец статьи.
+- [Широкие диаграммы](https://hugo-mini-demo.vercel.app/ru/mermaid-demo/#диаграмма-последовательности) — посмотрите, как схема Mermaid выходит за границы текстовой колонки.
+- [Поиск на двух языках](https://hugo-mini-demo.vercel.app/ru/pagefind-search/) — введите в поиске `Hugo`, переключите язык и повторите запрос.
+
+В комплекте с Mini идет **Inter**. Для [шрифтов демо](docs/demo.md#deployment-owned-demo-fonts) Стори, Сурдин и Мирта нужны отдельные лицензии.
 
 ## Возможности
 
-- **Чтение.** Типографика [Beauty.css](https://github.com/zavarovkv/beauty-css), переносы в заголовках с учетом языка, цитаты, сноски на полях и версия для печати. [Примеры оформления](docs/typography.ru.md)
-- **Статьи и главная.** Широкие блоки кода, диаграммы и иллюстрации с подписями выровнены по центру текстовой колонки. Есть подсветка и копирование кода, формулы KaTeX. На главной можно собрать подборку статей, проекты и список книг и добавить ссылку на случайную статью.
-- **Портрет.** Для аватарки можно настроить короткую [анимацию при наведении](docs/configuration.md).
-- **Навигация.** В мобильном меню и подвале можно сменить язык или цветовую тему и открыть соцссылки. Есть клавиатурные сочетания, русский и английский интерфейсы.
-- **Поиск.** [Pagefind](docs/search.md) ищет по тексту на языке страницы. В стартере поиск включен, индекс обновляется при сборке.
-- **Публикация.** [Отдельные заголовки и описания для поиска](docs/content.md#front-matter), карта сайта, RSS и карточки для соцсетей. По желанию подключаются JSON Feed, комментарии Telegram, кнопки «Поделиться» и аналитика. Счетчики работают только в сборке для публикации.
+- **Статьи.** За типографику и версию для печати отвечает [Beauty.css](https://github.com/zavarovkv/beauty-css). Можно добавить широкие иллюстрации, код с подсветкой синтаксиса и формулы KaTeX. [Примеры оформления](docs/typography.ru.md)
+- **Главная.** Соберите подборку статей, проектов и книг. Добавьте ссылку на случайную статью или [анимацию аватарки](docs/configuration.md).
+- **Чтение.** Переключайте светлую и темную темы, переходите между статьями с клавиатуры и ищите по тексту с [Pagefind](docs/search.md). Интерфейс доступен на русском и английском.
+- **Публикация.** Шрифты, стили и основной JavaScript загружаются с вашего домена. Mini создает RSS, карту сайта и карточки для соцсетей. Можно настроить [заголовки и описания для поиска](docs/content.md#front-matter), подключить JSON Feed, комментарии Telegram, кнопки «Поделиться» и аналитику.
 
 ## Быстрый старт
 
+Кнопка Vercel выше копирует [готовый шаблон](starter/README.md) в ваш репозиторий и публикует блог с поиском. Ниже описан локальный запуск.
+
 Нужны **[Hugo Extended 0.146+](https://gohugo.io/installation/)** и **Git**. Готовый шаблон с поиском также требует **Node.js 22.12+**. Для сайта без поиска достаточно Hugo и установленной темы.
 
-Создайте блог с примерами главной страницы, страницы об авторе и первой статьи:
+Создайте блог с примерами главной страницы, страницы об авторе и первой статьи.
 
 ```bash
 hugo new site myblog
@@ -54,10 +65,6 @@ npm run dev -- --buildDrafts
 
 Для публикации задайте `baseURL`, выставьте у статьи `draft = false` и выполните `npm run build`. Загрузите на хостинг весь каталог `public/` вместе с индексом поиска. [Инструкция по публикации](docs/deployment.md).
 
-**Предпочитаете Vercel?** Разверните [готовый шаблон](starter/README.md) в своем репозитории:
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzavarovkv%2Fhugo-mini%2Ftree%2Fmain%2Fstarter&project-name=my-mini-blog&repository-name=my-mini-blog)
-
 Уже есть сайт или используете Hugo Modules? Смотрите [установку](docs/configuration.md#installation). Для установленной темы есть [инструкция по обновлению](docs/configuration.md#updating) и [переходу с v3 на v4](docs/configuration.md#upgrade-from-v3-to-v4).
 
 ## Документация
@@ -70,6 +77,14 @@ npm run dev -- --buildDrafts
 - [Ресурсы темы](docs/vendor-assets.md) · [История изменений](CHANGELOG.md)
 
 [Сообщить об ошибке](https://github.com/zavarovkv/hugo-mini/issues) · [Участвовать в разработке](CONTRIBUTING.md)
+
+## Блоги на Mini
+
+[zavarov.com](https://zavarov.com/) — блог об управлении продуктами на русском и английском языках.
+
+Ведете блог на Mini? [Поделитесь ссылкой](https://github.com/zavarovkv/hugo-mini/issues/new), чтобы другие авторы увидели, что у вас получилось.
+
+Если вам нравится Mini, поддержите проект звездой на [GitHub](https://github.com/zavarovkv/hugo-mini).
 
 ## Лицензия
 

@@ -8,28 +8,39 @@
   <a href="README.md">English</a> | <a href="README.ru.md">Русский</a>
 </p>
 
-**A Hugo theme for personal blogs, essays and notes.** Write in Markdown and publish a static site. Fonts, styles and core JavaScript are served from your own domain.
+**A minimal Hugo theme for people who love writing.**
+
+Beautiful typography, responsive margin notes, wide diagrams and multilingual search. Write in Markdown. Publish on any static host.
 
 **[Live demo](https://hugo-mini-demo.vercel.app/)** · **[Quick start](#quick-start)** · **[Hugo Themes](https://themes.gohugo.io/themes/hugo-mini/)** · **[Documentation](#documentation)**
 
-[![Hugo Mini in dark mode on desktop and light mode on iPhone. The homepage shows the Random link and GitHub stars for both projects, followed by the About page and mobile menu](https://raw.githubusercontent.com/zavarovkv/hugo-mini/main/images/readme-preview-v13.gif)](https://hugo-mini-demo.vercel.app/)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzavarovkv%2Fhugo-mini%2Ftree%2Fmain%2Fstarter&project-name=my-mini-blog&repository-name=my-mini-blog)
 
-Mini includes **Inter**. The live demo uses Story for body text, Sourdine for article headings and Mirta for quotations, under separate licenses. [Demo fonts](docs/demo.md#deployment-owned-demo-fonts)
+[![Hugo Mini in dark mode on desktop and light mode on mobile. The homepage, an article with a drop cap and a margin note, Mermaid diagrams and search results.](https://raw.githubusercontent.com/zavarovkv/hugo-mini/main/images/readme-preview-v14.gif)](https://hugo-mini-demo.vercel.app/)
+
+## Explore Mini
+
+- [Typography](https://hugo-mini-demo.vercel.app/hello-world/) — see how a drop cap, quotations and tables look in a real article.
+- [Margin notes](https://hugo-mini-demo.vercel.app/sidenotes/) — narrow the window to see notes move to the end of the article.
+- [Wide diagrams](https://hugo-mini-demo.vercel.app/mermaid-demo/#sequence-diagram) — see how a Mermaid figure extends beyond the text column.
+- [Multilingual search](https://hugo-mini-demo.vercel.app/pagefind-search/) — open search, try `Hugo`, then switch languages and try again.
+
+Mini comes with **Inter**. The [demo fonts](docs/demo.md#deployment-owned-demo-fonts) Story, Sourdine and Mirta are licensed separately.
 
 ## Features
 
-- **Reading.** [Beauty.css](https://github.com/zavarovkv/beauty-css) typography, language-aware title wrapping, quotations, margin notes, and print layouts. [Authoring examples](docs/typography.md)
-- **Articles and homepages.** Center wide code examples, diagrams and captioned images on the reading column. Articles support syntax highlighting, copying and KaTeX formulas. Build a homepage from featured posts, projects and reading lists, with an optional link to a random article.
-- **Portraits.** Add a short [hover animation](docs/configuration.md) to your avatar.
-- **Navigation.** Switch language or color scheme from the footer or mobile menu. Both include your social links. Keyboard shortcuts and English and Russian interface text are built in.
-- **Search.** [Pagefind](docs/search.md) searches full text in the reader’s language. The starter enables search and rebuilds the index with the site.
-- **Publishing.** [Custom search titles and descriptions](docs/content.md#front-matter), sitemap, RSS and social preview cards. Optional JSON Feed, Telegram comments, sharing controls and analytics. Analytics run only in production builds.
+- **Writing.** [Beauty.css](https://github.com/zavarovkv/beauty-css) handles typography and print layouts. Add wide images, highlighted code and KaTeX formulas. [Writing examples](docs/typography.md)
+- **Homepage.** Choose featured posts, projects and reading lists. Add a random article link or [animate your avatar](docs/configuration.md).
+- **Reading.** Switch between light and dark modes, navigate by keyboard or search with [Pagefind](docs/search.md). The interface supports English and Russian.
+- **Publishing.** Serve fonts, styles and core JavaScript from your own domain. Mini generates RSS, a sitemap and social cards. Customize [search metadata](docs/content.md#front-matter) or enable JSON Feed, Telegram comments, sharing and analytics.
 
 ## Quick start
 
+The Vercel button above copies the [starter](starter/README.md) into your own repository and deploys it with search enabled. To run it locally, follow the steps below.
+
 Requires **[Hugo Extended 0.146+](https://gohugo.io/installation/)** and **Git**. The search-enabled starter also needs **Node.js 22.12+**. Once the theme is installed, a site without search can build with Hugo alone.
 
-Create a blog with a sample homepage, About page and first post:
+Create a blog with a sample homepage, About page and first post.
 
 ```bash
 hugo new site myblog
@@ -43,7 +54,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:1313/`. Set your title and author in `hugo.toml`; replace the sample pages in `content/`.
+Open `http://localhost:1313/`. Set your title and author in `hugo.toml` and replace the sample pages in `content/`.
 
 To create your first post and preview it as a draft, stop the server with `Ctrl+C` and run the following commands.
 
@@ -53,10 +64,6 @@ npm run dev -- --buildDrafts
 ```
 
 To publish, set `baseURL` and the post’s `draft = false`, then run `npm run build`. Deploy the whole `public/` directory, including its search index. [Deployment guide](docs/deployment.md).
-
-**Prefer Vercel?** Deploy the [starter](starter/README.md) into your own repository:
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzavarovkv%2Fhugo-mini%2Ftree%2Fmain%2Fstarter&project-name=my-mini-blog&repository-name=my-mini-blog)
 
 Existing site or Hugo Modules? See [installation](docs/configuration.md#installation). Follow the [update guide](docs/configuration.md#updating) or [move from v3 to v4](docs/configuration.md#upgrade-from-v3-to-v4).
 
@@ -70,6 +77,14 @@ Existing site or Hugo Modules? See [installation](docs/configuration.md#installa
 - [Bundled assets](docs/vendor-assets.md) · [Changelog](CHANGELOG.md)
 
 [Report an issue](https://github.com/zavarovkv/hugo-mini/issues) · [Contribute](CONTRIBUTING.md)
+
+## Built with Mini
+
+[zavarov.com](https://zavarov.com/en/) — a bilingual blog about product management.
+
+Using Mini? [Share your blog](https://github.com/zavarovkv/hugo-mini/issues/new) so other writers can see what you built.
+
+If you enjoy Mini, consider giving it a star on [GitHub](https://github.com/zavarovkv/hugo-mini).
 
 ## License
 

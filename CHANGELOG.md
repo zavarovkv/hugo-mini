@@ -21,6 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Changed
 
+- Refresh both READMEs with live examples, a desktop and mobile walkthrough, and a direct link to deploy the starter.
 - Use the configured author URL for the homepage Person record. The demo identifies Hugo Mini and its author consistently across both languages.
 
 ## [4.1.1] — 2026-12-24

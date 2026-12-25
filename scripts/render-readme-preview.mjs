@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Capture the real demo in a dark browser window and a light iPhone frame.
  * Maintainer tools: npm ci, npx playwright install chromium, ImageMagick 7.
- * Captures and frames stay in a temporary directory; only the transparent GIF is published.
+ * The working directory also contains social-preview.png for GitHub's Social preview setting.
  */
 import { chromium } from '@playwright/test';
 import { copyFile, mkdir, mkdtemp, readFile, stat, writeFile } from 'node:fs/promises';
@@ -14,7 +14,7 @@ import { spawn } from 'node:child_process';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({ options: {
   url: { type: 'string', default: 'https://hugo-mini-demo.vercel.app/' },
-  output: { type: 'string', default: 'images/readme-preview-v13.gif' },
+  output: { type: 'string', default: 'images/readme-preview-v14.gif' },
   'work-dir': { type: 'string' },
   'reuse-captures': { type: 'boolean', default: false },
   'stills-only': { type: 'boolean', default: false },
@@ -28,16 +28,45 @@ await mkdir(work, { recursive: true });
 await mkdir(join(work, 'frames'), { recursive: true });
 
 const devices = {
-  desktop: { viewport: { width: 1040, height: 660 }, scheme: 'dark' },
+  desktop: { viewport: { width: 1352, height: 758 }, scheme: 'dark' },
   mobile: { viewport: { width: 390, height: 748 }, scheme: 'light' },
 };
 // Both viewports retain the same scale. The space around/between them is transparent.
-const canvas = { width: 1504, height: 886 };
+const canvas = { width: 1816, height: 886 };
 const scenes = [
-  { desktop: 'home-dark', mobile: 'home-light', hold: 300, transition: 50 },
-  { desktop: 'reading-dark', mobile: 'reading-light', hold: 300, transition: 45 },
-  { desktop: 'reading-dark', mobile: 'menu-light', hold: 180, transition: 65 },
+  { name: 'home', path: './', hold: 260, transition: 42 },
+  { name: 'reading', path: 'hello-world/', hold: 320, transition: 42 },
+  { name: 'diagram', path: 'mermaid-demo/', hold: 280, transition: 42 },
+  { name: 'search', path: './', hold: 240, transition: 49 },
 ];
+
+// Use the same device frames and real demo pages for GitHub's 2:1 link card.
+async function captureSocialPreview(page) {
+  await page.setViewportSize({ width: 1280, height: 640 });
+  await page.addStyleTag({ content: `
+    html,body{width:100%;height:100%;background:#101113;color:#f7f7f6}
+    .browser,.phone{transform-origin:top left;box-shadow:0 18px 54px #0005}
+    .browser{left:486px;top:76px;transform:scale(.6)}
+    #desktop{width:1064px}
+    #desktop img{object-fit:cover;object-position:67% center}
+    .phone{left:1016px;top:130px;transform:scale(.52)}
+    .screen img{display:none}
+    .screen img:is([data-key="desktop-home"],[data-key="mobile-reading"]){display:block;opacity:1!important}
+    header{position:absolute;left:64px;top:136px}
+    h1{font-size:82px;line-height:1.1;letter-spacing:-2px;margin:52px 0 22px}
+    p{font-size:32px;line-height:1.32;letter-spacing:-.7px;margin:0;color:#c8cbd0}
+  ` });
+  const logo = pathToFileURL(join(root, 'exampleSite/static/images/hugo-mini-avatar.svg'));
+  await page.evaluate(async src => {
+    const header = document.createElement('header');
+    header.innerHTML = '<img width="80" height="80" alt=""><h1>Hugo Mini</h1><p>A minimal Hugo theme<br>for long-form writing.</p>';
+    document.body.append(header);
+    const img = header.querySelector('img');
+    img.src = src;
+    await img.decode();
+  }, logo.href);
+  await page.screenshot({ path: join(work, 'social-preview.png') });
+}
 
 function command(binary, args) {
   return new Promise((accept, reject) => {
@@ -59,10 +88,27 @@ try {
       const context = await browser.newContext({ viewport, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: 'reduce' });
       try {
         const page = await context.newPage();
-        for (const [name, path] of [['home', './'], ['reading', 'about/']]) {
+        for (const { name, path } of scenes) {
           const response = await page.goto(new URL(path, baseURL).href, { waitUntil: 'networkidle' });
           if (!response?.ok()) throw new Error(`Cannot capture ${page.url()}: HTTP ${response?.status()}`);
           await page.evaluate(() => document.fonts.ready);
+          if (name === 'reading' && device === 'desktop') {
+            await page.locator('article.has-side-notes').waitFor();
+          }
+          if (name === 'diagram' && device === 'desktop') {
+            const heading = page.locator('#sequence-diagram');
+            await heading.scrollIntoViewIfNeeded();
+            await page.locator('.article-diagram-wide .mermaid > svg').first().waitFor();
+            await heading.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().top - 48));
+          } else if (name === 'diagram') {
+            await page.locator('.mermaid').first().scrollIntoViewIfNeeded();
+            await page.locator('.mermaid').first().locator('svg').first().evaluate(svg => svg.scrollIntoView({ block: 'center' }));
+          }
+          if (name === 'search') {
+            await page.keyboard.press('Control+k');
+            await page.locator('#search-query').fill('typography');
+            await page.locator('.search-result').first().waitFor();
+          }
           const layout = await page.evaluate(() => ({
             overflow: document.documentElement.scrollWidth > innerWidth,
             font: getComputedStyle(document.querySelector('main p')).fontFamily,
@@ -70,14 +116,8 @@ try {
           }));
           if (layout.overflow) throw new Error(`Horizontal overflow on ${device} ${page.url()}`);
           if (layout.theme !== scheme) throw new Error(`Expected ${scheme} theme on ${device}, got ${layout.theme}.`);
-          await page.screenshot({ path: join(work, `${device}-${name}-${scheme}.png`), animations: 'disabled' });
-          report.push({ device, viewport, scheme, page: page.url(), ...layout });
-          if (device === 'mobile' && name === 'reading') {
-            const toggle = page.locator('.mobile-menu-toggle');
-            await toggle.click();
-            if (await toggle.getAttribute('aria-expanded') !== 'true') throw new Error('Mobile menu did not open.');
-            await page.screenshot({ path: join(work, 'mobile-menu-light.png'), animations: 'disabled' });
-          }
+          await page.screenshot({ path: join(work, `${device}-${name}.png`), animations: 'disabled' });
+          report.push({ name, device, viewport, scheme, page: page.url(), ...layout });
         }
       } finally { await context.close(); }
     }
@@ -88,22 +128,22 @@ try {
   const imageSources = {};
   for (const scene of scenes) {
     for (const device of Object.keys(devices)) {
-      const name = `${device}-${scene[device]}`;
-      if (!imageSources[name]) imageSources[name] = `data:image/png;base64,${(await readFile(join(work, `${name}.png`))).toString('base64')}`;
+      const name = `${device}-${scene.name}`;
+      imageSources[name] = `data:image/png;base64,${(await readFile(join(work, `${name}.png`))).toString('base64')}`;
     }
   }
   const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>Hugo Mini — README preview</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:${canvas.width}px;height:${canvas.height}px;overflow:hidden;background:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.browser{position:absolute;left:8px;top:93px;width:1042px;border:1px solid #505259;border-radius:14px;overflow:hidden;background:#1a1a1a}
+.browser{position:absolute;left:8px;top:44px;border:1px solid #505259;border-radius:14px;overflow:hidden;background:#1a1a1a}
 .toolbar{position:relative;height:38px;border-bottom:1px solid #36383d;background:#25262a;display:flex;align-items:center;justify-content:center}
 .traffic{position:absolute;left:15px;display:flex;gap:7px}.traffic i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.traffic i:nth-child(2){background:#febc2e}.traffic i:nth-child(3){background:#28c840}
 .address{display:flex;align-items:center;justify-content:center;gap:7px;width:360px;height:24px;border:1px solid #3e4046;border-radius:6px;background:#2d2f34;color:#bfc1c7;font-size:11px;line-height:1}
 .address svg{width:10px;height:10px}
 .screen{position:relative;overflow:hidden}
-#desktop{width:1040px;height:660px}
-.phone{position:absolute;left:1088px;top:12px;width:408px;height:862px;padding:7px;border:2px solid #85898e;border-radius:56px;background:#17181a}
+#desktop{width:${devices.desktop.viewport.width}px;height:${devices.desktop.viewport.height}px}
+.phone{position:absolute;right:8px;top:12px;width:408px;height:862px;padding:7px;border:2px solid #85898e;border-radius:56px;background:#17181a}
 .phone-display{position:relative;width:390px;height:844px;border-radius:47px;overflow:hidden;background:#fff}
 .status-bar{position:relative;height:64px;color:#16171a}
 .time{position:absolute;left:30px;top:23px;font-size:14px;line-height:16px;font-weight:600;letter-spacing:-.3px}
@@ -147,7 +187,7 @@ window.renderState=(from,to,phase)=>{
   if(phase>=1){from=to;phase=0}
   const p=phase<.5?4*phase**3:1-(-2*phase+2)**3/2;
   for(const device of ['desktop','mobile']){
-    const a=device+'-'+scenes[from][device], b=device+'-'+scenes[to][device];
+    const a=device+'-'+scenes[from].name, b=device+'-'+scenes[to].name;
     for(const image of document.getElementById(device).children){
       image.style.opacity=image.dataset.key===b?(a===b?1:p):image.dataset.key===a?1:0;
       image.style.zIndex=image.dataset.key===b?2:image.dataset.key===a?1:0;
@@ -188,6 +228,7 @@ window.renderState=(from,to,phase)=>{
         }
       }
     }
+    await captureSocialPreview(page);
     if (errors.length) throw new Error(errors.join('\n'));
   } finally { await context.close(); }
 } finally { await browser.close(); }
@@ -201,7 +242,7 @@ if (!values['stills-only']) {
   await command('magick', [...frames.map(frame => frame.path), '-sample', '50%', '-append', '+dither', '-colors', '255', '-unique-colors', palette]);
   await command('magick', [
     ...frames.flatMap(frame => ['-delay', String(frame.delay), frame.path]),
-    '-background', 'none', '-loop', '0', '-resize', '1140x',
+    '-background', 'none', '-loop', '0', '-resize', '1440x',
     '-channel', 'A', '-threshold', '50%', '+channel',
     '+dither', '-remap', palette, '-layers', 'Optimize', output,
   ]);

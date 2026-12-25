@@ -29,7 +29,18 @@ test("both READMEs expose the language switcher, matching examples and localized
   assert.ok(!ruLinks.includes("docs/typography.md"), "no cross-language typography links in Russian");
   const demo = "https://hugo-mini-demo.vercel.app/";
   assert.ok(enLinks.includes(demo) && ruLinks.includes(demo + "ru/"), "demo links open in the README language");
-  const equivalents = new Map([["docs/typography.ru.md", "docs/typography.md"], [demo + "ru/", demo]]);
+  const equivalents = new Map([
+    ["docs/typography.ru.md", "docs/typography.md"],
+    ["https://zavarov.com/", "https://zavarov.com/en/"],
+    [demo + "ru/", demo],
+    [demo + "ru/mermaid-demo/#диаграмма-последовательности", demo + "mermaid-demo/#sequence-diagram"],
+  ]);
+  for (const page of ["hello-world/", "sidenotes/", "pagefind-search/"]) {
+    equivalents.set(demo + "ru/" + page, demo + page);
+  }
+  for (const [russian, english] of equivalents) {
+    assert.ok(ruLinks.includes(russian) && enLinks.includes(english), `localized links for ${english}`);
+  }
   assert.deepEqual(ruLinks.map((link) => equivalents.get(link) ?? link).sort(), enLinks, "other links remain synchronized");
 });
 
