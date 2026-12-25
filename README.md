@@ -54,7 +54,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:1313/`. Set your title and author in `hugo.toml` and replace the sample pages in `content/`.
+Open `http://localhost:1313/`. Set your title and author in `hugo.toml` and replace the sample pages in `content/`. On mobile, the [header](docs/customization.md#custom-header) places the title beside your avatar or logo.
 
 To create your first post and preview it as a draft, stop the server with `Ctrl+C` and run the following commands.
 

@@ -112,7 +112,9 @@ A standalone layout can replace the `search` block to omit the dialog. Use
 
 ### Custom header
 
-The default header splits a multiword site title at its first space and hides the first word at widths up to `48rem`. To keep a brand name such as “Mini Blog” visible in full, add `.title-first-name { display: inline; }` to your [site stylesheet](#colors).
+At widths up to `48rem`, the site title sits beside the avatar or logo with a 13 px gap. Without an image, the title starts at the content edge. The menu button stays at the opposite edge.
+
+The default header splits a multiword site title at its first space and hides the first word on mobile. To keep a brand name such as “Mini Blog” visible in full, add `.title-first-name { display: inline; }` to your [site stylesheet](#colors).
 
 Use `<a class="brand-link" href="…"><strong>Project name</strong></a>` for a bold
 brand link without an underline. Keyboard focus remains visible.

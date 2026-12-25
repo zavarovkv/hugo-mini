@@ -2,6 +2,29 @@ import { test, expect } from '@playwright/test';
 import { layoutContracts } from './contracts.mjs';
 layoutContracts(test, expect);
 
+test('the mobile title starts at the header edge or beside the avatar or logo', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/blog/');
+  await page.evaluate(() => document.fonts.ready);
+  const header = page.locator('.header-container');
+  const title = header.locator('.title-text');
+  const left = (await header.boundingBox()).x;
+  const gap = await header.evaluate(el => parseFloat(getComputedStyle(el).columnGap));
+  expect((await title.boundingBox()).x).toBeCloseTo(left, 0);
+  for (const className of ['title-avatar-container', 'title-logo-container']) {
+    await title.evaluate((el, name) => {
+      const mark = document.createElement('span');
+      mark.className = name;
+      el.before(mark);
+    }, className);
+    const mark = header.locator('.' + className);
+    const box = await mark.boundingBox();
+    expect(box.x).toBeCloseTo(left, 0);
+    expect((await title.boundingBox()).x).toBeCloseTo(box.x + box.width + gap, 0);
+    await mark.evaluate(el => el.remove());
+  }
+});
+
 test('404 links underline only the localized label and use a decorative forward arrow', async ({ page }) => {
   for (const [home, label] of [['/', 'Go to the homepage'], ['/ru/', 'На главную']]) {
     await page.goto(home + '404.html');

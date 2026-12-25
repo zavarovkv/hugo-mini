@@ -63,6 +63,7 @@ Layouts use Hugo's current template system introduced in 0.146.0: page templates
 - Joint local development may use `--local <checkout>` with an explicitly unreleased `-dev` library version. Replace that snapshot with a reviewed upstream pin before releasing the theme; see `docs/vendor-assets.md`.
 - Put browser behavior in `assets/js/main.js`, not inline scripts in templates.
 - Keep templates site-agnostic. Expose reusable behavior through Hugo params, partial hooks, front matter, or i18n rather than hard-coding values for `zavarov.com`.
+- Keep shared layout defaults, including header alignment, in the theme so every consumer inherits them. Test them in the standalone theme without a consuming site's CSS.
 - Keep version-specific data and site collection access in `site-data.html` and `sites.html`; callers use cached partials instead of duplicating Hugo API fallbacks.
 - Maintain accessibility, responsive behavior, dark mode, reduced-motion support, and semantic HTML when changing UI.
 - Preserve compatibility with the declared Hugo minimum unless a version bump is intentional and documented in `hugo.toml`, README, CI, and changelog.
