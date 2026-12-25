@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Added
 
+- Shared link and value styles for site-specific project counters beside GitHub stars.
 - Optional `columns="2"` for featured articles. Each column flows independently, with the extra article on the left for an odd count. Both demo homepages show eight articles above Hugo Mini and Beauty.css.
 - Optional `preload = "auto"` for quotation fonts. The demo uses it and caches fingerprinted CSS and JavaScript for one year.
 - Optional `npm-downloads` shortcode and build helper for localized, cached package download totals. Both demo homepages show Beauty.css downloads alongside GitHub stars and refresh them on Vercel builds.

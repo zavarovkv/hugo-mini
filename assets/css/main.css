@@ -1620,21 +1620,21 @@
   .project-description > :first-child { margin-block-start: 0; }
   .project-description > :last-child { margin-block-end: 0; }
 
-  :is(.github-repo-link, .npm-package-link),
-  :is(.github-repo-link, .npm-package-link):any-link {
+  :is(.github-repo-link, .npm-package-link, .project-stat-link),
+  :is(.github-repo-link, .npm-package-link, .project-stat-link):any-link {
     display: inline;
     border-bottom: none;
     white-space: nowrap;
   }
-  .github-repo-link + .npm-package-link { margin-inline-start: 0.75em; }
-  .github-stars, .npm-downloads {
+  .github-repo-link + :is(.npm-package-link, .project-stat-link) { margin-inline-start: 0.75em; }
+  .github-stars, .npm-downloads, .project-stat-value {
     margin-inline-start: 0.4em;
     color: var(--color-secondary);
     font-size: 0.875em;
     font-weight: var(--font-weight-body);
     font-variant-numeric: tabular-nums;
   }
-  :is(.github-stars, .npm-downloads) svg {
+  :is(.github-stars, .npm-downloads, .project-stat-value) svg {
     display: inline-block;
     width: 1em;
     height: 1em;
@@ -1643,7 +1643,8 @@
     vertical-align: -0.125em;
   }
   .github-repo-link:hover .github-stars,
-  .npm-package-link:hover .npm-downloads { color: var(--color-accent); }
+  .npm-package-link:hover .npm-downloads,
+  .project-stat-link:hover .project-stat-value { color: var(--color-accent); }
 
   @media (prefers-contrast: more) {
     :root { --color-badge-new: #228218; }

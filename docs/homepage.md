@@ -165,6 +165,10 @@ periods of up to 365 days. Commit `data/npm_downloads.json` for offline builds.
 Failed requests, incomplete history and lower totals preserve the previous count.
 The package link shows “Downloads” or “Скачиваний” beside the total. Without a saved count it reads “npm”. Browsers never fetch statistics.
 
+For a site-specific counter after GitHub stars, use `project-stat-link` on the
+link, `beauty-link-label` on its text and `project-stat-value` on the span
+around the decorative icon and number. The theme aligns it with the other totals.
+
 ## Reading lists
 
 1. Create `data/books.toml`:
