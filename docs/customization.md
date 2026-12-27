@@ -45,7 +45,7 @@ Shared native typography belongs to [Beauty.css](vendor-assets.md#beautycss-foun
 
 ### Focus and controls
 
-Keyboard focus uses a thin, rounded outline offset by `--beauty-focus-offset` (4 px). Forced-color mode uses a 2 px system outline. Preserve both when changing link colors.
+Beauty.css draws the rounded keyboard focus outline. Hugo Mini sets `--beauty-focus-outline` to match the link underline and controls spacing with `--beauty-focus-offset` (4 px). Forced-color mode uses a 2 px system outline. Preserve both when changing link colors.
 
 | Control | Color token |
 | --- | --- |

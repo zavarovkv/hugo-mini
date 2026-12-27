@@ -26,6 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Changed
 
+- Use the shared Beauty.css focus outline with the theme’s existing link color, stroke and spacing.
 - Label npm totals “Downloads” in English and “Скачиваний” in Russian. Keep the plain npm link when the count is unavailable.
 - Place the random link before the archive below article lists. Add 8 px above and below the featured section on homepages.
 - Refresh both READMEs with live examples, a desktop and mobile walkthrough, and a direct link to deploy the starter.

@@ -159,6 +159,7 @@
     --beauty-link-decoration-hover: var(--color-accent-border);
     --beauty-link-border: 0 solid transparent;
     --beauty-link-border-hover: var(--color-accent-border);
+    --beauty-focus-outline: var(--beauty-link-thickness) solid var(--beauty-link-decoration-color);
     --beauty-focus-offset: 4px;
     /* One quotation treatment for Markdown, callouts and legacy quote markup. */
     --beauty-quote-border: var(--beauty-callout-border);
@@ -327,22 +328,6 @@
   @media (max-width: 600px) {
     :root {
       --beauty-text-wrap: wrap;
-    }
-  }
-
-  /* Keyboard focus shares the fine stroke and muted ink of link underlines. */
-  @media screen {
-    :focus-visible {
-      outline: var(--beauty-link-thickness) solid var(--beauty-link-decoration-color);
-      outline-offset: var(--beauty-focus-offset);
-      border-radius: 3px;
-    }
-  }
-  @media screen and (forced-colors: active) {
-    :focus-visible {
-      outline-color: Highlight;
-      outline-style: solid;
-      outline-width: 2px;
     }
   }
 

@@ -21,6 +21,8 @@ export function layoutContracts(test, expect) {
     await expect(ref.locator('..')).toHaveCSS('vertical-align', 'baseline');
     await ref.focus();
     await expect(ref).toHaveCSS('outline-style', 'solid');
+    await expect(ref).toHaveCSS('outline-offset', '4px');
+    await expect(ref).toHaveCSS('border-top-left-radius', '3px');
     await ref.click();
     await expect(page).toHaveURL(/#fn:1$/);
     await numbers.first().hover();
