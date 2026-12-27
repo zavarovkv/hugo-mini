@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Fixed
 
+- Link footnotes in RSS summaries to the full article, including on sites hosted under a subpath.
 - Center project logos on the lowercase letters of the project name at desktop and mobile sizes.
 - Align the mobile site title beside the avatar or logo, or with the content edge when neither is set. Header labels and icons now share the same vertical alignment across sites.
 - Remove links from both demo About pages to an unpublished post.

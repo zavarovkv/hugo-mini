@@ -350,6 +350,23 @@ mainSections=["writing"]
   assert.doesNotMatch(feed, /Another page/);
 });
 
+test('RSS footnotes point to the article including its base path', async (t) => {
+  const example = await site(t, `baseURL="https://example.org/notes/"
+title="Notes"
+theme="hugo-mini"
+`, {
+    'blog/post.md': '+++\ntitle="Post"\ndate=2026-01-01\n+++\nFirst[^a] and second[^b].\n\n<!--more-->\n\n[^a]: One\n[^b]: Two',
+  });
+  const article = await example.read('blog/post/index.html');
+  for (const path of ['index.xml', 'blog/index.xml']) {
+    const feed = await example.read(path);
+    for (const id of ['fn:1', 'fn:2']) {
+      assert.ok(feed.includes(`https://example.org/notes/blog/post/#${id}`), path);
+      assert.match(article, new RegExp(`id="?${id}[" >]`));
+    }
+  }
+});
+
 test('OG headings fit their card, including Cyrillic and long unbroken titles', async (t) => {
   const titles = new Map([
     ['short', 'A quiet corner of the web'],
