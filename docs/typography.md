@@ -208,7 +208,7 @@ narrow-screen hyphenation and font tokens. To select a different typeface, use
 
 ## Captions, link arrows and stable columns
 
-Use `beauty-note beauty-fine-print` for details that should match project counts and reading dates.
+Use `beauty-note beauty-fine-print` to match project counts and the notes under book titles. Reading months keep the body text size.
 An `external-link` anchor with a `beauty-link-icon` arrow shares the project hover and keyboard focus animation.
 
 Use the [media guide](media.md) for captions and wide figures. Arrow geometry and

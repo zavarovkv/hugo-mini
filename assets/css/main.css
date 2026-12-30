@@ -573,6 +573,10 @@
     box-sizing: content-box;
   }
 
+  .reading-shelf td.reading-date {
+    color: var(--color-secondary);
+  }
+
   @media (max-width: 48rem) {
     .reading-shelf .reading-date {
       width: 5.5rem;

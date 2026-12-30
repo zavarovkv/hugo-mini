@@ -29,7 +29,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Changed
 
-- Match reading list details and dates to project counters using Beauty.css fine print. External links can share the project arrow animation.
+- Match author, year and rating under book titles to project counters using Beauty.css fine print. External links can share the project arrow animation.
 - Use the shared Beauty.css focus outline with the theme’s existing link color, stroke and spacing.
 - Label npm totals “Downloads” in English and “Скачиваний” in Russian. Keep the plain npm link when the count is unavailable.
 - Place the random link before the archive below article lists. Add 8 px above and below the featured section on homepages.
