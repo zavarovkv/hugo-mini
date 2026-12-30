@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Fixed
 
+- Enable the same section navigation for Projects and Featured Articles on both demo homepages.
 - Link footnotes in RSS summaries to the full article, including on sites hosted under a subpath.
 - Center project logos on the lowercase letters of the project name at desktop and mobile sizes.
 - Align the mobile site title beside the avatar or logo, or with the content edge when neither is set. Header labels and icons now share the same vertical alignment across sites.
@@ -28,6 +29,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Changed
 
+- Match reading list details and dates to project counters using Beauty.css fine print. External links can share the project arrow animation.
 - Use the shared Beauty.css focus outline with the theme’s existing link color, stroke and spacing.
 - Label npm totals “Downloads” in English and “Скачиваний” in Russian. Keep the plain npm link when the count is unavailable.
 - Place the random link before the archive below article lists. Add 8 px above and below the featured section on homepages.

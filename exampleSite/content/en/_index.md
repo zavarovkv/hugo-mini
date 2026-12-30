@@ -11,7 +11,7 @@ Open the [sample article]({{< relref "/blog/hello-world" >}}) to see how text, q
 
 {{< featured-posts columns="2" archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}
 
-## Projects {.posts-group-title .no-anchor}
+## Projects {.posts-group-title}
 
 {{< project name="Hugo Mini" url="https://themes.gohugo.io/themes/hugo-mini/" icon="images/hugo-mini-logo-light.svg" iconDark="images/hugo-mini-logo-dark.svg" >}}
 A minimalist Hugo theme with a focus on typography. It includes a responsive layout, full-text search, multilingual support, and Telegram integration. This blog runs on Hugo Mini.

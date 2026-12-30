@@ -573,10 +573,6 @@
     box-sizing: content-box;
   }
 
-  .reading-shelf td.reading-date {
-    color: var(--color-secondary);
-  }
-
   @media (max-width: 48rem) {
     .reading-shelf .reading-date {
       width: 5.5rem;
@@ -585,9 +581,7 @@
   }
 
   .reading-meta {
-    margin-block-start: calc(var(--beauty-space) / 3);
-    font-size: 0.875em;
-    color: var(--color-secondary);
+    margin-block-start: var(--content-detail-gap);
   }
 
   /* Optional ASCII illustration on the error page; uses the shared palette. */
@@ -1527,14 +1521,13 @@
     font-weight: var(--font-weight-bold);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .forward-link .beauty-link-icon,
-    .project-title .project-arrow {
+    :is(.forward-link, .project-link, .external-link) .beauty-link-icon {
       transition: transform 0.3s ease-in-out;
     }
     .forward-link:focus-visible .beauty-link-icon {
       transform: translateX(0.25em);
     }
-    .project-title .project-link:focus-visible .project-arrow {
+    :is(.project-link, .external-link):focus-visible .beauty-link-icon {
       transform: translate(0.175em, -0.175em);
     }
   }
@@ -1542,7 +1535,7 @@
     .forward-link:hover .beauty-link-icon {
       transform: translateX(0.25em);
     }
-    .project-title .project-link:hover .project-arrow {
+    :is(.project-link, .external-link):hover .beauty-link-icon {
       transform: translate(0.175em, -0.175em);
     }
   }
@@ -1616,7 +1609,7 @@
   .github-stars, .npm-downloads, .project-stat-value {
     margin-inline-start: 0.4em;
     color: var(--color-secondary);
-    font-size: 0.875em;
+    font-size: var(--beauty-fine-print-size);
     font-weight: var(--font-weight-body);
     font-variant-numeric: tabular-nums;
   }

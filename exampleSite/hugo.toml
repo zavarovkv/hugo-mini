@@ -24,6 +24,13 @@ ignoreErrors    = ["error-disable-taxonomy"]
 [outputs]
   home = ["HTML", "RSS", "JSON", "LLMS"]
 
+# Homepage section titles use the same navigation as article headings.
+[[cascade]]
+  [cascade.target]
+    kind = "home"
+  [cascade.params]
+    headingScroll = true
+
 # Shared reading profile for the demo articles in both languages.
 [[cascade]]
   [cascade.target]

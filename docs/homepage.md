@@ -71,7 +71,7 @@ Mini keeps the configured order and skips duplicates, missing translations, hidd
 {{< columns >}}
 {{< latest-posts count="3" >}}
 {{< column >}}
-## Projects {.posts-group-title .no-anchor}
+## Projects {.posts-group-title}
 
 A short introduction to your projects.
 {{< /column >}}
@@ -92,7 +92,7 @@ keeps a single column and the original reading order.
 | `--section-gap` | Space after and between stacked blocks |
 | `--section-gap-large` | Larger separation before modules |
 | `.posts-group-title` | Compact module heading, with 16 px before its content in homepage columns and archive categories |
-| `.no-anchor` | Omit a heading's copy link while keeping its ID |
+| `.no-anchor` | Skip the heading link and keyboard navigation while keeping its ID |
 
 ## Projects
 

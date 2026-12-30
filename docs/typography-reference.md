@@ -27,7 +27,7 @@ The compact layout starts at `48rem` and below (768 px with a 16 px browser defa
 | Article H2 | 28 px | 28 px |
 | Before / after an article H2 | 40–48 / 20 px | 40 / 20 px |
 | Quote attributions (`0.875em`) | 15.75 px | 16.625 px |
-| Fine print (`.beauty-fine-print`) | 14 px | 15 px |
+| Fine print (`.beauty-fine-print`), project counts and reading list details | 14 px | 15 px |
 | Post metadata | Theme metadata scale | 14 px |
 | Footnotes / leading | 14/20 px | 15/22 px |
 | Language label | 12 px | 12 px |
@@ -163,7 +163,7 @@ The underlined label supplies the accessible name.
 | Motion | Default |
 | --- | --- |
 | Archive, random article and 404 home link | `0.25em` right over 300 ms |
-| Project | `0.175em` right and up over 300 ms |
+| Project and `.external-link` arrows | `0.175em` right and up over 300 ms |
 | Reduced motion | Disabled |
 | Touch | No retained hover animation |
 
