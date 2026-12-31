@@ -101,6 +101,9 @@ reference its name in the menu entry:
 | `layouts/_partials/custom_body.html` | Add markup/scripts before `</body>`. |
 | `bodyClass` block | Select page layout classes; built-in home/list/single/404 use `reading-layout`. |
 | `baseof.html` blocks | Replace `head`, `favicon`, `header`, `main`, `footer`, `search` or `scripts`. |
+| `headInit` block | Replace the initial transitions, language alternates, preferences and analytics scripts. |
+| `metadata` block | Supply a separate output format’s robots policy, canonical URL and other metadata. |
+| `analyticsNoscript` block | Override the Yandex noscript counter independently of the head scripts. |
 | Matching site template path | Override the whole template only when it must diverge. |
 
 `reading-layout` selects the [blog reading scale](typography-reference.md#reading-layout).

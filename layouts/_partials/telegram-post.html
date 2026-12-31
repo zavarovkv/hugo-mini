@@ -1,0 +1,7 @@
+{{- $post := dict -}}
+{{- with .Params.telegram_post -}}
+  {{- with (partialCached "site-data.html" $).telegram_reactions -}}
+    {{- $post = index . (string $.Params.telegram_post) | default dict -}}
+  {{- end -}}
+{{- end -}}
+{{- return $post -}}

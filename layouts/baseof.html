@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Language.Lang }}"{{ with .Site.Params.preferenceCookieDomain }} data-preference-cookie-domain="{{ . }}"{{ end }}{{ if .Site.Params.rememberLanguage }} data-remember-language="true"{{ if or .IsHome (.Param "languagePreferenceEntry") }} data-language-preference-entry="true"{{ end }}{{ end }}>
+<html lang="{{ .Language.Lang }}"{{ with .Site.Params.preferenceCookieDomain }} data-preference-cookie-domain="{{ . }}"{{ end }}{{ if .Site.Params.rememberLanguage }} data-remember-language="true"{{ if or .IsHome (.Param "languagePreferenceEntry") }} data-language-preference-entry="{{ if and .IsHome (.Param "headingScroll") }}unfragmented{{ else }}true{{ end }}"{{ end }}{{ end }}>
 
 <head>
   {{- /* charset must sit within the first 1024 bytes of the document, so it
@@ -7,6 +7,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  {{- block "headInit" . -}}
   {{- /* Make the cross-document opt-in available before external CSS can race
          the incoming page's reveal. Component styles stay in the main bundle. */}}
   {{- with resources.Get "css/navigation-transition.css" | resources.Minify }}
@@ -34,8 +35,7 @@
   <script>{{ .Content | safeJS }}</script>
   {{- end }}
 
-  {{- $analytics := and hugo.IsProduction (not hugo.IsServer) }}
-  {{- if $analytics }}
+  {{- if and hugo.IsProduction (not hugo.IsServer) }}
   {{- with .Site.Params.yandexMetrikaId }}
   <!-- Yandex.Metrika counter (deferred to avoid blocking first paint) -->
   <script>
@@ -77,6 +77,7 @@
 
   {{- end }}
 
+  {{- end -}}
   {{ if .Params.math }}
   <!-- KaTeX for math formulas (local files) -->
   {{- range slice "katex.min.css" "katex.min.js" "auto-render.min.js" }}
@@ -113,6 +114,7 @@
     {{- end -}}
   </title>
 
+  {{- block "metadata" . -}}
   {{- partial "seo_tags.html" . -}}
   {{- partial "structured_data.html" . -}}
   <meta name="referrer" content="no-referrer-when-downgrade" />
@@ -120,6 +122,8 @@
   {{ with .OutputFormats.Get "rss" -}}
   {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
   {{ end -}}
+
+  {{- end -}}
 
   {{- /* Pinned Beauty.css foundation, followed by the theme's own identity and
          components. The foundation is plain CSS; only theme assets need Hugo
@@ -177,10 +181,12 @@
   {{- end -}}
 {{- end -}}
 <body class="{{ block "bodyClass" . }}{{ end }}" data-i18n="{{ $i18n | jsonify }}"{{ if .Param "headingScroll" }} data-heading-scroll="true"{{ end }}{{ if .Params.math }} data-math="true"{{ end }}{{ with $mermaid }} data-mermaid="{{ . | jsonify }}"{{ end }}>
-  {{- if $analytics }}{{ with .Site.Params.yandexMetrikaId }}
+  {{- block "analyticsNoscript" . -}}
+  {{- if and hugo.IsProduction (not hugo.IsServer) }}{{ with .Site.Params.yandexMetrikaId }}
   <noscript><div><img src="https://mc.yandex.ru/watch/{{ . }}" class="analytics-noscript" alt="" /></div></noscript>
   {{- end }}{{ end }}
-  
+  {{- end -}}
+
   {{- /* header / main / footer are blocks so a template can replace just one
          region without copying this whole file. Defaults keep the theme's
          own partials, so templates that define nothing behave as before. */ -}}

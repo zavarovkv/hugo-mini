@@ -13,17 +13,10 @@
   dev build without running the fetch script), the partial renders
   nothing and the page still builds.
 */ -}}
-{{- with .Params.telegram_post -}}
-  {{- $key := printf "%v" . -}}
-  {{- with (partialCached "site-data.html" $).telegram_reactions -}}
-    {{- with index . $key -}}
-      {{- with .reactions -}}
+{{- with (partial "telegram-post.html" .).reactions -}}
 <div class="tg-reactions" aria-label="{{ i18n "telegram_reactions" | default "Reactions on Telegram" }}">
-        {{- range . }}
-        <span class="tg-reaction"><span class="tg-reaction-emoji">{{ .emoji }}</span>{{ .count }}</span>
-        {{- end }}
+  {{- range . }}
+  <span class="tg-reaction"><span class="tg-reaction-emoji">{{ .emoji }}</span>{{ .count }}</span>
+  {{- end }}
 </div>
-      {{- end -}}
-    {{- end -}}
-  {{- end -}}
 {{- end -}}
