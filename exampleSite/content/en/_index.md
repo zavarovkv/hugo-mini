@@ -9,9 +9,9 @@ A minimal Hugo theme for personal blogs. Publish [in multiple languages]({{< rel
 
 Open the [sample article]({{< relref "/blog/hello-world" >}}) to see how text, quotes and tables look on a computer or phone. Follow the <a href="https://github.com/zavarovkv/hugo-mini/blob/main/README.md#quick-start" target="_blank" rel="noopener" referrerpolicy="origin">quick start guide</a> to set up your own blog.
 
-{{< featured-posts columns="2" archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}
+{{< featured-posts id="featured-articles" columns="2" archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}
 
-## Projects {.posts-group-title}
+## Projects {#projects .posts-group-title}
 
 {{< project name="Hugo Mini" url="https://themes.gohugo.io/themes/hugo-mini/" icon="images/hugo-mini-logo-light.svg" iconDark="images/hugo-mini-logo-dark.svg" >}}
 A minimalist Hugo theme with a focus on typography. It includes a responsive layout, full-text search, multilingual support, and Telegram integration. This blog runs on Hugo Mini.

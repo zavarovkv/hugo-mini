@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/); this pr
 
 ### Fixed
 
+- Keep localized homepage section links in the requested language with `headingScroll`. The optional `featured-posts` ID works before JavaScript runs.
 - Enable the same section navigation for Projects and Featured Articles on both demo homepages.
 - Link footnotes in RSS summaries to the full article, including on sites hosted under a subpath.
 - Center project logos on the lowercase letters of the project name at desktop and mobile sizes.

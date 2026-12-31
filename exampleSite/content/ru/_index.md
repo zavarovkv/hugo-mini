@@ -9,9 +9,9 @@ description = "Минималистичная тема для личного б�
 
 Откройте [пример статьи]({{< relref "/blog/hello-world" >}}) и посмотрите, как выглядят текст, цитаты и таблицы на компьютере и телефоне. Чтобы запустить свой блог, начните с <a href="https://github.com/zavarovkv/hugo-mini/blob/main/README.ru.md#быстрый-старт" target="_blank" rel="noopener" referrerpolicy="origin">инструкции</a> на GitHub.
 
-{{< featured-posts columns="2" archive="/blog/" archiveLabel="Все статьи" randomLabel="Рандом" >}}
+{{< featured-posts id="избранные-статьи" columns="2" archive="/blog/" archiveLabel="Все статьи" randomLabel="Рандом" >}}
 
-## Проекты {.posts-group-title}
+## Проекты {#проекты .posts-group-title}
 
 {{< project name="Hugo Mini" url="https://themes.gohugo.io/themes/hugo-mini/" icon="images/hugo-mini-logo-light.svg" iconDark="images/hugo-mini-logo-dark.svg" >}}
 Минималистичная тема для Hugo с акцентом на типографику. Есть адаптивная верстка, полнотекстовый поиск, поддержка нескольких языков и интеграция с Telegram. На ней работает этот блог.

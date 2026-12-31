@@ -49,6 +49,9 @@ test("the bilingual demo keeps its article links and illustrations under its dep
       if (!page) {
         const featured = html.match(/<section\b[^>]*featured-posts[^>]*>[\s\S]*?<\/section>/)?.[0];
         assert.equal(attribute(featured, "data-columns"), "2");
+        assert.equal(attribute(html, "data-language-preference-entry"), "unfragmented");
+        assert.deepEqual([...html.matchAll(/<h2\b[^>]*>/g)].map(([tag]) => attribute(tag, "id")),
+          lang ? ["избранные-статьи", "проекты"] : ["featured-articles", "projects"]);
         const items = [...featured.matchAll(/<li\b[^>]*>/g)].map(([tag]) => tag);
         assert.equal(items.length, 8);
         assert.equal(attribute(items[items.length / 2 - 1], "class"), "post-column-end");

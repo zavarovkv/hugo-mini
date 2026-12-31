@@ -56,12 +56,15 @@ Use `params.featuredPosts` to choose articles and their order.
 2. Insert the list in your homepage:
 
    ```text
-   {{< featured-posts columns="2" archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}
+   {{< featured-posts id="featured-articles" columns="2" archive="/blog/" archiveLabel="All articles" randomLabel="Random" >}}
    ```
 
 By default the list has one column. Set `columns="2"` to show two equal-width columns above `48rem`. Articles flow down the left column first, with an extra article on the left for odd counts. Each column keeps 8 px between titles even when a title wraps. The random and archive links line up below the list. On smaller screens the list and links stack in source order. Put [projects](#projects) after the shortcode for a full-width list with the same section spacing.
 
 Use the **content path**. For `content/en/blog/first-steps.md`, enter `/blog/first-steps` even if the published URL is `/en/getting-started/`. Set `featuredPosts` under `[languages.<lang>.params]` for a different selection per language.
+
+The optional `id` gives the heading a permanent link such as `/#featured-articles`.
+It works without JavaScript. Keep the ID unique on the page and stable when editing the title.
 
 Mini keeps the configured order and skips duplicates, missing translations, hidden posts and pages outside `mainSections`. Hugo's draft and publication-date rules apply. An empty selection hides the block. The optional archive and random links work as in [latest articles](#latest-articles). Random picks from all listed posts in the current language, including those outside the featured selection. Override `featured_posts` in `i18n/` to change the heading.
 

@@ -254,6 +254,15 @@ test('direct article links keep their language and never overwrite the saved cho
   assert.equal(article.window.hugoMiniPreferences.get('language'), 'ru');
 });
 
+test('localized homepage bookmarks keep their language across page restores', () => {
+  const options = { entry: 'unfragmented', saved: { language: 'en' } };
+  const bookmark = page({ ...options, url: 'https://example.com/#проекты' });
+  bookmark.start();
+  bookmark.window.dispatchEvent(new Event('pageshow'));
+  assert.deepEqual(bookmark.replacements, []);
+  assert.deepEqual(page(options).replacements, ['https://example.com/en/']);
+});
+
 test('restored entry pages follow a language changed in another subdomain', () => {
   for (const event of ['focus', 'pageshow', 'visibilitychange']) {
     const state = browser();

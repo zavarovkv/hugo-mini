@@ -80,7 +80,10 @@
   }
 
   function applyLanguage() {
-    if (!rememberLanguage || root.getAttribute('data-language-preference-entry') !== 'true') return;
+    var entry = root.getAttribute('data-language-preference-entry');
+    // A localized section bookmark selects its own language.
+    if (!rememberLanguage || (entry !== 'true' && entry !== 'unfragmented')) return;
+    if (entry === 'unfragmented' && window.location.hash) return;
     var language = get('language');
     if (!language || language.toLowerCase() === (root.getAttribute('lang') || '').toLowerCase()) return;
     var alternates = document.querySelectorAll('link[rel="alternate"][hreflang]');

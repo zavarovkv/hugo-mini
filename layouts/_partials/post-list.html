@@ -1,7 +1,7 @@
 {{- $page := .Page -}}
 {{- with .Pages -}}
 <section class="{{ $.Class }}"{{ if eq $.Columns "2" }} data-columns="2"{{ end }}>
-  <h2 class="posts-group-title">{{ $.Title }}</h2>
+  <h2 class="posts-group-title"{{ with $.ID }} id="{{ . }}"{{ end }}>{{ $.Title }}</h2>
   <ul class="blog-posts">
     {{- $firstColumnEnd := div (sub (len .) 1) 2 -}}
     {{- range $index, $post := . }}
